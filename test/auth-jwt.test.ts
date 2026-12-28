@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import crypto from "crypto";
-import { getSecret, createSession, verifyToken } from "../src/lib/auth";
+import { getSecret, createSession, verifyToken, getUserFromRequest } from "../src/lib/auth";
 import type { AuthUser } from "../src/types";
 
 const user: AuthUser = {
@@ -85,5 +85,19 @@ describe("jwt secret validation", () => {
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("JWT_SECRET", "");
     expect(getSecret()).toContain("kiki-dev-secret");
+  });
+});
+
+describe("getUserFromRequest", () => {
+  it("accepts a bearer token in the Authorization header", () => {
+    const token = createSession(user);
+    const req = new Request("http://localhost/api/events", { headers: { authorization: `Bearer ${token}` } });
+    expect(getUserFromRequest(req)?.email).toBe(user.email);
+  });
+
+  it("rejects a token passed in the query string", () => {
+    const token = createSession(user);
+    const req = new Request(`http://localhost/api/events?token=${encodeURIComponent(token)}`);
+    expect(getUserFromRequest(req)).toBeNull();
   });
 });
