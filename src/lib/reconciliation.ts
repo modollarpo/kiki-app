@@ -34,9 +34,12 @@ export async function runNightlyReconciliation(): Promise<ReconciliationResult> 
   const rows = await db.prepare(`
     SELECT w.id AS id, w.tenant_id AS tenant_id, w.balance AS balance,
            COALESCE(SUM(
-             CASE WHEN t.type = 'credit' THEN t.amount
-                  WHEN t.type = 'debit'  THEN -t.amount
-                  ELSE 0 END
+             CASE
+               WHEN t.status <> 'settled' THEN 0
+               WHEN t.type = 'credit' THEN t.amount
+               WHEN t.type IN ('debit', 'withdrawal') THEN -t.amount
+               ELSE 0
+             END
            ), 0) AS computed
     FROM wallets w
     LEFT JOIN wallet_transactions t ON t.wallet_id = w.id

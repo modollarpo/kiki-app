@@ -18,6 +18,17 @@ function walk(d) {
 }
 walk(appDir);
 
+const publicDir = path.join(process.cwd(), "public");
+function walkPublic(d) {
+  if (!fs.existsSync(d)) return;
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walkPublic(p);
+    else routes.add("/" + path.relative(publicDir, p).replace(/\\/g, "/"));
+  }
+}
+walkPublic(publicDir);
+
 function exists(href) {
   const base = href.split("?")[0].split("#")[0].replace(/\/$/, "");
   if (base === "" || base === "/") return routes.has("/");
@@ -57,6 +68,7 @@ scan(path.join(process.cwd(), "src"));
 
 const bad = [];
 for (const [h, file] of hrefs) {
+  if (h === "/*") continue; // dynamic root-relative template e.g. `/${slug}`
   const base = h.replace(/\*$/, "").replace(/\/$/, "");
   if (!exists(base)) bad.push(h + "  (" + path.relative(process.cwd(), file) + ")");
 }

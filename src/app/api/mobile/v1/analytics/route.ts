@@ -1,5 +1,6 @@
 // GET /api/mobile/v1/analytics
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/logger';
 import { getDb } from '@/lib/db';
 import { requireMobileAuth } from '@/lib/mobile/auth';
 
@@ -187,7 +188,7 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error('Analytics error:', error);
+    logger.error('Analytics error:', { error: error instanceof Error ? error.message : String(error) });
     return NextResponse.json(
       { ok: false, error: 'Failed to fetch analytics', code: 'FETCH_FAILED' },
       { status: 500 }

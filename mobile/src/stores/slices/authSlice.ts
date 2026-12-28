@@ -113,11 +113,9 @@ const authSlice = createSlice({
         state.error = action.payload as string;
         state.isAuthenticated = false;
       })
-      .addCase(refreshAuthToken.fulfilled, (state, action: PayloadAction<LoginResponse>) => {
+      .addCase(refreshAuthToken.fulfilled, (state, action: PayloadAction<{ token: string; refreshToken: string }>) => {
         state.token = action.payload.token;
         state.refreshToken = action.payload.refreshToken;
-        state.user = action.payload.user;
-        state.tenant = action.payload.tenant;
         state.isAuthenticated = true;
       })
       .addCase(refreshAuthToken.rejected, (state) => {

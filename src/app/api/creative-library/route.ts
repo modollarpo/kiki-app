@@ -148,7 +148,7 @@ export async function POST(req: Request) {
 
     const db = await getDb();
     const id = genId("cr");
-    const contentStr = typeof content === "object" ? JSON.stringify(content) : content;
+    const contentStr = content;
     await db.prepare(`
       INSERT INTO creatives (id, tenant_id, campaign_id, type, content, platform, status, ai_score)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -158,7 +158,7 @@ export async function POST(req: Request) {
       typeof aiScore === "number" ? aiScore : 0
     );
 
-    return json({ ok: true, id, asset: { id, name: name || (typeof content === "object" ? (content as any).headline : "Creative"), type: creativeType, platform: creativePlatform, status: creativeStatus } }, 201);
+    return json({ ok: true, id, asset: { id, name: name || "Creative", type: creativeType, platform: creativePlatform, status: creativeStatus } }, 201);
   } catch (error) {
     logger.error("creative-library/POST failed", { message: error instanceof Error ? error.message : String(error) });
     return jsonError("Failed to save creative", 500);

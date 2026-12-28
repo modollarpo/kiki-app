@@ -4,6 +4,7 @@
 // ============================================================
 
 import { getDb, type SqlRow } from "./db";
+import { logger } from "./logger";
 import { eventBus } from "./events";
 
 interface CountRow {
@@ -361,7 +362,9 @@ export async function getConsentStatus(tenantId: string, userId: string): Promis
       if (tags.userId === userId) {
         consents[tags.consentType] = tags.granted;
       }
-    } catch { /* skip */ }
+    } catch (e) {
+      logger.warn("[GDPR] skipped unreadable consent record", { error: (e as Error).message });
+    }
   }
 
   return consents;

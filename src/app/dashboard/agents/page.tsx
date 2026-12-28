@@ -78,7 +78,10 @@ export default function AgentsPage() {
       await agentsApi.toggle(token, id, newStatus);
       setAgentList(prev => prev.map(a => a.id === id ? { ...a, status: newStatus as Agent["status"] } : a));
       toggleAgent(id);
-    } catch { /* ignore */ }
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "Failed to update agent status";
+      useKikiStore.getState?.()?.addToast?.("error", msg);
+    }
     setToggling(null);
   };
 
@@ -99,8 +102,7 @@ export default function AgentsPage() {
       store?.addToast?.("success", `Running ${agentList.find(a=>a.id===id)?.name || "agent"}...`);
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Failed to run agent";
-      // @ts-ignore
-      (globalThis as any).addToast?.("error", msg);
+      useKikiStore.getState?.()?.addToast?.("error", msg);
     }
     setRunningAgent(null);
   };
@@ -127,15 +129,17 @@ export default function AgentsPage() {
               {loading ? <span className="inline-flex items-center gap-1.5"><span className="animate-spin w-3 h-3 border-2 border-t-transparent rounded-full shrink-0" style={{ borderColor: `${K.blue}40`, borderTopColor: K.blue }} /><span className="font-mono text-caption text-t3">Loading...</span></span> : `${visibleAgents.length} agents · ${running.length} running · ${totalActions.toLocaleString()} total actions`}
             </p>
           </div>
-          <Badge color={connected ? K.mint : K.warn} dot pulse={connected}>{connected ? "LIVE" : "OFFLINE"}</Badge>
-          {isStarter && (
-            <a
-              href="/dashboard/billing"
-              className="font-mono text-caption text-white bg-kblue hover:bg-kblue rounded-lg px-4 py-2 transition-colors no-underline inline-block whitespace-nowrap"
-            >
-              Upgrade to Growth for all 6 agents
-            </a>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge color={connected ? K.mint : K.warn} dot pulse={connected}>{connected ? "LIVE" : "OFFLINE"}</Badge>
+            {isStarter && (
+              <a
+                href="/dashboard/billing"
+                className="font-mono text-caption text-white bg-kblue hover:bg-kblue rounded-lg px-4 py-2 transition-colors no-underline inline-block whitespace-nowrap"
+              >
+                Upgrade to Growth for all 6 agents
+              </a>
+            )}
+          </div>
         </div>
 
         {error && (
@@ -146,14 +150,14 @@ export default function AgentsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
           <StatCard label="Running Agents" value={String(running.length)} accent={K.mint} loading={loading} />
-          <StatCard label="Paused" value={String(agentList.filter(a => a.status === "paused").length)} accent={K.warn} loading={loading} />
+          <StatCard label="Paused" value={String(visibleAgents.filter(a => a.status === "paused").length)} accent={K.warn} loading={loading} />
           <StatCard label="Total Actions" value={totalActions.toLocaleString()} accent={K.blue} loading={loading} />
           <StatCard label="Total Agents" value={String(visibleAgents.length)} sub="Configured" accent={K.teal} loading={loading} />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <div className="flex flex-col gap-[10px]">
-            {(isStarter ? agentList.filter(a => !advancedAgentTypes.includes(a.type)) : agentList).map(agent => (
+            {visibleAgents.map(agent => (
               <Card key={agent.id} accent={agent.status === "running" ? agent.color : undefined}>
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-kdls bg-g850 flex items-center justify-center text-xl shrink-0">

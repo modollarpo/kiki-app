@@ -8,108 +8,12 @@
     },
     {
       "id": "console-log",
-      "file": "src/app/api/mobile/v1/agents/[id]/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/agents/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/analytics/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/auth/login/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/auth/me/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/auth/refresh/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/campaigns/[id]/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/campaigns/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/notifications/read/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/notifications/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/wallet/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/mobile/v1/wallet/transactions/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/api/webhooks/slack/route.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/app/dashboard/settings/page.tsx",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
       "file": "src/app/docs/page.tsx",
       "match": "console.log",
       "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
     },
     {
       "id": "console-log",
-      "file": "src/lib/billing.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/lib/connectors/index.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
       "file": "src/lib/logger.ts",
       "match": "console.error",
       "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
@@ -123,24 +27,6 @@
     {
       "id": "console-log",
       "file": "src/lib/logger.ts",
-      "match": "console.warn",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/lib/mobile/db.ts",
-      "match": "console.error",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/lib/mobile/db.ts",
-      "match": "console.log",
-      "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
-    },
-    {
-      "id": "console-log",
-      "file": "src/lib/slack.ts",
       "match": "console.warn",
       "reason": "reviewed: logging only (logger / migration / docs example) — not a data stub"
     },

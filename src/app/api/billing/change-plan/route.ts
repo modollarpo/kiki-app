@@ -9,7 +9,8 @@ import { eventBus } from "@/lib/events";
 import { stripe, stripeEnabled, priceIdForPlan } from "@/lib/stripe";
 import { PLAN_PRICING } from "@/lib/plans";
 
-const VALID_PLANS = ["starter", "growth", "enterprise"] as const;
+// Self-serve plans only. Enterprise and OaaS are sales-led (custom quote / performance fee).
+const VALID_PLANS = ["starter", "growth"] as const;
 
 export async function POST(req: NextRequest) {
   try {
@@ -97,6 +98,10 @@ export async function POST(req: NextRequest) {
       }
     } else if (process.env.NODE_ENV === "production" && plan !== "starter") {
       return NextResponse.json({ ok: false, error: "Billing provider not configured" }, { status: 503 });
+    }
+
+    if (process.env.NODE_ENV === "production" && stripeEnabled && !priceIdForPlan(plan)) {
+      return NextResponse.json({ ok: false, error: `Stripe price not configured for ${plan}` }, { status: 503 });
     }
 
     // Update local subscription

@@ -1,5 +1,7 @@
-// POST /api/mobile/v1/campaigns
+// GET  /api/mobile/v1/campaigns — paginated campaign list for the tenant
+// POST /api/mobile/v1/campaigns — create a campaign
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/logger';
 import { getDb } from '@/lib/db';
 import { requireMobileAuth } from '@/lib/mobile/auth';
 
@@ -23,6 +25,63 @@ interface CampaignMobileRow {
   smart_bidding: number;
   created_at: string;
   updated_at: string;
+}
+
+interface CountRow {
+  total: number;
+}
+
+export async function GET(request: NextRequest) {
+  try {
+    const authResult = await requireMobileAuth(request);
+    if (!authResult.ok) return authResult.response;
+    const { auth } = authResult;
+
+    const { searchParams } = request.nextUrl;
+    const page = Math.max(parseInt(searchParams.get('page') ?? '1', 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(searchParams.get('limit') ?? '20', 10) || 20, 1), 100);
+    const status = searchParams.get('status');
+
+    const filters = status ? 'tenant_id = ? AND status = ?' : 'tenant_id = ?';
+    const filterParams: string[] = status ? [auth.tenantId, status] : [auth.tenantId];
+
+    const db = await getDb();
+    const campaigns = await db
+      .prepare(`
+        SELECT c.*,
+          CASE WHEN c.spend > 0 THEN c.revenue / c.spend ELSE 0 END AS roas,
+          CASE WHEN c.conversions > 0 THEN c.spend / c.conversions ELSE 0 END AS cpa
+        FROM campaigns c
+        WHERE ${filters}
+        ORDER BY created_at DESC
+        LIMIT ? OFFSET ?
+      `)
+      .all<CampaignMobileRow>(...filterParams, limit, (page - 1) * limit);
+
+    const count = await db
+      .prepare(`SELECT COUNT(*) AS total FROM campaigns WHERE ${filters}`)
+      .get<CountRow>(...filterParams);
+    const total = count?.total ?? 0;
+
+    return NextResponse.json({
+      ok: true,
+      data: {
+        campaigns,
+        pagination: {
+          page,
+          limit,
+          total,
+          hasMore: page * limit < total,
+        },
+      },
+    });
+  } catch (error) {
+    logger.error('List campaigns error:', { error: error instanceof Error ? error.message : String(error) });
+    return NextResponse.json(
+      { ok: false, error: 'Failed to fetch campaigns', code: 'FETCH_FAILED' },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -90,12 +149,12 @@ export async function POST(request: NextRequest) {
       name,
       description || '',
       platform,
-      budget || null,
-      targetRoas || null,
-      targetCpa || null,
-      dailyBudget || null,
-      startDate || null,
-      endDate || null,
+      budget ?? 1000,
+      targetRoas ?? 4.0,
+      targetCpa ?? 0,
+      dailyBudget ?? null,
+      startDate ?? null,
+      endDate ?? null,
       autoPause ? 1 : 0,
       smartBidding ? 1 : 0,
       now,
@@ -105,8 +164,8 @@ export async function POST(request: NextRequest) {
     // Log creation
     await db.prepare(`
       INSERT INTO agent_actions (id, tenant_id, agent_type, action_type, details, created_at)
-      VALUES (?, ?, 'campaign', 'created', ?, datetime('now'))
-    `).run(crypto.randomUUID(), auth.tenantId, JSON.stringify({ campaignId: id, name }));
+      VALUES (?, ?, 'campaign', 'created', ?, ?)
+    `).run(crypto.randomUUID(), auth.tenantId, JSON.stringify({ campaignId: id, name }), now);
 
     // Return created campaign
     const campaign = await db.prepare('SELECT * FROM campaigns WHERE id = ?').get<CampaignMobileRow>(id);
@@ -116,7 +175,7 @@ export async function POST(request: NextRequest) {
       data: { campaign },
     }, { status: 201 });
   } catch (error) {
-    console.error('Create campaign error:', error);
+    logger.error('Create campaign error:', { error: error instanceof Error ? error.message : String(error) });
     return NextResponse.json(
       { ok: false, error: 'Failed to create campaign', code: 'CREATE_FAILED' },
       { status: 500 }

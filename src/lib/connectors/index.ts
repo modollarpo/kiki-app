@@ -4,6 +4,7 @@
 // ============================================================
 
 import { type PlatformId, type IPlatformConnector, type PlatformConfig } from "./types";
+import { logger } from "../logger";
 import { metaConnector } from "./meta";
 import { googleConnector } from "./google";
 import { tiktokConnector } from "./tiktok";
@@ -139,7 +140,10 @@ export async function listAllCampaigns(
           results[platformId] = result.data;
         }
       } catch (error) {
-        console.error(`Failed to fetch campaigns from ${platformId}:`, error);
+        logger.error(`Failed to fetch campaigns from ${platformId}`, {
+          platform: platformId,
+          error: error instanceof Error ? error.message : String(error),
+        });
       }
     });
 

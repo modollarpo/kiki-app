@@ -10,6 +10,7 @@ import { eventBus, EVENTS } from "./events";
 import { stripe, stripeEnabled, priceIdForPlan } from "./stripe";
 import { sendEmail } from "./email";
 import { PLAN_PRICING } from "./plans";
+import { logger } from "./logger";
 
 // ── Types ──────────────────────────────────────────────────
 
@@ -129,7 +130,9 @@ export async function createSubscription(
         stripeSubscriptionItemId = item?.id;
       }
     } catch (err) {
-      console.error("[billing] Stripe subscription creation failed, falling back to simulated ids:", err);
+      logger.error("[billing] Stripe subscription creation failed, falling back to simulated ids", {
+        error: err instanceof Error ? err.message : String(err),
+      });
     }
   }
 
@@ -267,7 +270,9 @@ export async function recordUsage(
         });
       }
     } catch (err) {
-      console.error("[billing] Stripe usage record failed:", err);
+      logger.error("[billing] Stripe usage record failed", {
+        error: err instanceof Error ? err.message : String(err),
+      });
     }
   }
 
@@ -464,7 +469,9 @@ export async function generateInvoice(
         invoiceStatus = invoice.status === "paid" ? "paid" : "open";
       }
     } catch (err) {
-      console.error("[billing] Stripe invoice creation failed, storing locally:", err);
+      logger.error("[billing] Stripe invoice creation failed, storing locally", {
+        error: err instanceof Error ? err.message : String(err),
+      });
     }
   }
 

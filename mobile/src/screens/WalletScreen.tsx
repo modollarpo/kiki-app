@@ -84,7 +84,7 @@ const WalletScreen = ({ navigation }) => {
         <View style={styles.headerLeft}>
           <Text style={[themeTypography.headlineMedium, { color: colors.onSurface }]}>Wallet</Text>
           <Text style={[themeTypography.bodyMedium, { color: colors.onSurfaceVariant }]}>
-            {wallet?.currency || 'USD'} \u2022 {wallet?.accountType || 'Checking'}
+            {wallet?.currency || 'USD'}
           </Text>
         </View>
         <View style={styles.headerRight}>

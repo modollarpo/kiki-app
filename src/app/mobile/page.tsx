@@ -2,6 +2,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useKikiStore } from "@/store";
+import { useAuth } from "@/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
+import { dashboard, ai } from "@/lib/api";
 import { K } from "@/lib/kdls";
 import { Badge, ProgressBar, StatusBadge } from "@/components/ui";
 import Image from "next/image";
@@ -40,13 +43,28 @@ const MStat = ({ label, value, color=K.t1 }: { label: string; value: string; col
 // ─── Mobile Screen Components ─────────────────────────────
 function HomeScreen({ onNav }: { onNav: (s: string) => void }) {
   const { agents, walletBalance } = useKikiStore();
-  const running = agents.filter(a => a.status === "running").length;
+  const { token } = useAuth();
+  const { data } = useQuery({
+    queryKey: ["mobile-dashboard", token],
+    queryFn: () => dashboard.get(token!),
+    enabled: Boolean(token),
+    staleTime: 30_000,
+  });
 
-  const CAMPAIGNS = [
-    { name:"Q4 Fitness Acq.", roas:4.23, status:"active" },
-    { name:"Retargeting",     roas:6.87, status:"active" },
-    { name:"Brand YouTube",   roas:2.10, status:"paused" },
-  ];
+  const running = data?.system.agentsRunning ?? agents.filter(a => a.status === "running").length;
+  const roasDisplay = data ? `${data.kpis.roas.value.toFixed(1)}×` : "4.3×";
+  const ltvDisplay = data ? `$${Math.round(data.kpis.ltv.value)}` : "$312";
+  const spendDisplay = data ? `$${(data.kpis.spend.value / 1000).toFixed(1)}K` : "$21.40";
+  const convDisplay = data ? String(data.kpis.conversions.value) : "94.2%";
+  const balance = data?.wallet.balance ?? walletBalance;
+
+  const CAMPAIGNS = data?.campaigns.length
+    ? data.campaigns.slice(0, 3).map(c => ({ name: c.name, roas: c.roas, status: c.status }))
+    : [
+        { name:"Q4 Fitness Acq.", roas:4.23, status:"active" },
+        { name:"Retargeting",     roas:6.87, status:"active" },
+        { name:"Brand YouTube",   roas:2.10, status:"paused" },
+      ];
 
   return (
     <div className="flex-1 overflow-y-auto px-4 pb-4">
@@ -55,16 +73,21 @@ function HomeScreen({ onNav }: { onNav: (s: string) => void }) {
         <div className="flex items-center justify-between mb-3">
           <div>
             <p className="font-mono text-micro tracking-[0.14em] text-t4 mb-1">LTV ENRICHMENT</p>
-            <p className="font-mono font-bold text-h1 text-kmint">4.3×</p>
+            <p className="font-mono font-bold text-h1 text-kmint">{roasDisplay}</p>
+            {!data && <p className="font-mono text-micro text-t4 mt-1">SAMPLE DATA: sign in to see live metrics</p>}
             <p className="font-mono text-caption text-t3">LTV ENRICHMENT RATIO</p>
           </div>
           <div className="text-right">
             <Badge color={K.mint} dot pulse className="mb-2 block">{running} AGENTS</Badge>
-            <p className="font-mono text-caption text-t3">All nominal</p>
+            <p className="font-mono text-caption text-t3">{data ? "Live telemetry" : "All nominal"}</p>
           </div>
         </div>
         <div className="flex gap-2.5">
-          {[{l:"CAC",v:"$21.40",c:K.blue},{l:"LTV",v:"$312",c:K.oaas},{l:"QUALITY",v:"94.2%",c:K.teal}].map(k=>(
+          {[
+            { l: data ? "SPEND" : "CAC", v: spendDisplay, c: K.blue },
+            { l: "LTV", v: ltvDisplay, c: K.oaas },
+            { l: data ? "CONV" : "QUALITY", v: convDisplay, c: K.teal },
+          ].map(k=>(
             <div key={k.l} className="flex-1 py-2 px-[10px] rounded-lg text-center" style={{ background:"rgba(0,0,0,0.3)" }}>
               <p className="font-mono font-bold text-caption" style={{ color:k.c }}>{k.v}</p>
               <p className="font-mono text-caption text-t4 mt-0.5">{k.l}</p>
@@ -78,7 +101,7 @@ function HomeScreen({ onNav }: { onNav: (s: string) => void }) {
         <div className="flex items-center justify-between">
           <div>
             <p className="font-mono text-micro tracking-[0.14em] text-t4 mb-1">WALLET</p>
-            <p className="font-mono font-bold text-h2 text-kgold">${(walletBalance/1000).toFixed(1)}K</p>
+            <p className="font-mono font-bold text-h2 text-kgold">${(balance/1000).toFixed(1)}K</p>
             <p className="font-mono text-caption text-t3">~22 days runway</p>
           </div>
           <MBtn variant="mint" onClick={() => onNav("wallet")} style={{ borderRadius:20, padding:"8px 16px", fontSize: "var(--fs-micro)" }}>↑ Top Up</MBtn>
@@ -86,7 +109,7 @@ function HomeScreen({ onNav }: { onNav: (s: string) => void }) {
       </MCard>
 
       {/* Campaigns */}
-      <p className="font-mono font-bold text-caption text-t3 mb-2.5 flex items-center gap-1.5">CAMPAIGNS <span className="font-mono text-caption text-t4 rounded-[3px] px-1 py-[1px]" style={{ border:`1px solid ${K.g700}` }}>SAMPLE</span></p>
+      <p className="font-mono font-bold text-caption text-t3 mb-2.5 flex items-center gap-1.5">CAMPAIGNS {!data && <span className="font-mono text-caption text-t4 rounded-[3px] px-1 py-[1px]" style={{ border:`1px solid ${K.g700}` }}>SAMPLE</span>}</p>
       {CAMPAIGNS.map(c => (
         <div key={c.name} className="bg-g900 rounded-xl p-3.5 mb-2" style={{ border:`1px solid ${K.g800}` }}>
           <div className="flex items-center justify-between mb-1.5">
@@ -141,7 +164,7 @@ function AgentsScreen() {
 function WalletScreen() {
   const { walletBalance, topUpWallet, addToast } = useKikiStore();
   const [amt, setAmt] = useState(1000);
-  const CARDS = [
+  const CARDS: Array<{ name: string; last4: string; limit: number; spent: number; color: string; frozen?: boolean }> = [
     { name:"Q4 Meta",    last4:"4892", limit:15000, spent:8400, color:K.blue   },
     { name:"Google Ads", last4:"2341", limit:10000, spent:4200, color:K.teal   },
     { name:"TikTok",     last4:"5561", limit:5000,  spent:0,    color:K.oaas, frozen:true },
@@ -151,13 +174,12 @@ function WalletScreen() {
       <MCard accent={K.gold} style={{ marginBottom:14, textAlign:"center" }}>
         <p className="font-mono text-micro tracking-[0.14em] text-t4 mb-1.5">AVAILABLE BALANCE</p>
         <p className="font-mono font-bold text-display text-kgold">${(walletBalance/1000).toFixed(1)}K</p>
-        <p className="font-mono text-caption text-t3 mt-1">~22 days runway</p>
       </MCard>
       <p className="font-mono font-bold text-caption text-t3 mb-2.5 flex items-center gap-1.5">VIRTUAL CARDS <span className="font-mono text-caption text-t4 rounded-[3px] px-1 py-[1px]" style={{ border:`1px solid ${K.g700}` }}>SAMPLE</span></p>
       <div className="flex gap-2.5 overflow-x-auto mb-3.5 pb-1">
         {CARDS.map(c=>(
-          <div key={c.last4} className="min-w-[190px] shrink-0 rounded-xl p-3.5" style={{ background:`linear-gradient(135deg,${K.g850},${K.indigoD})`, border:`1px solid ${(c as any).frozen?K.danger+"40":K.indigo+"40"}` }}>
-            {(c as any).frozen && <Badge color={K.danger} className="mb-2 block">FROZEN</Badge>}
+          <div key={c.last4} className="min-w-[190px] shrink-0 rounded-xl p-3.5" style={{ background:`linear-gradient(135deg,${K.g850},${K.indigoD})`, border:`1px solid ${c.frozen?K.danger+"40":K.indigo+"40"}` }}>
+            {c.frozen && <Badge color={K.danger} className="mb-2 block">FROZEN</Badge>}
             <p className="font-mono text-caption text-t3 mb-1.5">•••• {c.last4}</p>
             <p className="font-mono font-bold text-caption mb-2" style={{ color:c.color }}>{c.name}</p>
             <ProgressBar value={(c.spent/c.limit)*100} color={c.color} height={3} label={`${c.name} card limit used`} />
@@ -177,6 +199,7 @@ function WalletScreen() {
 }
 
 function ChatScreen() {
+  const { token } = useAuth();
   const [messages, setMessages] = useState([{ role:"assistant", text:"Hi! I'm SyncBrain. Ask me anything about your campaigns, signals, or performance." }]);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
@@ -185,8 +208,23 @@ function ChatScreen() {
 
   const send = useCallback(async () => {
     if (!input.trim()) return;
-    const q = input; setInput(""); setMessages(m=>[...m,{role:"user",text:q}]); setThinking(true);
-    await new Promise(r=>setTimeout(r,1200));
+    const q = input; setInput("");
+    const nextHistory = [...messages, { role: "user", text: q }];
+    setMessages(nextHistory); setThinking(true);
+    if (token) {
+      try {
+        const res = await ai.chat(token, {
+          messages: nextHistory.map(m => ({ role: m.role as "user" | "assistant", content: m.text })),
+          model: "mini",
+          taskType: "general",
+        });
+        setMessages(m => [...m, { role: "assistant", text: res.content || "No response received." }]);
+        setThinking(false);
+        return;
+      } catch {
+        // Fall back to offline preview response below if AI backend is unavailable
+      }
+    }
     const ANSWERS: Record<string,string> = {
       roas:"Your best ROAS right now is 6.87× on Retargeting — Cart Abandon. The Bidding Agent has been optimizing bids for 2h 34m.",
       budget:"Your wallet balance is $84,200, giving you approximately 22 days of runway at current spend rates.",
@@ -194,8 +232,8 @@ function ChatScreen() {
       fraud:"KIKI validates every signal before enrichment and blocks invalid traffic (IVT) at ingestion. The fraud detection engine runs on every conversion event across all connected platforms.",
     };
     const k = q.toLowerCase().includes("roas")||q.toLowerCase().includes("best")?"roas":q.toLowerCase().includes("budget")||q.toLowerCase().includes("money")||q.toLowerCase().includes("wallet")?"budget":q.toLowerCase().includes("fraud")||q.toLowerCase().includes("ivt")?"fraud":"agent";
-    setMessages(m=>[...m,{role:"assistant",text:ANSWERS[k]!}]); setThinking(false);
-  }, [input]);
+    setMessages(m=>[...m,{role:"assistant",text:`[Offline preview, not live account data] ${ANSWERS[k]!}`}]); setThinking(false);
+  }, [input, messages, token]);
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">

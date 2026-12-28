@@ -5,15 +5,28 @@ import { createSession } from '@/lib/auth';
 import { refreshSecret, REFRESH_ISSUER, REFRESH_AUDIENCE, signRefreshToken } from '@/lib/mobile/auth';
 import { jwtVerify } from 'jose';
 import { logger } from '@/lib/logger';
+import { rateLimitResponse, getClientIp } from '@/lib/rate-limit';
+import { checkRateLimitDistributed } from '@/lib/rate-limit-redis';
 
 interface UserRow {
-  id: string; email: string; password: string; first_name: string; last_name: string;
-  role: string; tenant_id: string;
+  id: string;
+  email: string;
+  name: string;
+  avatar_initials: string;
+  role: string;
+  tenant_id: string;
+  tenant_name: string;
+  plan: string;
 }
-interface TenantRow { id: string; name: string; plan: string }
 
 export async function POST(request: NextRequest) {
   try {
+    const rl = await checkRateLimitDistributed(`mobile-refresh:${getClientIp(request)}`, {
+      maxRequests: 30,
+      windowMs: 60_000,
+    });
+    if (!rl.allowed) return rateLimitResponse(rl);
+
     const body = await request.json();
     const { refreshToken } = body;
 
@@ -29,30 +42,37 @@ export async function POST(request: NextRequest) {
       audience: REFRESH_AUDIENCE,
     });
 
-    // Verify user still exists and is active
+    // An access token signed with a shared secret must never be accepted here.
+    if (payload.type !== 'refresh') {
+      return NextResponse.json(
+        { ok: false, error: 'Invalid or expired refresh token', code: 'TOKEN_EXPIRED' },
+        { status: 401 }
+      );
+    }
+
+    // Verify user still exists and is active (tenant data lives on users).
     const db = await getDb();
-    const tenant = await db.prepare('SELECT * FROM tenants WHERE id = ?').get<TenantRow>(String(payload.tenantId));
-    const dbUser = await db.prepare('SELECT * FROM users WHERE id = ? AND tenant_id = ? AND status = ?').get<UserRow>(String(payload.sub), String(payload.tenantId), 'active');
-    
-    if (!dbUser || !tenant) {
+    const dbUser = await db
+      .prepare('SELECT id, email, name, avatar_initials, role, tenant_id, tenant_name, plan FROM users WHERE id = ? AND tenant_id = ? AND status = ?')
+      .get<UserRow>(String(payload.sub), String(payload.tenantId), 'active');
+
+    if (!dbUser) {
       return NextResponse.json(
         { ok: false, error: 'User not found or inactive', code: 'USER_NOT_FOUND' },
         { status: 401 }
       );
     }
 
-    // Generate new tokens
-    const authUser = {
+    const accessToken = createSession({
       id: dbUser.id,
       email: dbUser.email,
-      name: `${dbUser.first_name || ''} ${dbUser.last_name || ''}`.trim(),
+      name: dbUser.name,
       role: dbUser.role,
       tenantId: dbUser.tenant_id,
-      tenantName: tenant.name,
-      plan: tenant.plan,
-      avatarInitials: ((dbUser.first_name?.[0] || '') + (dbUser.last_name?.[0] || '') || dbUser.email[0]).toUpperCase(),
-    };
-    const accessToken = createSession(authUser);
+      tenantName: dbUser.tenant_name || '',
+      plan: dbUser.plan || 'growth',
+      avatarInitials: dbUser.avatar_initials || dbUser.email[0].toUpperCase(),
+    });
 
     const newRefreshToken = await signRefreshToken({
       sub: dbUser.id,

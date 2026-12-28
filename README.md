@@ -53,23 +53,26 @@ docker compose up -d
 
 ---
 
-## Pages (55 routes)
+## Pages (72 page files)
 
 ### Marketing
 | Route | Description |
 |---|---|
 | `/` | Homepage — live terminal, features, social proof, pricing |
 | `/features` | Interactive feature explorer (6 features) |
+| `/features/[slug]` | Individual feature detail pages |
 | `/pricing` | 3 plans with annual/monthly toggle |
 | `/enterprise` | Enterprise capabilities + SLA |
 | `/security` | SOC2, encryption, zero-trust |
 | `/about` | Team and company story |
 | `/contact` | Contact form |
 | `/blog` | Blog with featured + grid posts |
+| `/blog/[slug]` | Individual blog posts |
 | `/changelog` | Version history timeline |
 | `/status` | Live service health dashboard (15 services) |
 | `/app-download` | iOS, Android, PWA install |
 | `/docs` | Developer documentation hub |
+| `/demo` | Interactive LTV enrichment demo |
 
 ### Legal & Contracts
 | Route | Description |
@@ -85,9 +88,14 @@ docker compose up -d
 | Route | Description |
 |---|---|
 | `/auth/login` | Login + forgot password + SSO |
+| `/auth/signup` | Account creation |
+| `/auth/register` | Registration entry point |
+| `/auth/reset-password/[token]` | Password reset with emailed token |
+| `/auth/callback/[platform]` | Ad-platform OAuth callback |
+| `/auth/sso-complete` | Completes SSO sign-in from the URL fragment |
 
-### Dashboard (34 pages)
-All under `/dashboard/*` — Command Center, Campaigns, Signals, Wallet, Agents, SyncBrain, Analytics, OaaS, Admin, Developer, CRM, B2B, MMM, Competitive, Scenarios, Fraud, Anomaly, Reports, Audit, Warehouse, Margin, Influencer, Settings, Billing, Finance, AI Ops, Agency, Partners, Consent, KYC, Notifications, Workflow, Creative Library, Savings
+### Dashboard (39 pages + 3 guide sub-pages)
+All under `/dashboard/*`: Command Center (`/dashboard`), Campaigns, Signals, Agents, Guides (3 sub-pages), SyncBrain, Analytics, Intelligence, Competitive, Competitor, Scenarios, MMM, B2B, Wallet, Billing, Margin, Profit Margin, Finance, Influencer, OaaS, Workflow, Reports, Warehouse, Fraud, Anomaly, Commerce, CRM, Creative Library, Creative AI, Creative Attribution, AI Ops, Admin, Developer, Audit, Notifications, KYC, Consent, Agency, Settings
 
 ### Mobile + PWA
 | Route | Description |
@@ -309,8 +317,8 @@ Typography:
 
 ## SEO
 
-All 55 pages covered in `src/lib/seo.ts`:
-- Unique `title`, `description`, `keywords[]` per page
+Marketing and auth pages have per-page metadata in `src/lib/seo.ts`. Dashboard pages inherit shared metadata from `src/app/dashboard/layout.tsx`:
+- Unique `title`, `description`, `keywords[]` per marketing/auth page
 - OpenGraph (title, description, url, image, locale, type)
 - Twitter Card (summary_large_image)
 - Canonical URLs

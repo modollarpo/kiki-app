@@ -102,7 +102,9 @@ export async function GET(req: Request) {
     });
 
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-    const res = NextResponse.redirect(`${baseUrl}/dashboard?token=${encodeURIComponent(sessionToken)}`, 302);
+    // Token travels in the URL fragment: fragments are never sent to the server,
+    // so they stay out of access logs and Referer headers.
+    const res = NextResponse.redirect(`${baseUrl}/auth/sso-complete#token=${encodeURIComponent(sessionToken)}`, 302);
     // One-shot cookies — clear them after use.
     res.headers.append("Set-Cookie", clearSetCookie(GOOGLE_SSO_STATE_COOKIE));
     res.headers.append("Set-Cookie", clearSetCookie(GOOGLE_SSO_VERIFIER_COOKIE));

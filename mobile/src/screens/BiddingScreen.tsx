@@ -1,12 +1,12 @@
 // Bidding Screen - Bid Approval/Rejection Interface
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, FlatList, Text, TouchableOpacity, StyleSheet, RefreshControl, Alert, Animated } from 'react-native';
 import { Card, Chip, Button, IconButton, Avatar, Badge, Divider } from 'react-native-paper';
-import { useCampaigns } from '../hooks/useCampaigns';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 import { K, spacing, borderRadius, shadows, typography } from '../theme';
 import { formatCurrency, formatNumber, formatPercentage, formatRelativeTime } from '../utils/formatters';
+import { BidStatus, getBids, resolveBid } from '../services/bidding';
 
 interface BidItem {
   id: string;
@@ -18,7 +18,7 @@ interface BidItem {
   changePercent: number;
   reason: string;
   confidence: number;
-  status: 'pending' | 'approved' | 'rejected';
+  status: BidStatus;
   createdAt: string;
   campaignRoas: number;
   campaignSpend: number;
@@ -30,111 +30,42 @@ const BiddingScreen = ({ navigation }) => {
   const [bids, setBids] = useState<BidItem[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [filter, setFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('pending');
-  const [stats, setStats] = useState({ pending: 0, approved: 0, rejected: 0, totalChange: 0 });
 
-  // Mock bid data - in real app would come from API
-  const mockBids: BidItem[] = [
-    {
-      id: 'bid_1',
-      campaignId: 'camp_1',
-      campaignName: 'Summer Sale - Meta',
-      platform: 'meta',
-      currentBid: 2.45,
-      suggestedBid: 2.85,
-      changePercent: 16.3,
-      reason: 'ROAS trending up 23% this week. Competitor bidding increased.',
-      confidence: 87,
-      status: 'pending',
-      createdAt: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
-      campaignRoas: 3.2,
-      campaignSpend: 12500,
-    },
-    {
-      id: 'bid_2',
-      campaignId: 'camp_2',
-      campaignName: 'Brand Awareness - Google',
-      platform: 'google',
-      currentBid: 4.20,
-      suggestedBid: 3.85,
-      changePercent: -8.3,
-      reason: 'CPA increased 15% above target. Reducing bid to maintain efficiency.',
-      confidence: 92,
-      status: 'pending',
-      createdAt: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
-      campaignRoas: 2.1,
-      campaignSpend: 8900,
-    },
-    {
-      id: 'bid_3',
-      campaignId: 'camp_3',
-      campaignName: 'Product Launch - TikTok',
-      platform: 'tiktok',
-      currentBid: 1.75,
-      suggestedBid: 2.10,
-      changePercent: 20.0,
-      reason: 'High engagement rate (8.2%). Scaling bid for viral potential.',
-      confidence: 78,
-      status: 'pending',
-      createdAt: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
-      campaignRoas: 4.5,
-      campaignSpend: 3200,
-    },
-    {
-      id: 'bid_4',
-      campaignId: 'camp_4',
-      campaignName: 'Retargeting - Meta',
-      platform: 'meta',
-      currentBid: 3.50,
-      suggestedBid: 3.50,
-      changePercent: 0,
-      reason: 'Performance stable. Maintaining current bid.',
-      confidence: 95,
-      status: 'approved',
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-      campaignRoas: 2.8,
-      campaignSpend: 15600,
-    },
-    {
-      id: 'bid_5',
-      campaignId: 'camp_5',
-      campaignName: 'Search - Google',
-      platform: 'google',
-      currentBid: 5.80,
-      suggestedBid: 5.20,
-      changePercent: -10.3,
-      reason: 'Keyword quality score dropped. Reducing bid to maintain position.',
-      confidence: 89,
-      status: 'rejected',
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-      campaignRoas: 1.9,
-      campaignSpend: 22400,
-    },
-  ];
-
-  const onRefresh = React.useCallback(async () => {
-    setRefreshing(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    loadBids();
-    setRefreshing(false);
+  const loadBids = useCallback(async () => {
+    try {
+      setBids(await getBids('all'));
+    } catch (error) {
+      Alert.alert('Could not load bids', error instanceof Error ? error.message : 'Please try again.');
+    }
   }, []);
 
-  const loadBids = () => {
-    setBids(mockBids);
-    updateStats();
-  };
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await loadBids();
+    setRefreshing(false);
+  }, [loadBids]);
 
-  const updateStats = () => {
+  const stats = useMemo(() => {
     const pending = bids.filter(b => b.status === 'pending').length;
     const approved = bids.filter(b => b.status === 'approved').length;
     const rejected = bids.filter(b => b.status === 'rejected').length;
     const totalChange = bids.reduce((sum, b) => sum + b.changePercent, 0);
-    setStats({ pending, approved, rejected, totalChange });
-  };
+    return { pending, approved, rejected, totalChange };
+  }, [bids]);
 
   const filteredBids = bids.filter(bid => 
     filter === 'all' || bid.status === filter
   );
+
+  const applyResolution = async (bidIds: string[], resolution: 'approved' | 'rejected') => {
+    const results = await Promise.allSettled(bidIds.map(id => resolveBid(id, resolution)));
+    const resolved = new Set(bidIds.filter((_, i) => results[i].status === 'fulfilled'));
+    setBids(prev => prev.map(b => (resolved.has(b.id) ? { ...b, status: resolution } : b)));
+    const failed = bidIds.length - resolved.size;
+    if (failed > 0) {
+      Alert.alert('Some bids were not updated', `${failed} of ${bidIds.length} could not be ${resolution}. Pull to refresh and try again.`);
+    }
+  };
 
   const handleApprove = async (bidId: string) => {
     const bid = bids.find(b => b.id === bidId);
@@ -148,10 +79,7 @@ const BiddingScreen = ({ navigation }) => {
         { 
           text: 'Approve', 
           style: 'default',
-          onPress: () => {
-            setBids(bids.map(b => b.id === bidId ? { ...b, status: 'approved' } : b));
-            updateStats();
-          }
+          onPress: () => { void applyResolution([bidId], 'approved'); }
         }
       ]
     );
@@ -169,10 +97,7 @@ const BiddingScreen = ({ navigation }) => {
         { 
           text: 'Reject', 
           style: 'destructive',
-          onPress: () => {
-            setBids(bids.map(b => b.id === bidId ? { ...b, status: 'rejected' } : b));
-            updateStats();
-          }
+          onPress: () => { void applyResolution([bidId], 'rejected'); }
         }
       ]
     );
@@ -192,20 +117,15 @@ const BiddingScreen = ({ navigation }) => {
         { text: 'Cancel', style: 'cancel' },
         { 
           text: 'Approve All', 
-          onPress: () => {
-            setBids(bids.map(b => 
-              pendingBids.some(pb => pb.id === b.id) ? { ...b, status: 'approved' } : b
-            ));
-            updateStats();
-          }
+          onPress: () => { void applyResolution(pendingBids.map(b => b.id), 'approved'); }
         }
       ]
     );
   };
 
   useEffect(() => {
-    loadBids();
-  }, []);
+    void loadBids();
+  }, [loadBids]);
 
   if (!isAuthenticated) {
     return <AuthRequiredScreen navigation={navigation} />;

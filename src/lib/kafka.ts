@@ -289,13 +289,17 @@ export async function shutdown(): Promise<void> {
   for (const c of consumers) {
     try {
       await c.disconnect();
-    } catch {}
+    } catch (e) {
+      logger.warn("[Kafka] consumer disconnect failed", { error: (e as Error).message });
+    }
   }
   consumers = [];
   if (producer) {
     try {
       await producer.disconnect();
-    } catch {}
+    } catch (e) {
+      logger.warn("[Kafka] producer disconnect failed", { error: (e as Error).message });
+    }
   }
   producer = null;
   connected = false;

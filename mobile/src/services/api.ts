@@ -6,9 +6,25 @@ import { addToast } from '../stores/slices/uiSlice';
 
 declare const __DEV__: boolean;
 
-const API_BASE_URL = __DEV__ 
-  ? 'http://localhost:3000/api' 
-  : 'https://kiki-app.purplesky-3fddb402.swedencentral.azurecontainerapps.io/api';
+const API_ORIGIN = __DEV__
+  ? 'http://localhost:3000'
+  : 'https://kiki-app.purplesky-3fddb402.swedencentral.azurecontainerapps.io';
+
+export const API_BASE_URL = `${API_ORIGIN}/api/mobile/v1`;
+
+// Server responses are wrapped as { ok: true, data } (see src/app/api/mobile/v1).
+export function unwrapEnvelope<T>(body: unknown): T {
+  if (body && typeof body === 'object' && (body as { ok?: unknown }).ok === true && 'data' in body) {
+    return (body as { data: T }).data;
+  }
+  return body as T;
+}
+
+// For endpoints the mobile API does not implement yet. Fails loudly instead of
+// calling a route that does not exist.
+export function unsupported(feature: string): Promise<never> {
+  return Promise.reject(new Error(`${feature} is not available in the mobile API yet`));
+}
 
 class ApiClient {
   private client: AxiosInstance;
@@ -85,15 +101,15 @@ class ApiClient {
               refreshToken,
             });
 
-            const { token: newToken, refreshToken: newRefreshToken } = response.data;
-            
-            // Update store
+            const { token: newToken, refreshToken: newRefreshToken } = unwrapEnvelope<{
+              token: string;
+              refreshToken: string;
+            }>(response.data);
+
             store.dispatch(refreshAuthToken.fulfilled({
               token: newToken,
               refreshToken: newRefreshToken,
-              user: state.auth.user,
-              tenant: state.auth.tenant,
-            } as any));
+            }));
 
             // Process queued requests
             this.failedQueue.forEach(({ resolve }) => resolve(newToken));
@@ -173,29 +189,29 @@ class ApiClient {
   }
 
   // HTTP Methods
-  async get<T>(url: string, params?: any) {
-    const response = await this.client.get<T>(url, { params });
-    return response.data;
+  async get<T>(url: string, params?: any): Promise<T> {
+    const response = await this.client.get(url, { params });
+    return unwrapEnvelope<T>(response.data);
   }
 
-  async post<T>(url: string, data?: any) {
-    const response = await this.client.post<T>(url, data);
-    return response.data;
+  async post<T>(url: string, data?: any, headers?: Record<string, string>): Promise<T> {
+    const response = await this.client.post(url, data, { headers });
+    return unwrapEnvelope<T>(response.data);
   }
 
-  async put<T>(url: string, data?: any) {
-    const response = await this.client.put<T>(url, data);
-    return response.data;
+  async put<T>(url: string, data?: any): Promise<T> {
+    const response = await this.client.put(url, data);
+    return unwrapEnvelope<T>(response.data);
   }
 
-  async patch<T>(url: string, data?: any) {
-    const response = await this.client.patch<T>(url, data);
-    return response.data;
+  async patch<T>(url: string, data?: any): Promise<T> {
+    const response = await this.client.patch(url, data);
+    return unwrapEnvelope<T>(response.data);
   }
 
-  async delete<T>(url: string) {
-    const response = await this.client.delete<T>(url);
-    return response.data;
+  async delete<T>(url: string): Promise<T> {
+    const response = await this.client.delete(url);
+    return unwrapEnvelope<T>(response.data);
   }
 
   // File upload
@@ -203,7 +219,7 @@ class ApiClient {
     const formData = new FormData();
     formData.append('file', file);
 
-    const response = await this.client.post<T>(url, formData, {
+    const response = await this.client.post(url, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       onUploadProgress: (progressEvent) => {
         if (onProgress && progressEvent.total) {
@@ -211,7 +227,7 @@ class ApiClient {
         }
       },
     });
-    return response.data;
+    return unwrapEnvelope<T>(response.data);
   }
 }
 

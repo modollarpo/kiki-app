@@ -1,5 +1,7 @@
-// GET /api/mobile/v1/agents
+// GET  /api/mobile/v1/agents — agents with 30-day metrics
+// POST /api/mobile/v1/agents — create an agent (starts paused)
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/logger';
 import { getDb } from '@/lib/db';
 import { requireMobileAuth } from '@/lib/mobile/auth';
 
@@ -80,9 +82,49 @@ export async function GET(request: NextRequest) {
       data: { agents: agentsWithMetrics, summary },
     });
   } catch (error) {
-    console.error('Get agents error:', error);
+    logger.error('Get agents error:', { error: error instanceof Error ? error.message : String(error) });
     return NextResponse.json(
       { ok: false, error: 'Failed to fetch agents', code: 'FETCH_FAILED' },
+      { status: 500 }
+    );
+  }
+}
+
+const AGENT_TYPE_PATTERN = /^[a-z_]{2,40}$/;
+
+export async function POST(request: NextRequest) {
+  try {
+    const authResult = await requireMobileAuth(request);
+    if (!authResult.ok) return authResult.response;
+    const { auth } = authResult;
+
+    const body = (await request.json().catch(() => null)) as
+      | { name?: unknown; type?: unknown; config?: unknown }
+      | null;
+    if (!body) {
+      return NextResponse.json({ ok: false, error: 'Invalid JSON body', code: 'INVALID_INPUT' }, { status: 400 });
+    }
+    if (typeof body.name !== 'string' || !body.name.trim()) {
+      return NextResponse.json({ ok: false, error: 'name is required', code: 'VALIDATION_ERROR' }, { status: 400 });
+    }
+    if (typeof body.type !== 'string' || !AGENT_TYPE_PATTERN.test(body.type)) {
+      return NextResponse.json({ ok: false, error: 'type must be a lowercase agent type', code: 'VALIDATION_ERROR' }, { status: 400 });
+    }
+    const config = body.config && typeof body.config === 'object' ? body.config : {};
+
+    const db = await getDb();
+    const id = crypto.randomUUID();
+    await db.prepare(`
+      INSERT INTO agents (id, tenant_id, name, type, status, config, created_at)
+      VALUES (?, ?, ?, ?, 'paused', ?, ?)
+    `).run(id, auth.tenantId, body.name.trim().slice(0, 100), body.type, JSON.stringify(config), new Date().toISOString());
+
+    const agent = await db.prepare('SELECT * FROM agents WHERE id = ? AND tenant_id = ?').get(id, auth.tenantId);
+    return NextResponse.json({ ok: true, data: { agent } }, { status: 201 });
+  } catch (error) {
+    logger.error('Create agent error:', { error: error instanceof Error ? error.message : String(error) });
+    return NextResponse.json(
+      { ok: false, error: 'Failed to create agent', code: 'CREATE_FAILED' },
       { status: 500 }
     );
   }

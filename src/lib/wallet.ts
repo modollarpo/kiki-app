@@ -359,7 +359,8 @@ export async function withdrawFromWallet(
   tenantId: string,
   amount: number,
   destination: string,
-  description: string
+  description: string,
+  idempotencyKey?: string
 ): Promise<{ success: boolean; balance?: number; transferId?: string; code?: string; error?: string }> {
   if (!Number.isFinite(amount) || amount <= 0) {
     return { success: false, error: "Amount must be a positive number" };
@@ -369,7 +370,7 @@ export async function withdrawFromWallet(
   const wallet = await db.prepare(
     "SELECT id, balance FROM wallets WHERE tenant_id = ?"
   ).get<WalletRow>(tenantId);
-  if (!wallet) return { success: false, error: "Wallet not found" };
+  if (!wallet) return { success: false, code: "WALLET_NOT_FOUND", error: "Wallet not found" };
 
   if (!stripeEnabled || !stripe) {
     return {
@@ -387,18 +388,29 @@ export async function withdrawFromWallet(
     };
   }
 
+  // Claim the transaction (and its idempotency key) before debiting, so a
+  // duplicate request is rejected before any balance change.
+  const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
+  const claimKey = idempotencyKey ? `withdraw:${tenantId}:${idempotencyKey}` : null;
+  const claim = await db.prepare(`
+    INSERT OR IGNORE INTO wallet_transactions (id, wallet_id, type, amount, description, status, idempotency_key, created_at)
+    VALUES (?, ?, 'withdrawal', ?, ?, 'pending', ?, datetime('now'))
+  `).run(txId, wallet.id, amount, description, claimKey);
+  if (claim.changes === 0 && claimKey) {
+    const prior = await db.prepare(
+      "SELECT status FROM wallet_transactions WHERE idempotency_key = ?"
+    ).get<{ status: string }>(claimKey);
+    if (prior?.status === "pending") return { success: false, code: "IN_PROGRESS", error: "Withdrawal already in progress" };
+    return { success: prior?.status !== "failed", code: "ALREADY_APPLIED" };
+  }
+
   const res = await db.prepare(
     "UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?"
   ).run(amount, wallet.id, amount);
   if (!res.changes) {
-    return { success: false, error: "Insufficient wallet balance" };
+    await db.prepare("UPDATE wallet_transactions SET status = 'failed' WHERE id = ?").run(txId);
+    return { success: false, code: "INSUFFICIENT_FUNDS", error: "Insufficient wallet balance" };
   }
-
-  const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
-  await db.prepare(`
-    INSERT INTO wallet_transactions (id, wallet_id, type, amount, description, status, created_at)
-    VALUES (?, ?, 'withdrawal', ?, ?, 'pending', datetime('now'))
-  `).run(txId, wallet.id, amount, description);
 
   try {
     const transfer = await stripe.transfers.create({
@@ -452,46 +464,62 @@ export async function spendFromWallet(
   if (!Number.isFinite(amount) || amount <= 0) {
     return { success: false, error: "INVALID_AMOUNT" };
   }
-
-  const db = await getDb();
-
-  // 1. Idempotency — a replay of the same key returns the original outcome.
-  const prior = await db.prepare(
-    "SELECT id, status FROM wallet_transactions WHERE idempotency_key = ?"
-  ).get<{ id: string; status: string }>(idempotencyKey);
-  if (prior) {
-    const bal = await getWalletBalance(tenantId);
-    return {
-      success: prior.status !== "failed",
-      transactionId: prior.id,
-      balanceAfter: bal.balance,
-      alreadyApplied: true,
-    };
+  if (!idempotencyKey) {
+    return { success: false, error: "IDEMPOTENCY_KEY_REQUIRED" };
   }
 
+  const db = await getDb();
   const wallet = await db.prepare(
     "SELECT id, balance FROM wallets WHERE tenant_id = ?"
   ).get<WalletRow>(tenantId);
   if (!wallet) return { success: false, error: "WALLET_NOT_FOUND" };
 
-  // 2. Atomic conditional debit.
+  // 1. Claim the idempotency key BEFORE any money moves. The partial unique
+  //    index on wallet_transactions.idempotency_key makes this insert the
+  //    serialization point: exactly one caller can claim a given key.
+  const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
+  const claim = await db.prepare(`
+    INSERT OR IGNORE INTO wallet_transactions
+      (id, wallet_id, type, amount, description, campaign, status, idempotency_key, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, datetime('now'))
+  `).run(txId, wallet.id, options?.type ?? "debit", amount, description, options?.campaign ?? null, idempotencyKey);
+  if (claim.changes === 0) {
+    return replayOutcome(tenantId, idempotencyKey);
+  }
+
+  // 2. Atomic conditional debit — can never drive the balance negative.
   const res = await db.prepare(
     "UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?"
   ).run(amount, wallet.id, amount);
   if (!res.changes) {
+    await db.prepare("UPDATE wallet_transactions SET status = 'failed' WHERE id = ?").run(txId);
     return { success: false, error: "INSUFFICIENT_BALANCE" };
   }
 
-  // 3. Record the transaction. ON CONFLICT DO NOTHING (INSERT OR IGNORE)
-  //    keeps a concurrent duplicate key from double-counting.
-  const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
-  await db.prepare(`
-    INSERT OR IGNORE INTO wallet_transactions
-      (id, wallet_id, type, amount, description, campaign, status, idempotency_key, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, 'settled', ?, datetime('now'))
-  `).run(txId, wallet.id, options?.type ?? "debit", amount, description, options?.campaign ?? null, idempotencyKey);
+  await db.prepare("UPDATE wallet_transactions SET status = 'settled' WHERE id = ?").run(txId);
+  const bal = await getWalletBalance(tenantId);
+  return { success: true, transactionId: txId, balanceAfter: bal.balance };
+}
 
-  return { success: true, transactionId: txId, balanceAfter: wallet.balance - amount };
+// Outcome for a request whose idempotency key was already claimed.
+async function replayOutcome(tenantId: string, idempotencyKey: string): Promise<SpendResult> {
+  const db = await getDb();
+  const prior = await db.prepare(
+    "SELECT id, status FROM wallet_transactions WHERE idempotency_key = ?"
+  ).get<{ id: string; status: string }>(idempotencyKey);
+  if (!prior) return { success: false, error: "IDEMPOTENCY_CONFLICT" };
+  // A claim still pending means the first request is in flight (or crashed
+  // mid-flight); reporting success here could hide an unapplied debit.
+  if (prior.status === "pending") {
+    return { success: false, error: "IN_PROGRESS", transactionId: prior.id };
+  }
+  const bal = await getWalletBalance(tenantId);
+  return {
+    success: prior.status !== "failed",
+    transactionId: prior.id,
+    balanceAfter: bal.balance,
+    alreadyApplied: true,
+  };
 }
 
 // ── Record Card Transaction ────────────────────────────────

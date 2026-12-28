@@ -16,6 +16,7 @@ import crypto from "crypto";
 import { resolveApproval, getApproval } from "@/lib/slack";
 import { getDb } from "@/lib/db";
 import { decryptToken } from "@/lib/connectors/base";
+import { logger } from "@/lib/logger";
 
 const SIGNING_SECRET = process.env.SLACK_SIGNING_SECRET ?? "";
 
@@ -97,12 +98,12 @@ async function executeBidChange(approvalId: string): Promise<{ ok: boolean; erro
       pushPlatformCampaignId = pushResult.platformCampaignId;
       if (!pushResult.applied) {
         pushError = pushResult.error ?? pushResult.skippedReason ?? "platform push not applied";
-        console.error("[Slack] Platform push not applied after approval:", pushError);
+        logger.error("[Slack] Platform push not applied after approval", { pushError });
       }
     } catch (err) {
       pushError = String(err);
       // Log failure but don't block — the DB is already updated
-      console.error("[Slack] Platform push failed after approval:", err);
+      logger.error("[Slack] Platform push failed after approval", { error: pushError });
     }
   }
 
