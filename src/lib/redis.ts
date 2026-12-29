@@ -151,8 +151,8 @@ export class RedisClient {
     return this.connecting;
   }
 
-  private onData(chunk: Buffer): void {
-    this.buffer += chunk.toString("utf8");
+  private onData(chunk: Buffer | string): void {
+    this.buffer += typeof chunk === "string" ? chunk : chunk.toString("utf8");
     while (this.pending.length > 0) {
       const parsed = parseRespReply(this.buffer);
       if (!parsed) break;

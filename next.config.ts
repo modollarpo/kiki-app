@@ -7,9 +7,7 @@ const nextConfig: NextConfig = {
 
   // ── TypeScript ──────────────────────────────────────────
   // Type-checking runs during build. `npm run type-check` (tsc) is the
-  // source of truth. Local Next.js type shims in types/next-shims.d.ts
-  // are used because the installed `next` package ships without bundled
-  // .d.ts declarations in this environment.
+  // source of truth. Both use Next.js bundled TypeScript declarations.
   typescript: {
     ignoreBuildErrors: false,
   },
