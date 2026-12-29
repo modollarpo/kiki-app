@@ -131,6 +131,15 @@ class SharedStream {
 // component would starve other requests.
 const sharedStreams = new Map<string, { stream: SharedStream; refs: number }>();
 
+if (typeof window !== "undefined") {
+  // Abort active streams on page unload so browser HTTP/1.1 sockets are released
+  // immediately instead of lingering until server heartbeat timeout.
+  window.addEventListener("pagehide", () => {
+    for (const { stream } of sharedStreams.values()) stream.close();
+    sharedStreams.clear();
+  });
+}
+
 function acquireStream(url: string, token: string): { key: string; stream: SharedStream } {
   const key = `${url}\n${token}`;
   let entry = sharedStreams.get(key);

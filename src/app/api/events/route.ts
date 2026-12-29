@@ -1,8 +1,9 @@
 import { eventBus } from "@/lib/events";
 import { getUserFromRequest } from "@/lib/auth";
-import { handleApiError } from "@/lib/logger";
 
 export const dynamic = "force-dynamic";
+
+const HEARTBEAT_INTERVAL_MS = 15000;
 
 export async function GET(req: Request) {
   const user = getUserFromRequest(req);
@@ -14,35 +15,53 @@ export async function GET(req: Request) {
   }
 
   const encoder = new TextEncoder();
+  let heartbeat: ReturnType<typeof setInterval> | undefined;
+  let activeController: ReadableStreamDefaultController<Uint8Array> | null = null;
 
-  const stream = new ReadableStream({
+  const cleanup = () => {
+    if (heartbeat) {
+      clearInterval(heartbeat);
+      heartbeat = undefined;
+    }
+    if (activeController) {
+      eventBus.removeSSEClient(activeController);
+      activeController = null;
+    }
+  };
+
+  const stream = new ReadableStream<Uint8Array>({
     start(controller) {
-      // Send initial connection event
-      controller.enqueue(encoder.encode(`event: connected\ndata: ${JSON.stringify({ ok: true, time: Date.now() })}\n\n`));
+      activeController = controller;
+      try {
+        controller.enqueue(
+          encoder.encode(`event: connected\ndata: ${JSON.stringify({ ok: true, time: Date.now() })}\n\n`)
+        );
+      } catch {
+        cleanup();
+        return;
+      }
 
       // Register as SSE client, scoped to the authenticated tenant so we
       // never broadcast another tenant's events to this session.
       eventBus.addSSEClient(controller, user.tenantId);
 
-      // Send heartbeat every 15 seconds
-      const heartbeat = setInterval(() => {
+      heartbeat = setInterval(() => {
         try {
-          controller.enqueue(encoder.encode(`: heartbeat\n\n`));
+          controller.enqueue(encoder.encode(": heartbeat\n\n"));
         } catch {
-          clearInterval(heartbeat);
-          eventBus.removeSSEClient(controller);
+          cleanup();
         }
-      }, 15000);
+      }, HEARTBEAT_INTERVAL_MS);
 
-      // Clean up on close
-      controller.close = (() => {
-        const origClose = controller.close.bind(controller);
-        return () => {
-          clearInterval(heartbeat);
-          eventBus.removeSSEClient(controller);
-          origClose();
-        };
-      })() as typeof controller.close;
+      // Clean up immediately when the client disconnects or aborts the fetch.
+      if (req.signal.aborted) {
+        cleanup();
+      } else {
+        req.signal.addEventListener("abort", cleanup, { once: true });
+      }
+    },
+    cancel() {
+      cleanup();
     },
   });
 

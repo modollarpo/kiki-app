@@ -1,7 +1,7 @@
 "use client";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { auth, type AuthResponse } from "@/lib/api";
+import { auth, ApiError, type AuthResponse } from "@/lib/api";
 
 interface AuthState {
   token: string | null;
@@ -68,8 +68,12 @@ export const useAuth = create<AuthState>()(
         try {
           const res = await auth.me(token);
           set({ user: res.user });
-        } catch {
-          set({ token: null, user: null });
+        } catch (err) {
+          // Only clear the session when the server explicitly rejects the token.
+          // Transient network/timeout/server errors must not log the user out.
+          if (err instanceof ApiError && err.status === 401) {
+            set({ token: null, user: null });
+          }
         }
       },
     }),

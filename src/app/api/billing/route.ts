@@ -50,6 +50,13 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { action } = body;
 
+    // Billing mutations (invoice generation, subscription creation, usage recording)
+    // are restricted to finance/admin roles. Plan self-serve changes use /api/billing/change-plan.
+    const BILLING_WRITE_ROLES = new Set(["admin", "superadmin", "finance"]);
+    if (!BILLING_WRITE_ROLES.has(user.role)) {
+      return Response.json({ ok: false, error: "Forbidden" }, { status: 403 });
+    }
+
     switch (action) {
       case "record_usage": {
         const { type, quantity, metadata } = body;
