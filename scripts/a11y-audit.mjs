@@ -58,16 +58,32 @@ async function loginAndGetState(browser, viewport) {
     await page.waitForSelector('input[type="email"]', { timeout: 120000 });
     await page.fill('input[type="email"]', EMAIL);
     await page.fill('input[type="password"]', PASSWORD);
-    await Promise.all([
-      page
-        .waitForResponse(
-          (r) => r.url().includes("/api/auth/login") && r.request().method() === "POST",
-          { timeout: 90000 }
-        )
-        .catch(() => {}),
+    const [loginRes] = await Promise.all([
+      page.waitForResponse(
+        (r) => r.url().includes("/api/auth/login") && r.request().method() === "POST",
+        { timeout: 90000 }
+      ),
       page.getByRole("button", { name: /sign in/i }).first().click(),
     ]);
+    if (!loginRes.ok()) {
+      console.log(`[a11y] login API returned HTTP ${loginRes.status()}`);
+      await ctx.close();
+      return null;
+    }
     await page.waitForTimeout(1500);
+    const hasToken = await page.evaluate(() => {
+      try {
+        const raw = localStorage.getItem("kiki-auth");
+        return Boolean(raw && JSON.parse(raw)?.state?.token);
+      } catch {
+        return false;
+      }
+    });
+    if (!hasToken) {
+      console.log("[a11y] login API returned 200 but no auth token was persisted");
+      await ctx.close();
+      return null;
+    }
     const state = await ctx.storageState();
     await ctx.close();
     return state;

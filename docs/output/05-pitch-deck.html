@@ -1,805 +1,941 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<title>KIKI Agent™ — Enterprise Pitch Deck (Q4 2026)</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
-  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
-
   @page {
-    size: A4;
-    margin: 20mm 22mm 25mm 22mm;
-    @bottom-center {
-      content: "KIKI Agent™ — STOREGRILL INC LTD | Confidential";
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7pt;
-      color: #6B7280;
-    }
-    @bottom-right {
-      content: counter(page);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7pt;
-      color: #6B7280;
-    }
+    size: 13.333in 7.5in;
+    margin: 0;
   }
-
-  * { box-sizing: border-box; }
-
-  body {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 10pt;
-    line-height: 1.55;
-    color: #111827;
-    max-width: 170mm;
-    margin: 0 auto;
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html, body {
+    margin: 0;
     padding: 0;
+    background: #030712;
+    color: #f9fafb;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 0.55in 0.65in 0.45in 0.65in;
+    background: linear-gradient(145deg, #030712 0%, #0b1220 60%, #0f172a 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
   }
 
-  /* --- Cover Page --- */
-  .cover {
-    page-break-after: always;
+  /* Cover */
+  .slide-cover {
+    background: radial-gradient(circle at 80% 20%, rgba(59,130,246,0.16), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(16,185,129,0.12), transparent 40%),
+                #030712;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pill {
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #10b981;
+    background: rgba(16,185,129,0.12);
+    border: 1px solid rgba(16,185,129,0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .brand-mark {
+    font-size: 9.5pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+  }
+  .cover-center {
+    margin: auto 0;
+  }
+  .cover-center h1 {
+    font-size: 48pt;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .cover-center h2 {
+    font-size: 20pt;
+    font-weight: 500;
+    margin: 0 0 18px 0;
+    color: #93c5fd;
+  }
+  .hero-tagline {
+    font-size: 15pt;
+    font-weight: 600;
+    color: #10b981;
+    margin: 0;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    border-top: 1px solid #1f2937;
+    padding-top: 16px;
+  }
+  .meta-box {
+    background: rgba(17,24,39,0.85);
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .meta-label {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+    margin-bottom: 4px;
+  }
+  .meta-val {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #f9fafb;
+  }
+
+  /* Standard Slide Header */
+  .slide-header .kicker {
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #3b82f6;
+    margin-bottom: 6px;
+  }
+  .slide-header h2 {
+    font-size: 24pt;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+  }
+  .slide-header .lead {
+    font-size: 11.5pt;
+    color: #cbd5e1;
+    margin: 0;
+    max-width: 10.5in;
+    line-height: 1.4;
+  }
+
+  .slide-body {
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
-    min-height: 250mm;
-    padding: 0;
+    gap: 16px;
+    margin: 14px 0;
   }
-  .cover .brand {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 36pt;
+
+  /* Cards */
+  .cards-row {
+    display: grid;
+    gap: 18px;
+  }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card-badge {
+    font-size: 8pt;
     font-weight: 700;
-    color: #005CFF;
-    letter-spacing: -0.02em;
-    margin-bottom: 8pt;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
   }
-  .cover .tagline {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11pt;
-    color: #6B7280;
-    letter-spacing: 0.02em;
-    margin-bottom: 40pt;
+  .card h3 {
+    font-size: 13.5pt;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    color: #ffffff;
   }
-  .cover .doc-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 18pt;
-    font-weight: 500;
-    color: #111827;
-    margin-bottom: 20pt;
-    max-width: 140mm;
-  }
-  .cover .divider {
-    width: 60mm;
-    height: 1pt;
-    background: #005CFF;
-    margin: 16pt auto;
-  }
-  .cover .meta {
-    font-family: 'Inter', sans-serif;
-    font-size: 9pt;
-    color: #6B7280;
-    line-height: 1.8;
-    margin-top: 20pt;
-  }
-  .cover .legal {
-    font-family: 'Inter', sans-serif;
-    font-size: 7.5pt;
-    color: #9CA3AF;
-    margin-top: 50pt;
+  .card p {
+    font-size: 10.5pt;
     line-height: 1.5;
+    color: #cbd5e1;
+    margin: 0;
   }
 
-  /* --- Headings --- */
-  h1 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 18pt;
-    font-weight: 700;
-    color: #005CFF;
-    margin-top: 24pt;
-    margin-bottom: 12pt;
-    padding-bottom: 4pt;
-    border-bottom: 1.5pt solid #005CFF;
-    page-break-after: avoid;
+  /* Tables */
+  .table-wrap {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    overflow: hidden;
   }
-  h2 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13pt;
-    font-weight: 700;
-    color: #111827;
-    margin-top: 18pt;
-    margin-bottom: 8pt;
-    page-break-after: avoid;
-  }
-  h3 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11pt;
-    font-weight: 500;
-    color: #374151;
-    margin-top: 14pt;
-    margin-bottom: 6pt;
-    page-break-after: avoid;
-  }
-  h4 {
-    font-family: 'Inter', sans-serif;
-    font-size: 10pt;
-    font-weight: 700;
-    color: #111827;
-    margin-top: 12pt;
-    margin-bottom: 4pt;
-  }
-
-  p { margin: 4pt 0 8pt 0; }
-
-  /* --- Tables --- */
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 10pt 0;
-    font-size: 8.5pt;
+    font-size: 10pt;
   }
   th {
-    font-family: 'JetBrains Mono', monospace;
+    background: #1e293b;
+    color: #93c5fd;
     font-weight: 700;
-    background: #005CFF;
-    color: #FFFFFF;
     text-align: left;
-    padding: 5pt 6pt;
-    font-size: 8pt;
+    padding: 11px 14px;
+    border-bottom: 1px solid #334155;
+    font-size: 9.5pt;
+    letter-spacing: 0.03em;
   }
   td {
-    padding: 4pt 6pt;
-    border-bottom: 0.5pt solid #E5E7EB;
+    padding: 10px 14px;
+    border-bottom: 1px solid #1f2937;
+    color: #e5e7eb;
+    line-height: 1.35;
   }
-  tr:nth-child(even) td {
-    background: #F9FAFB;
+  tr:last-child td {
+    border-bottom: none;
   }
-
-  /* --- Lists --- */
-  ul, ol { margin: 4pt 0; padding-left: 18pt; }
-  li { margin-bottom: 2pt; }
-
-  /* --- Code / Monospace --- */
-  code, pre {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 8pt;
-    background: #F3F4F6;
-    padding: 1pt 3pt;
-    border-radius: 2px;
-  }
-  pre {
-    padding: 6pt 8pt;
-    line-height: 1.3;
-    overflow-x: auto;
-    white-space: pre-wrap;
-    word-wrap: break-word;
+  .td-strong {
+    font-weight: 600;
+    color: #ffffff;
   }
 
-  /* --- Blockquote --- */
-  blockquote {
-    border-left: 3pt solid #005CFF;
-    margin: 10pt 0;
-    padding: 6pt 12pt;
-    background: #F0F4FF;
-    font-style: italic;
-    color: #374151;
+  /* Flow */
+  .flow-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .flow-step {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-top: 3px solid #3b82f6;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .flow-num {
+    font-size: 18pt;
+    font-weight: 800;
+    color: #10b981;
+    margin-bottom: 8px;
+  }
+  .flow-step h4 {
+    font-size: 11.5pt;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #ffffff;
+  }
+  .flow-step p {
+    font-size: 9.5pt;
+    line-height: 1.45;
+    color: #cbd5e1;
+    margin: 0;
   }
 
-  /* --- HR --- */
-  hr {
-    border: none;
-    border-top: 0.5pt solid #D1D5DB;
-    margin: 16pt 0;
+  /* 2x2 Grid */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .grid-card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .grid-card h4 {
+    font-size: 12pt;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #ffffff;
+  }
+  .grid-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #cbd5e1;
+    font-size: 10pt;
+    line-height: 1.5;
   }
 
-  /* --- Page break --- */
-  .page-break { page-break-before: always; }
-
-  /* --- TOC --- */
-  .toc { margin: 12pt 0; }
-  .toc a {
-    display: block;
-    padding: 2pt 0;
-    color: #005CFF;
-    text-decoration: none;
-    font-size: 9pt;
-    font-family: 'Inter', sans-serif;
+  /* KPIs & Bullets */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
   }
-  .toc a:hover { text-decoration: underline; }
-
-  /* --- Accent highlight --- */
-  .accent-box {
-    background: #F0F4FF;
-    border: 0.5pt solid #D1D9E8;
-    border-radius: 3px;
-    padding: 8pt 10pt;
-    margin: 10pt 0;
-    font-size: 9pt;
+  .kpi-card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 16px 18px;
   }
-  .accent-box strong { color: #005CFF; }
+  .kpi-val {
+    font-size: 26pt;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .kpi-lbl {
+    font-size: 9.5pt;
+    color: #cbd5e1;
+    font-weight: 500;
+  }
+  .clean-bullets {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #e5e7eb;
+  }
+  .clean-bullets li {
+    margin-bottom: 6px;
+  }
 
-  strong { color: #111827; }
-  em { color: #6B7280; }
-  a { color: #005CFF; }
+  /* Split */
+  .split-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .split-box {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .split-box h4 {
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+  }
+  .split-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #e5e7eb;
+  }
+  .split-box li {
+    margin-bottom: 8px;
+  }
+
+  /* Footer */
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #1f2937;
+    padding-top: 10px;
+    font-size: 8.5pt;
+    color: #9ca3af;
+  }
+  .footer-note {
+    color: #cbd5e1;
+    font-weight: 500;
+  }
 </style>
 </head>
 <body>
 
-<div class="cover">
-  <div class="brand">KIKI Agent™</div>
-  <div class="tagline">Autonomous LTV Campaign Execution</div>
-  <div class="divider"></div>
-  <div class="doc-title">KIKI Agent™ — Pitch Deck Narrative</div>
-  <div class="meta">
-    <strong>Founder:</strong> Ariyo Dolapo<br>
-    <strong>Date:</strong> 26 July 2026<br>
-    <strong>Status:</strong> Confidential — Investor Presentation Script
-  </div>
-  <div class="legal">
-    KIKI Agent™ — A STOREGRILL INC LTD Company<br>
-    Registered in England & Wales
-  </div>
-</div>
+      <section class="slide slide-cover">
+        <div class="cover-glow"></div>
+        <div class="cover-top">
+          <span class="pill">PRE-SEED &amp; VENTURE STUDIO EDITION · Q4 2026</span>
+          <span class="brand-mark">STOREGRILL INC LTD</span>
+        </div>
+        <div class="cover-center">
+          <h1>KIKI Agent™</h1>
+          <h2>Autonomous LTV Campaign Execution Platform</h2>
+          <p class="hero-tagline">“Your £149 order becomes a £639 signal.”</p>
+        </div>
+        <div class="cover-meta">
+          
+            <div class="meta-box">
+              <div class="meta-label">Legal Entity</div>
+              <div class="meta-val">STOREGRILL INC LTD (England &amp; Wales)</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Live Platform</div>
+              <div class="meta-val">https://keekii.net</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Founder</div>
+              <div class="meta-val">Ariyo Dolapo — Product &amp; Engineering</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Raise</div>
+              <div class="meta-val">£350K Pre-Seed (SEIS-Eligible)</div>
+            </div>
+        </div>
+      </section>
+    
 
-<h1>KIKI Agent™ — Pitch Deck Narrative</h1>
-<p><strong>A STOREGRILL INC LTD Company</strong> — Registered in England &amp; Wales</p>
-<h2>Slide 1 — Title</h2>
-<p><strong>KIKI Agent™</strong><br>Autonomous LTV Campaign Execution Platform</p>
-<p><em>Tagline:</em> Your £149 order becomes a £639 signal.</p>
-<p><strong>KIKI Agent™ — A STOREGRILL INC LTD Company</strong><br><em>Registered in England &amp; Wales</em></p>
-<hr>
-<h2>Slide 2 — The Problem: Ad Platforms Are Flying Blind</h2>
-<p>Every advertiser sends raw transaction values to ad platforms. The platform optimises toward a £149 order, never knowing that customer is worth £639 over 90 days.</p>
-<p><strong>The result:</strong></p>
-<ul>
-<li>CPA optimisation becomes a race to the bottom</li>
-<li>Best customers are undervalued by 3–4×</li>
-<li>Lookalike audiences are built on the wrong signal</li>
-<li>68% of D2C brands report declining ROAS (2025–2026)</li>
-</ul>
-<p><em>Ad platforms optimise toward what you send them. If you send raw orders, you get raw results.</em></p>
-<hr>
-<h2>Slide 3 — The Solution: LTV-Enriched Bidding</h2>
-<p>KIKI Agent intercepts every conversion server-side, predicts 90-day LTV in 38ms, and enriches the signal.</p>
-<table>
-<thead>
-<tr>
-<th>Metric</th>
-<th>Before KIKI</th>
-<th>With KIKI</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Signal sent to Meta</td>
-<td>£149 (raw order)</td>
-<td>£639 (predicted LTV)</td>
-</tr>
-<tr>
-<td>Bid optimisation target</td>
-<td>Low-value buyer</td>
-<td>High-LTV customer</td>
-</tr>
-<tr>
-<td>Lookalike audience seed</td>
-<td>One-time purchaser</td>
-<td>Repeat buyer profile</td>
-</tr>
-<tr>
-<td>ROAS trajectory</td>
-<td>Declining</td>
-<td>Improving</td>
-</tr>
-</tbody></table>
-<p><strong>It&#39;s not a bidder. It&#39;s an execution platform.</strong></p>
-<hr>
-<h2>Slide 4 — How It Works</h2>
-<pre><code>Checkout → KIKI Webhook → Fraud Scan (18ms)
-                              ↓
-                    LTV Prediction (38ms, R²=0.91)
-                              ↓
-                    Signal Enrichment (order → LTV)
-                              ↓
-                    CAPI Delivery → 14 Platforms
-                              ↓
-                Platforms Optimise Toward LTV
-</code></pre>
-<p><strong>Key differentiator:</strong> Fraud detection runs <em>before</em> enrichment. Competitors enrich first and detect fraud later (or never) — their models learn to optimise toward bots.</p>
-<hr>
-<h2>Slide 5 — Product: 42 Dashboard Surfaces</h2>
-<p>KIKI provides a full command centre, not an API:</p>
-<table>
-<thead>
-<tr>
-<th>Group</th>
-<th>Surfaces</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Overview</strong></td>
-<td>Command Centre, Campaigns, Signals, Agents, Guides</td>
-</tr>
-<tr>
-<td><strong>Intelligence</strong></td>
-<td>SyncBrain AI Chat, Analytics, Intelligence, Competitive, MMM, B2B, Scenarios</td>
-</tr>
-<tr>
-<td><strong>Finance</strong></td>
-<td>Wallet, Billing, P&amp;L, Margins, Influencers</td>
-</tr>
-<tr>
-<td><strong>Operations</strong></td>
-<td>OaaS, Workflow, Reports, Warehouse, Fraud, Anomaly, Commerce, Competitor</td>
-</tr>
-<tr>
-<td><strong>CRM &amp; Content</strong></td>
-<td>CRM, Creative Library, Creative AI, Creative Attribution</td>
-</tr>
-<tr>
-<td><strong>System</strong></td>
-<td>AI Ops, Admin, Developer, Audit, Notifications, KYC, Consent, Settings</td>
-</tr>
-</tbody></table>
-<p>Each surface is fully built, live, and responsive (320px–1920px).</p>
-<hr>
-<h2>Slide 6 — Technology Architecture</h2>
-<table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Technology</th>
-<th>Performance</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>LTV Prediction</td>
-<td>Proprietary ensemble ML</td>
-<td>38ms, R²=0.91</td>
-</tr>
-<tr>
-<td>AI Routing</td>
-<td>SyncBrain™ — 7 models</td>
-<td>12ms routing</td>
-</tr>
-<tr>
-<td>Fast Bidding</td>
-<td>Groq (Llama 3.1 8B)</td>
-<td>&lt;200ms</td>
-</tr>
-<tr>
-<td>Heavy AI</td>
-<td>Azure GPT-4o / GPT-4o-mini</td>
-<td>Tiered (30s max)</td>
-</tr>
-<tr>
-<td>Event Bus</td>
-<td>Apache Kafka — 14 topics, 82 events</td>
-<td>Real-time</td>
-</tr>
-<tr>
-<td>Data</td>
-<td>PostgreSQL / better-sqlite3</td>
-<td>Multi-tenant</td>
-</tr>
-<tr>
-<td>Infrastructure</td>
-<td>Azure Container Apps + Bicep</td>
-<td>Auto-scaling</td>
-</tr>
-<tr>
-<td>CI/CD</td>
-<td>GitHub Actions + ACR Build</td>
-<td>Fully automated</td>
-</tr>
-</tbody></table>
-<p><strong>6 Autonomous AI Agents:</strong> Bidding, Creative, Pacing, Signals, SyncBrain, OaaS</p>
-<hr>
-<h2>Slide 7 — Traction</h2>
-<table>
-<thead>
-<tr>
-<th>Milestone</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Product v2.0.0</td>
-<td>✅ Live in production</td>
-</tr>
-<tr>
-<td>42 dashboard pages</td>
-<td>✅ Deployed</td>
-</tr>
-<tr>
-<td>75+ API routes</td>
-<td>✅ Live</td>
-</tr>
-<tr>
-<td>14 ad platform connectors</td>
-<td>✅ All integrated</td>
-</tr>
-<tr>
-<td>6 AI agents</td>
-<td>✅ Operational</td>
-</tr>
-<tr>
-<td>Fraud detection engine</td>
-<td>✅ Live (99.2% detection, 0.03% false positive)</td>
-</tr>
-<tr>
-<td>146 passing tests</td>
-<td>✅ 0 TypeScript errors</td>
-</tr>
-<tr>
-<td>CI/CD pipeline</td>
-<td>✅ Automated build → deploy</td>
-</tr>
-<tr>
-<td>Google SSO, password reset, onboarding</td>
-<td>✅ Enterprise auth</td>
-</tr>
-<tr>
-<td>Email service (SMTP)</td>
-<td>✅ Ready (awaiting credentials)</td>
-</tr>
-</tbody></table>
-<p><strong>Built solo by Ariyo Dolapo — 10+ years digital industry.</strong></p>
-<hr>
-<h2>Slide 8 — Market Opportunity</h2>
-<table>
-<thead>
-<tr>
-<th>Metric</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Global digital ad spend (2026)</td>
-<td>$745B</td>
-</tr>
-<tr>
-<td>AI-powered ad optimisation</td>
-<td>$4.7B (CAGR 32.4%)</td>
-</tr>
-<tr>
-<td>Server-side CAPI/enrichment</td>
-<td>$1.1B (CAGR 41.2%)</td>
-</tr>
-<tr>
-<td>KIKI&#39;s SAM</td>
-<td>$3.4B</td>
-</tr>
-<tr>
-<td>Target customers</td>
-<td>38,700 mid-market D2C + agencies</td>
-</tr>
-</tbody></table>
-<p><strong>Key tailwinds:</strong></p>
-<ul>
-<li>Meta CAPI is mandatory — every advertiser needs server-side events</li>
-<li>Privacy regulation killed third-party signals — first-party LTV is the new frontier</li>
-<li>ROAS compression is driving demand for optimisation technology</li>
-<li>AI-native ad tech is the fastest-growing segment in marketing software</li>
-</ul>
-<hr>
-<h2>Slide 9 — Competitive Landscape</h2>
-<table>
-<thead>
-<tr>
-<th>Company</th>
-<th>LTV Enrichment</th>
-<th>6 AI Agents</th>
-<th>14 Platforms</th>
-<th>Fraud-First</th>
-<th>Starting Price</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>KIKI Agent</strong></td>
-<td>✅ 38ms</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td><strong>£599/mo</strong></td>
-</tr>
-<tr>
-<td>Google Smart Bidding</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌ Google only</td>
-<td>❌</td>
-<td>Free</td>
-</tr>
-<tr>
-<td>Meta Advantage+</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌ Meta only</td>
-<td>❌</td>
-<td>Free</td>
-</tr>
-<tr>
-<td>Adobe Experience Cloud</td>
-<td>❌ Batch</td>
-<td>❌</td>
-<td>Partial</td>
-<td>❌</td>
-<td>~$5K/mo</td>
-</tr>
-<tr>
-<td>Smartly.io</td>
-<td>❌</td>
-<td>Partial</td>
-<td>8</td>
-<td>❌</td>
-<td>~$2K/mo</td>
-</tr>
-<tr>
-<td>Albert AI</td>
-<td>❌</td>
-<td>Partial</td>
-<td>Partial</td>
-<td>❌</td>
-<td>~$3K/mo</td>
-</tr>
-<tr>
-<td>Madgicx</td>
-<td>❌</td>
-<td>Partial</td>
-<td>5</td>
-<td>❌</td>
-<td>~$400/mo</td>
-</tr>
-</tbody></table>
-<p><strong>KIKI&#39;s moats:</strong> 38ms latency (competitors: 12–48 hours), Fraud-before-enrichment (prevents model poisoning), 14 connectors, 6 cross-optimising agents, real-time budget arbitrage.</p>
-<hr>
-<h2>Slide 10 — Business Model</h2>
-<p><strong>Dual-revenue SaaS:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Tier</th>
-<th>Price</th>
-<th>Target</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Growth</strong></td>
-<td>£599/mo</td>
-<td>Single-platform D2C</td>
-</tr>
-<tr>
-<td><strong>Scale</strong></td>
-<td>£1,799/mo</td>
-<td>Multi-platform brands</td>
-</tr>
-<tr>
-<td><strong>Enterprise</strong></td>
-<td>From £4,999/mo</td>
-<td>Large advertisers</td>
-</tr>
-</tbody></table>
-<p><strong>Overage:</strong> £0.008/AI decision, £0.04/enriched signal</p>
-<table>
-<thead>
-<tr>
-<th>Metric</th>
-<th>Year 1</th>
-<th>Year 3</th>
-<th>Year 5</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>ARPU</td>
-<td>£950/mo</td>
-<td>£1,500/mo</td>
-<td>£1,900/mo</td>
-</tr>
-<tr>
-<td>Gross Margin</td>
-<td>64%</td>
-<td>85%</td>
-<td>90%</td>
-</tr>
-<tr>
-<td>LTV:CAC</td>
-<td>7×</td>
-<td>17×</td>
-<td>25×</td>
-</tr>
-<tr>
-<td>Net Revenue Retention</td>
-<td>105%</td>
-<td>118%</td>
-<td>125%</td>
-</tr>
-</tbody></table>
-<hr>
-<h2>Slide 11 — Financial Projections</h2>
-<table>
-<thead>
-<tr>
-<th>Metric</th>
-<th>Year 1</th>
-<th>Year 2</th>
-<th>Year 3</th>
-<th>Year 4</th>
-<th>Year 5</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Customers (EOP)</td>
-<td>15</td>
-<td>50</td>
-<td>150</td>
-<td>400</td>
-<td>800</td>
-</tr>
-<tr>
-<td>ARR (exit)</td>
-<td>£205K</td>
-<td>£780K</td>
-<td>£2.7M</td>
-<td>£8.2M</td>
-<td>£18.2M</td>
-</tr>
-<tr>
-<td>Revenue</td>
-<td>£113K</td>
-<td>£525K</td>
-<td>£1.9M</td>
-<td>£5.8M</td>
-<td>£14.0M</td>
-</tr>
-<tr>
-<td>Gross Margin</td>
-<td>64%</td>
-<td>80%</td>
-<td>85%</td>
-<td>88%</td>
-<td>90%</td>
-</tr>
-<tr>
-<td>EBITDA</td>
-<td>£24K</td>
-<td>£250K</td>
-<td>£969K</td>
-<td>£3.9M</td>
-<td>£10.8M</td>
-</tr>
-<tr>
-<td>EBITDA Margin</td>
-<td>21%</td>
-<td>48%</td>
-<td>52%</td>
-<td>68%</td>
-<td>77%</td>
-</tr>
-<tr>
-<td>Cumulative Cash</td>
-<td>£21K</td>
-<td>£263K</td>
-<td>£1.2M</td>
-<td>£5.1M</td>
-<td>£15.9M</td>
-</tr>
-</tbody></table>
-<p><strong>Breakeven:</strong> Month 18 | <strong>Cash-flow positive:</strong> Month 15</p>
-<hr>
-<h2>Slide 12 — Team</h2>
-<p><strong>Ariyo Dolapo — Founder, Product &amp; Technology</strong><br><em>10+ years in digital industry</em></p>
-<p>Built KIKI Agent entirely solo:</p>
-<ul>
-<li>75+ API routes, 6 AI agents, 14 connectors, 42 dashboard surfaces</li>
-<li>Production deployment on Azure with automated CI/CD</li>
-<li>0 TypeScript errors, 146 passing tests</li>
-</ul>
-<p><strong>Seeking:</strong> UK-based Co-Founder (Operations &amp; Revenue) — 20% equity, 4-year vesting.</p>
-<p><em>Ariyo handles product and technology. Co-Founder handles sales, fundraising, compliance, and UK operations.</em></p>
-<hr>
-<h2>Slide 13 — Fundraising</h2>
-<table>
-<thead>
-<tr>
-<th>Round</th>
-<th>Amount</th>
-<th>Timing</th>
-<th>Investors</th>
-<th>Use of Funds</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Pre-Seed</strong></td>
-<td><strong>£350K</strong></td>
-<td><strong>Q3 2026</strong></td>
-<td><strong>UK angels + SEIS</strong></td>
-<td><strong>12mo runway, 1 engineer, sales, legal, infra</strong></td>
-</tr>
-<tr>
-<td>Seed</td>
-<td>£1.5M</td>
-<td>Q3 2027</td>
-<td>UK seed funds</td>
-<td>18mo, scale team, EU expansion</td>
-</tr>
-<tr>
-<td>Series A</td>
-<td>£5M</td>
-<td>Q3 2029</td>
-<td>Growth funds</td>
-<td>US expansion</td>
-</tr>
-</tbody></table>
-<p><strong>SEIS-eligible:</strong> UK angels receive 50% income tax relief on investment.</p>
-<p><strong>Pre-money valuation:</strong> £1.8M–£2.2M<br><strong>Dilution:</strong> ~15%<br><strong>Use of pre-seed:</strong> Engineering (£80K), Sales (£55K), Legal/Compliance (£25K), Cloud Infrastructure (£60K), Founder living expenses (£60K), Reserve (£70K)</p>
-<hr>
-<h2>Slide 14 — Co-Founder Opportunity</h2>
-<p><strong>The Role:</strong> UK Co-Founder, Operations &amp; Revenue</p>
-<table>
-<thead>
-<tr>
-<th>Responsibility</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Sales</td>
-<td>Lead UK D2C and agency pipeline</td>
-</tr>
-<tr>
-<td>Fundraising</td>
-<td>Manage investor relationships and due diligence</td>
-</tr>
-<tr>
-<td>Compliance</td>
-<td>UK GDPR, ICO, Companies House, VAT</td>
-</tr>
-<tr>
-<td>Operations</td>
-<td>Legal, accounting, customer success</td>
-</tr>
-<tr>
-<td>Partnerships</td>
-<td>Ad platform partner programmes</td>
-</tr>
-</tbody></table>
-<p><strong>Compensation:</strong></p>
-<ul>
-<li>20% equity (4-year vest, 1-year cliff)</li>
-<li>£0 salary until £300K ARR or Seed round</li>
-<li>Full-time from day one</li>
-</ul>
-<p><em>Ideal candidate: 5+ years ad tech/martech, UK-based, existing D2C network.</em></p>
-<hr>
-<h2>Slide 15 — Ask &amp; Contact</h2>
-<p><strong>We are raising £350K pre-seed.</strong></p>
-<table>
-<thead>
-<tr>
-<th>Contact</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Founder</strong></td>
-<td>Ariyo Dolapo</td>
-</tr>
-<tr>
-<td><strong>Company</strong></td>
-<td>STOREGRILL INC LTD</td>
-</tr>
-<tr>
-<td><strong>Product</strong></td>
-<td><a href="https://kiki-app.purplesky-3fddb402.swedencentral.azurecontainerapps.io">https://kiki-app.purplesky-3fddb402.swedencentral.azurecontainerapps.io</a></td>
-</tr>
-<tr>
-<td><strong>Email</strong></td>
-<td>[<a href="mailto:ariyo@kiki.ai">ariyo@kiki.ai</a>]</td>
-</tr>
-</tbody></table>
-<p><em>&quot;Your £149 order becomes a £639 signal.&quot;</em></p>
-<hr>
-<p><strong>KIKI Agent™ — A STOREGRILL INC LTD Company</strong> | Registered in England &amp; Wales | Confidential</p>
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">02 · THE PROBLEM</div>
+        <h2>Ad Platforms Are Optimising Blind</h2>
+        <p class="lead">Every advertiser sends raw checkout values to ad platforms. Algorithms optimise toward a £149 order, unaware that customer is worth £639 over 90 days.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="cards-row cols-3">
+        
+          <div class="card" style="border-top: 3px solid #ef4444;">
+            <div class="card-badge" style="color: #ef4444;">SIGNAL BLINDNESS</div>
+            <h3>Best Customers Undervalued 3–4×</h3>
+            <p>Meta and Google treat a one-time discount buyer identically to a 4× repeat VIP customer, capping bids on your highest-margin cohorts.</p>
+          </div>
+          <div class="card" style="border-top: 3px solid #f59e0b;">
+            <div class="card-badge" style="color: #f59e0b;">MODEL POISONING</div>
+            <h3>Bot &amp; IVT Clicks Corrupt CAPI</h3>
+            <p>Passing unverified or fraudulent conversions into server-side Conversion APIs trains ad algorithms to buy more low-quality, non-converting traffic.</p>
+          </div>
+          <div class="card" style="border-top: 3px solid #3b82f6;">
+            <div class="card-badge" style="color: #3b82f6;">FRAGMENTED STACK</div>
+            <h3>Siloed Tools Slow Execution</h3>
+            <p>Growth teams stitch together spreadsheets, attribution dashboards, creative tools, and manual bid rules—reacting days after budget is wasted.</p>
+          </div>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">Ad platforms optimise toward what you send them. Send raw checkout values, get race-to-the-bottom CPA.</span>
+        <span class="footer-meta">keekii.net · Confidential · 2 / 15</span>
+      </div>
+    </section>
+  
 
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">03 · THE SOLUTION</div>
+        <h2>Fraud-First, LTV-Enriched Execution</h2>
+        <p class="lead">KIKI Agent™ intercepts conversion events server-side, screens invalid traffic first, predicts 90-day LTV, and streams enriched value signals back to ad platforms.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th><th>Legacy Ad Stack</th><th>KIKI Agent™</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="td-strong">Signal Sent to Ad Platforms</td><td class="">Raw order value (£149)</td><td class="">Predicted 90-day LTV (£639)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Fraud &amp; IVT Screening</td><td class="">Post-hoc reporting or none</td><td class="">Pre-enrichment gate (blocks bots/Tor/cloud IVT)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Bidding &amp; Budget Arbitrage</td><td class="">Manual or siloed per channel</td><td class="">Autonomous cross-platform cycle (Groq + Azure AI)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Attribution &amp; Media Mix</td><td class="">Last-click / static spreadsheets</td><td class="">Bayesian MMM (PyMC) + Creative Attribution</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Commercial Alignment</td><td class="">Fixed SaaS fee only</td><td class="">Hybrid SaaS + Outcome-as-a-Service (OaaS)</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">It is not a dashboard or a single-channel bidder. It is a closed-loop execution platform.</span>
+        <span class="footer-meta">keekii.net · Confidential · 3 / 15</span>
+      </div>
+    </section>
+  
 
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">04 · HOW IT WORKS</div>
+        <h2>Closed-Loop Autonomous Execution</h2>
+        <p class="lead">From verified commerce webhook to autonomous ad-platform optimisation and creative refresh.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="flow-row">
+        
+          <div class="flow-step">
+            <div class="flow-num">01</div>
+            <h4>Commerce &amp; CRM Ingest</h4>
+            <p>HMAC-verified webhooks from Shopify, WooCommerce, HubSpot, Salesforce &amp; Stripe.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">02</div>
+            <h4>Fraud &amp; IVT Gate</h4>
+            <p>IP intelligence, Tor/cloud filtering &amp; anomaly checks run BEFORE enrichment.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">03</div>
+            <h4>LTV Prediction Engine</h4>
+            <p>Python FastAPI XGBoost model predicts 90-day LTV (with JS heuristic fallback).</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">04</div>
+            <h4>CAPI Signal Delivery</h4>
+            <p>Enriched LTV value signals dispatched to Meta, Google, TikTok, LinkedIn, Snap, Pinterest.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">05</div>
+            <h4>Event-Driven Arbitrage</h4>
+            <p>competitor.price_drop triggers bidding arbitrage; creative.fatigue triggers OaaS refresh.</p>
+          </div>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">Key Moat: Screening fraud BEFORE signal enrichment prevents ad platform models from optimising toward bots.</span>
+        <span class="footer-meta">keekii.net · Confidential · 4 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">05 · THE PRODUCT</div>
+        <h2>42 Production Dashboard Surfaces Live at keekii.net</h2>
+        <p class="lead">A complete multi-tenant command centre built for D2C brands, SaaS teams, and agencies — responsive from 320px to 1920px.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="grid-2x2">
+        
+          <div class="grid-card" style="border-left: 4px solid #10b981;">
+            <h4>Overview &amp; Execution</h4>
+            <ul>
+              <li>Command Centre</li><li>Campaign Manager</li><li>Signal Stream</li><li>6 AI Agents Monitor</li><li>Onboarding Guides</li>
+            </ul>
+          </div>
+          <div class="grid-card" style="border-left: 4px solid #3b82f6;">
+            <h4>Intelligence &amp; ML</h4>
+            <ul>
+              <li>SyncBrain™ AI Chat</li><li>Performance Analytics</li><li>Competitive &amp; Competitor Intel</li><li>Scenario Planner</li><li>Bayesian MMM &amp; B2B Attribution</li>
+            </ul>
+          </div>
+          <div class="grid-card" style="border-left: 4px solid #f59e0b;">
+            <h4>Finance &amp; OaaS</h4>
+            <ul>
+              <li>Wallet &amp; Virtual Cards</li><li>Stripe Subscriptions</li><li>Profit &amp; Margin P&amp;L</li><li>Finance Ops</li><li>Influencer &amp; Dark-Social</li>
+            </ul>
+          </div>
+          <div class="grid-card" style="border-left: 4px solid #14b8a6;">
+            <h4>Ops, CRM &amp; Governance</h4>
+            <ul>
+              <li>OaaS &amp; Workflow Automation</li><li>Fraud &amp; Anomaly Alerts</li><li>CRM &amp; Creative AI/Library</li><li>UK GDPR, Consent &amp; KYC</li><li>Multi-Tenant Agency View</li>
+            </ul>
+          </div>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">KIKI Agent™ — Autonomous LTV Campaign Execution Platform</span>
+        <span class="footer-meta">keekii.net · Confidential · 5 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">06 · TECHNOLOGY ARCHITECTURE</div>
+        <h2>Enterprise Stack with Zero-Downtime Fallbacks</h2>
+        <p class="lead">Engineered with a 'Native Primary + API Fallback + Heuristic Final' pattern so critical pipelines never stall.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th><th>Production Stack</th><th>Resilience &amp; Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="td-strong">Web &amp; API Platform</td><td class="">Next.js 15, TypeScript (strict), React 18</td><td class="">42 pages, 101+ authenticated API routes, SSE stream</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Multi-Tier AI Routing</td><td class="">Groq (Llama 3.1 8B) + Azure OpenAI (GPT-4o / mini)</td><td class="">Fast tier for real-time bidding; standard tier for deep reasoning</td>
+              </tr>
+              <tr>
+                <td class="td-strong">ML Microservice</td><td class="">Python FastAPI (XGBoost LTV + PyMC Bayesian MMM)</td><td class="">Containerised in Docker/ACR with JS heuristic fallback</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Event &amp; Data Layer</td><td class="">Apache Kafka (14 topics, 82 events) + PostgreSQL</td><td class="">In-memory EventBus + local SQLite fallback</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Security &amp; Compliance</td><td class="">JWT + Google SSO + TOTP MFA + HMAC Webhooks</td><td class="">UK GDPR / Consent endpoints, KYC &amp; full Audit Log</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Cloud &amp; CI/CD</td><td class="">Azure Container Apps (Sweden Central) + Bicep IaC</td><td class="">GitHub Actions: type-check → lint → test → ACR deploy</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">KIKI Agent™ — Autonomous LTV Campaign Execution Platform</span>
+        <span class="footer-meta">keekii.net · Confidential · 6 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">07 · VERIFIED TRACTION</div>
+        <h2>Built, Tested &amp; Live in Production</h2>
+        <p class="lead">KIKI Agent™ v2.0.0 is past the prototype stage — the full platform is engineered, verified, and deployed at https://keekii.net.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="kpi-row">
+        
+          <div class="kpi-card" style="border-top: 3px solid #3b82f6;">
+            <div class="kpi-val" style="color: #3b82f6;">42</div>
+            <div class="kpi-lbl">Dashboard Pages Live</div>
+          </div>
+          <div class="kpi-card" style="border-top: 3px solid #10b981;">
+            <div class="kpi-val" style="color: #10b981;">101+</div>
+            <div class="kpi-lbl">API &amp; Webhook Routes</div>
+          </div>
+          <div class="kpi-card" style="border-top: 3px solid #14b8a6;">
+            <div class="kpi-val" style="color: #14b8a6;">343 / 34</div>
+            <div class="kpi-lbl">Passing Tests / Suites</div>
+          </div>
+          <div class="kpi-card" style="border-top: 3px solid #f59e0b;">
+            <div class="kpi-val" style="color: #f59e0b;">0</div>
+            <div class="kpi-lbl">TS &amp; ESLint Errors</div>
+          </div>
+      </div>
+    
+      <ul class="clean-bullets">
+        <li>6 Ad Platform Connectors implemented (Meta, Google Ads, TikTok, LinkedIn, Snap, Pinterest) + 4 Commerce/CRM connectors (Shopify, WooCommerce, HubSpot, Salesforce).</li><li>6 Autonomous AI Agents wired into an event-driven loop (Bidding, Creative, Pacing, Signals, SyncBrain, OaaS).</li><li>Automated CI/CD pipeline deploying immutable container builds to Azure Container Apps.</li><li>Next Milestone: Transition from engineering readiness to a 5–10 brand UK Design Partner Cohort (with live OAuth credentials).</li>
+      </ul>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">KIKI Agent™ — Autonomous LTV Campaign Execution Platform</span>
+        <span class="footer-meta">keekii.net · Confidential · 7 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">08 · MARKET OPPORTUNITY</div>
+        <h2>Structural Tailwinds in Ad-Tech &amp; First-Party Data</h2>
+        <p class="lead">Privacy regulation and rising CPMs are forcing mid-market brands to shift from raw CPA to first-party LTV optimisation.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="cards-row cols-3">
+        
+          <div class="card" style="border-top: 3px solid #3b82f6;">
+            <div class="card-badge" style="color: #3b82f6;">MACRO SHIFT</div>
+            <h3>$745B+ Global Digital Ad Spend</h3>
+            <p>Automated campaigns (Meta Advantage+, Google PMax) increasingly rely on advertiser-supplied conversion value signals to allocate budget.</p>
+          </div>
+          <div class="card" style="border-top: 3px solid #10b981;">
+            <div class="card-badge" style="color: #10b981;">CORE SAM</div>
+            <h3>Mid-Market D2C, SaaS &amp; Agencies</h3>
+            <p>Tens of thousands of UK, EU, and North American brands spending £10k–£500k/mo need enterprise-grade LTV bidding without enterprise fees.</p>
+          </div>
+          <div class="card" style="border-top: 3px solid #f59e0b;">
+            <div class="card-badge" style="color: #f59e0b;">URGENCY</div>
+            <h3>Cookie Loss &amp; CAC Compression</h3>
+            <p>Server-side CAPI enrichment and margin-aware bidding are no longer optional—they are survival infrastructure for profitable growth.</p>
+          </div>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">KIKI Agent™ — Autonomous LTV Campaign Execution Platform</span>
+        <span class="footer-meta">keekii.net · Confidential · 8 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">09 · COMPETITIVE LANDSCAPE</div>
+        <h2>Why KIKI Wins Against Legacy &amp; Point Solutions</h2>
+        <p class="lead">Ad platforms are single-channel black boxes; legacy suites cost £5K+/mo; analytics tools don't execute bids.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th><th>Cross-Channel LTV Signal</th><th>Fraud-Before-CAPI</th><th>Bayesian MMM</th><th>Autonomous Execution</th><th>Starting Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="td-strong">KIKI Agent™</td><td class="">Yes (XGBoost + CAPI)</td><td class="">Yes (Pre-enrichment)</td><td class="">Yes (PyMC)</td><td class="">6 Coordinated Agents</td><td class="">£599/mo + OaaS</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Meta / Google Native</td><td class="">No (single channel)</td><td class="">No</td><td class="">No</td><td class="">Siloed black-box</td><td class="">Free (ad spend lock-in)</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Adobe / Smartly.io</td><td class="">Partial (batch)</td><td class="">No</td><td class="">Add-on</td><td class="">Rules / workflow</td><td class="">~£2,000–£5,000+/mo</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Triple Whale / Madgicx</td><td class="">Analytics / partial</td><td class="">No</td><td class="">Limited</td><td class="">Point automation</td><td class="">~£400–£1,000/mo</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">KIKI Agent™ — Autonomous LTV Campaign Execution Platform</span>
+        <span class="footer-meta">keekii.net · Confidential · 9 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">10 · BUSINESS MODEL</div>
+        <h2>Dual-Engine Revenue: Predictable SaaS + OaaS Upside</h2>
+        <p class="lead">Base SaaS subscriptions cover infrastructure and platform access; Outcome-as-a-Service (OaaS) aligns KIKI with verified customer profit lift.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="cards-row cols-3">
+        
+          <div class="card" style="border-top: 3px solid #14b8a6;">
+            <div class="card-badge" style="color: #14b8a6;">GROWTH · £599/MO</div>
+            <h3>Single-Channel D2C &amp; Seed SaaS</h3>
+            <p>Core Meta/Google + Shopify/CRM sync, Fraud &amp; IVT gate, and real-time LTV signal enrichment.</p>
+          </div>
+          <div class="card" style="border-top: 3px solid #3b82f6;">
+            <div class="card-badge" style="color: #3b82f6;">SCALE · £1,799/MO</div>
+            <h3>Multi-Channel Growth Brands</h3>
+            <p>All 6 ad connectors, Python Bayesian MMM, Creative AI fatigue replacement, and cross-channel arbitrage.</p>
+          </div>
+          <div class="card" style="border-top: 3px solid #10b981;">
+            <div class="card-badge" style="color: #10b981;">ENTERPRISE / AGENCY · £4,999+/MO</div>
+            <h3>Agencies &amp; Venture Studios</h3>
+            <p>Multi-tenant Agency View, custom SLAs, dedicated ML calibration, plus metered overages &amp; OaaS performance fees.</p>
+          </div>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">Additional revenue from metered AI decision / enriched signal overages and OaaS performance share.</span>
+        <span class="footer-meta">keekii.net · Confidential · 10 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">11 · FINANCIAL PROJECTIONS</div>
+        <h2>5-Year Commercial Trajectory (Illustrative Model)</h2>
+        <p class="lead">Capital-efficient SaaS economics scaling from 15 pilot/early customers in Year 1 to 800 customers by Year 5.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (Target)</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="td-strong">Customers (EOP)</td><td class="">15</td><td class="">50</td><td class="">150</td><td class="">400</td><td class="">800</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Exit ARR</td><td class="">£205K</td><td class="">£780K</td><td class="">£2.7M</td><td class="">£8.2M</td><td class="">£18.2M</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Recognised Revenue</td><td class="">£113K</td><td class="">£525K</td><td class="">£1.9M</td><td class="">£5.8M</td><td class="">£14.0M</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Gross Margin</td><td class="">64%</td><td class="">80%</td><td class="">85%</td><td class="">88%</td><td class="">90%</td>
+              </tr>
+              <tr>
+                <td class="td-strong">EBITDA</td><td class="">£24K</td><td class="">£250K</td><td class="">£969K</td><td class="">£3.9M</td><td class="">£10.8M</td>
+              </tr>
+              <tr>
+                <td class="td-strong">EBITDA Margin</td><td class="">21%</td><td class="">48%</td><td class="">52%</td><td class="">68%</td><td class="">77%</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">Projections are modeled targets contingent on Pre-Seed funding, live customer onboarding, and blended ARPU growth (£950 → £1,900/mo).</span>
+        <span class="footer-meta">keekii.net · Confidential · 11 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">12 · GO-TO-MARKET STRATEGY</div>
+        <h2>B2B Distribution via Studios, Agencies &amp; Design Partners</h2>
+        <p class="lead">Instead of high-CAC cold outbound, KIKI leverages multi-tenant channel partners that already control active ad spend.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="cards-row cols-3">
+        
+          <div class="card" style="border-top: 3px solid #10b981;">
+            <div class="card-badge" style="color: #10b981;">PHASE 1 · MONTHS 1–3</div>
+            <h3>Design Partner Cohort (5–10 Brands)</h3>
+            <p>60-day structured pilots with UK Shopify + Meta/Google brands to lock in verified CAC reduction and LTV-ROAS case studies.</p>
+          </div>
+          <div class="card" style="border-top: 3px solid #3b82f6;">
+            <div class="card-badge" style="color: #3b82f6;">PHASE 2 · MONTHS 2–6</div>
+            <h3>Venture Studios &amp; Agency Channel</h3>
+            <p>Deploy KIKI's built-in Agency View across UK venture studio portfolios and performance agencies—1 partner unlocks 10–30 active brands.</p>
+          </div>
+          <div class="card" style="border-top: 3px solid #f59e0b;">
+            <div class="card-badge" style="color: #f59e0b;">PHASE 3 · MONTHS 6–12</div>
+            <h3>Ecosystem Marketplaces</h3>
+            <p>Shopify App Store, HubSpot Marketplace, and 15%–20% agency referral rev-share driving compounding inbound pipeline.</p>
+          </div>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">KIKI Agent™ — Autonomous LTV Campaign Execution Platform</span>
+        <span class="footer-meta">keekii.net · Confidential · 12 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">13 · FOUNDERS FACTORY PARTNERSHIP</div>
+        <h2>Built Solo. Ready to Commercialise Together.</h2>
+        <p class="lead">The engineering risk is already retired. We are seeking a UK Venture Studio partner to accelerate GTM, enterprise pilots, and leadership.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="split-grid">
+        <div class="split-box" style="border-top: 3px solid #10b981;">
+          <h4 style="color: #10b981;">What Ariyo &amp; KIKI Bring Today</h4>
+          <ul>
+            <li>10+ years digital industry experience; solo-engineered KIKI v2.0.0 from zero to production.</li><li>Live platform at keekii.net: 42 pages, 101+ APIs, 343 passing tests, 6 AI agents, Python ML microservice.</li><li>UK GDPR, Consent, KYC &amp; Audit infrastructure already architected for enterprise compliance.</li>
+          </ul>
+        </div>
+        <div class="split-box" style="border-top: 3px solid #3b82f6;">
+          <h4 style="color: #3b82f6;">What Founders Factory Unlocks</h4>
+          <ul>
+            <li>Direct corporate &amp; portfolio pilot introductions for immediate live ad-spend validation.</li><li>Commercial GTM, enterprise sales execution, and UK operational/financial bench strength.</li><li>Support recruiting a UK-based commercial/revenue co-founder or GTM lead ahead of Seed.</li>
+          </ul>
+        </div>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">KIKI Agent™ — Autonomous LTV Campaign Execution Platform</span>
+        <span class="footer-meta">keekii.net · Confidential · 13 / 15</span>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="kicker">14 · PRE-SEED &amp; USE OF FUNDS</div>
+        <h2>Raising £350K Pre-Seed (SEIS-Eligible)</h2>
+        <p class="lead">12–15 months of focused commercialisation runway to convert engineering readiness into Seed-grade ARR.</p>
+      </div>
+      <div class="slide-body">
+        
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Allocation Category</th><th>Amount</th><th>%</th><th>Primary Objective</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="td-strong">Commercial &amp; GTM Execution</td><td class="">£95K</td><td class="">27%</td><td class="">Pilot onboarding, UK D2C/agency sales, studio &amp; agency partnerships</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Engineering &amp; ML Calibration</td><td class="">£90K</td><td class="">26%</td><td class="">Live platform OAuth certification, XGBoost/PyMC tuning at scale</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Cloud, AI &amp; Data Infra</td><td class="">£60K</td><td class="">17%</td><td class="">Azure Container Apps, PostgreSQL, Kafka, Groq &amp; Azure OpenAI</td>
+              </tr>
+              <tr>
+                <td class="td-strong">UK Legal, GDPR &amp; SEIS</td><td class="">£30K</td><td class="">9%</td><td class="">SEIS advance assurance, ICO/GDPR audit, customer MSAs &amp; SLAs</td>
+              </tr>
+              <tr>
+                <td class="td-strong">Founder Runway &amp; Buffer</td><td class="">£75K</td><td class="">21%</td><td class="">12–15 months focused execution + operating reserve</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      </div>
+      <div class="slide-footer">
+        <span class="footer-note">12-Month Target: 5–10 published pilot case studies → 15+ paying customers → £200K+ ARR → £1.5M UK Seed Round.</span>
+        <span class="footer-meta">keekii.net · Confidential · 14 / 15</span>
+      </div>
+    </section>
+  
+
+      <section class="slide slide-cover">
+        <div class="cover-glow"></div>
+        <div class="cover-top">
+          <span class="pill">NEXT STEPS · PARTNERSHIP & PRE-SEED</span>
+          <span class="brand-mark">Slide 15 / 15</span>
+        </div>
+        <div class="cover-center">
+          <h1 style="font-size: 38pt;">Let's Turn Raw Orders Into Compounding LTV.</h1>
+          <h2>KIKI Agent™ · A STOREGRILL INC LTD Company (England &amp; Wales)</h2>
+          <p class="hero-tagline">“Your £149 order becomes a £639 signal.”</p>
+        </div>
+        <div class="cover-meta">
+          
+            <div class="meta-box">
+              <div class="meta-label">Founder</div>
+              <div class="meta-val">Ariyo Dolapo</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Live Platform</div>
+              <div class="meta-val">https://keekii.net</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Round</div>
+              <div class="meta-val">£350K Pre-Seed (SEIS-Eligible)</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Focus</div>
+              <div class="meta-val">Founders Factory UK Partnership &amp; Pilot Cohort</div>
+            </div>
+        </div>
+      </section>
+    
 </body>
 </html>

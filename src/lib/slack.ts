@@ -30,6 +30,7 @@ interface BiddingApprovalRequestedPayload {
 }
 
 import { getDb } from "./db";
+import { logger } from "./logger";
 
 const SLACK_BOT_TOKEN = process.env.SLACK_BOT_TOKEN;
 const SLACK_CHANNEL_ID = process.env.SLACK_CHANNEL_ID ?? "C_GENERAL";
@@ -283,7 +284,7 @@ export async function dispatchApprovalRequest(
   // ── Mock mode: no Slack token ──────────────────────────
   if (!SLACK_BOT_TOKEN) {
     const sign = payload.changePercent >= 0 ? "+" : "";
-    console.warn(
+    logger.warn(
       `[KIKI Slack] MOCK — Approval ${payload.approvalId}: ` +
       `${payload.campaignName} bid ${sign}${payload.changePercent.toFixed(1)}% ` +
       `on ${payload.platform}. Set SLACK_BOT_TOKEN to send real messages.`

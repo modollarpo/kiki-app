@@ -4,6 +4,7 @@
 // ============================================================
 
 import { getDb } from "./db";
+import { logger } from "./logger";
 import { eventBus } from "./events";
 
 // ── Types ──────────────────────────────────────────────────
@@ -165,7 +166,9 @@ export async function analyzeFactorAttribution(tenantId: string): Promise<Factor
           factorStats[fname].recentErrors.push(fb.error_pct);
         }
       }
-    } catch { /* skip */ }
+    } catch (e) {
+      logger.warn("[Metacognition] skipped unreadable feedback row", { error: (e as Error).message });
+    }
   }
 
   const attributions: FactorAttribution[] = [];

@@ -1,5 +1,6 @@
 // Wallet Slice - Financial State Management
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
+import { Linking } from 'react-native';
 import { 
   getWallet, 
   getTransactions, 
@@ -7,7 +8,7 @@ import {
   withdrawFunds,
   getPaymentMethods,
 } from '../../services/wallet';
-import { Wallet, WalletTransaction, TransactionType, TransactionStatus } from '../../shared/types';
+import { PaymentMethod, Wallet, WalletTransaction, TransactionType, TransactionStatus } from '../../shared/types';
 
 interface WalletState {
   wallet: Wallet | null;
@@ -16,15 +17,6 @@ interface WalletState {
   isLoading: boolean;
   isTransacting: boolean;
   error: string | null;
-}
-
-interface PaymentMethod {
-  id: string;
-  type: 'card' | 'bank' | 'crypto';
-  name: string;
-  last4?: string;
-  isDefault: boolean;
-  expiry?: string;
 }
 
 const initialState: WalletState = {
@@ -65,6 +57,7 @@ export const addFundsToWallet = createAsyncThunk(
   async (data: { amount: number; paymentMethodId: string }, { rejectWithValue }) => {
     try {
       const response = await addFunds(data.amount, data.paymentMethodId);
+      await Linking.openURL(response.checkoutUrl);
       return response;
     } catch (error: any) {
       return rejectWithValue(error.message || 'Failed to add funds');
@@ -133,21 +126,20 @@ const walletSlice = createSlice({
       .addCase(addFundsToWallet.pending, (state) => {
         state.isTransacting = true;
       })
-      .addCase(addFundsToWallet.fulfilled, (state, action) => {
+      .addCase(addFundsToWallet.fulfilled, (state) => {
+        // Balance changes only once Stripe confirms the payment; reload the wallet then.
         state.isTransacting = false;
-        state.transactions.unshift(action.payload.transaction);
-        if (state.wallet) {
-          state.wallet.balance += action.payload.amount;
-        }
       })
       .addCase(withdrawFundsFromWallet.pending, (state) => {
         state.isTransacting = true;
       })
       .addCase(withdrawFundsFromWallet.fulfilled, (state, action) => {
         state.isTransacting = false;
-        state.transactions.unshift(action.payload.transaction);
-        if (state.wallet) {
-          state.wallet.balance -= action.payload.amount;
+        if (action.payload.transaction) {
+          state.transactions.unshift(action.payload.transaction);
+          if (state.wallet) {
+            state.wallet.balance -= action.payload.amount;
+          }
         }
       })
       .addCase(fetchPaymentMethods.fulfilled, (state, action) => {

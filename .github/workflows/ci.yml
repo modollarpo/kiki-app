@@ -1,12 +1,12 @@
 name: CI
 
-# Pull-request and feature-branch checks only. Deployments on `main` are
-# handled by deploy.yml, which runs the same checks before building/pushing.
+# Pull-request checks. Deployments on `main` are handled by deploy.yml,
+# which runs the same checks before building/pushing. Running only on
+# pull_request avoids duplicate runs for the same commit on PR branches.
 on:
   pull_request:
     branches: [main]
-  push:
-    branches-ignore: [main]
+  workflow_dispatch: {}
 
 # Least privilege: CI only ever reads the repository. Actions are pinned to
 # full commit SHAs so a compromised/moved tag cannot inject code.
@@ -29,6 +29,12 @@ jobs:
           cache: 'npm'
 
       - run: npm ci --engine-strict=false
+      # packages/shared is imported by src/ (events, service security) and has its
+      # own package.json/lockfile — verify its types against its own dependencies.
+      - name: Type-check packages/shared
+        run: |
+          npm ci --prefix packages/shared --engine-strict=false
+          npx tsc --noEmit -p packages/shared/tsconfig.json
       - run: npm run type-check
       - run: npm run lint
       - run: npm run audit:type

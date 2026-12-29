@@ -4,6 +4,7 @@
 // ============================================================
 
 import crypto from "crypto";
+import { logger } from "./logger";
 import { getDb } from "./db";
 import { eventBus } from "./events";
 
@@ -238,7 +239,9 @@ async function computeFeatureStats(db: Database, tenantId: string): Promise<Reco
           featureMap[key].push(val);
         }
       }
-    } catch { /* skip */ }
+    } catch (e) {
+      logger.warn("[LTV] skipped unreadable training row", { error: (e as Error).message });
+    }
   }
 
   const stats: Record<string, { mean: number; stddev: number; min: number; max: number; count: number }> = {};
@@ -284,7 +287,9 @@ async function computeFeatureImportance(db: Database, tenantId: string): Promise
         if (fb.error_pct < 20) factorErrorAccum[fname].lowError++;
         else factorErrorAccum[fname].highError++;
       }
-    } catch { /* skip */ }
+    } catch (e) {
+      logger.warn("[LTV] skipped unreadable training row", { error: (e as Error).message });
+    }
   }
 
   // Importance = ratio of low-error appearances (higher = more predictive)

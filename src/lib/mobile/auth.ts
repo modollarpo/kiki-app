@@ -201,20 +201,31 @@ export async function optionalMobileAuth(request: NextRequest): Promise<MobileAu
 // Device registration
 export async function registerDevice(
   userId: string,
+  tenantId: string,
   deviceId: string,
   platform: string,
   appVersion: string,
   pushToken?: string
 ) {
   const db = await getDb();
-  
+  const now = new Date().toISOString();
+
   await db.prepare(`
-    INSERT OR REPLACE INTO user_devices (user_id, device_id, platform, app_version, push_token, last_active)
-    VALUES (?, ?, ?, ?, ?, datetime('now'))
-  `).run(userId, deviceId, platform, appVersion, pushToken || null);
+    INSERT INTO user_devices (user_id, tenant_id, device_id, platform, app_version, push_token, last_active)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(device_id) DO UPDATE SET
+      user_id = excluded.user_id,
+      tenant_id = excluded.tenant_id,
+      platform = excluded.platform,
+      app_version = excluded.app_version,
+      push_token = COALESCE(excluded.push_token, user_devices.push_token),
+      last_active = excluded.last_active
+  `).run(userId, tenantId, deviceId, platform, appVersion, pushToken || null, now);
 }
 
-export async function updateDeviceLastActive(deviceId: string) {
+export async function updateDeviceLastActive(deviceId: string, tenantId: string) {
   const db = await getDb();
-  await db.prepare('UPDATE user_devices SET last_active = datetime("now") WHERE device_id = ?').run(deviceId);
+  await db.prepare(
+    "UPDATE user_devices SET last_active = ? WHERE device_id = ? AND tenant_id = ?"
+  ).run(new Date().toISOString(), deviceId, tenantId);
 }

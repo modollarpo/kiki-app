@@ -1,5 +1,6 @@
 // POST /api/mobile/v1/notifications/read - Mark notifications as read
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/logger';
 import { getDb } from '@/lib/db';
 import { requireMobileAuth } from '@/lib/mobile/auth';
 
@@ -17,7 +18,7 @@ export async function POST(request: NextRequest) {
 
     if (markAll) {
       await db.prepare(
-        'UPDATE notifications SET status = ?, read_at = datetime(\'now\') WHERE tenant_id = ? AND status = ?'
+        'UPDATE mobile_notifications SET status = ?, read_at = CURRENT_TIMESTAMP WHERE tenant_id = ? AND status = ?'
       ).run('read', tenantId, 'unread');
       return NextResponse.json({ ok: true, message: 'All notifications marked as read' });
     }
@@ -31,12 +32,12 @@ export async function POST(request: NextRequest) {
 
     const placeholders = ids.map(() => '?').join(',');
     await db.prepare(
-      `UPDATE notifications SET status = ?, read_at = datetime('now') WHERE tenant_id = ? AND id IN (${placeholders})`
+      `UPDATE mobile_notifications SET status = ?, read_at = CURRENT_TIMESTAMP WHERE tenant_id = ? AND id IN (${placeholders})`
     ).run('read', tenantId, ...ids);
 
     return NextResponse.json({ ok: true, message: 'Notifications marked as read' });
   } catch (error) {
-    console.error('Mark read error:', error);
+    logger.error('Mark read error:', { error: error instanceof Error ? error.message : String(error) });
     return NextResponse.json(
       { ok: false, error: 'Failed to mark notifications as read', code: 'UPDATE_FAILED' },
       { status: 500 }

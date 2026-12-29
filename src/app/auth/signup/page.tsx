@@ -75,6 +75,22 @@ export default function SignupPage() {
               <Input label="Company Name" type="text" placeholder="Acme Inc." value={company} onChange={v => { setCompany(v); setErrors(e => ({...e, company: ""})); }} style={{ marginBottom:12 }} />
               <Input label="Password" type="password" placeholder="••••••••" value={password} onChange={v => { setPassword(v); setErrors(e => ({...e, password: ""})); }} error={errors.password} style={{ marginBottom:12 }} />
               <Button full size="lg" loading={loading} onClick={handleSignup}>Create Account →</Button>
+              <div className="flex gap-2.5 mt-3">
+                {[
+                  { l: "Google", href: "/api/auth/sso/google", c: "#4285F4" },
+                  { l: "LinkedIn", href: "/api/auth/sso/linkedin", c: "#0A66C2" },
+                ].map((p) => (
+                  <button
+                    key={p.l}
+                    type="button"
+                    onClick={() => { window.location.href = p.href; }}
+                    className="flex-1 px-2 py-2 rounded-sm font-mono text-caption text-t2 cursor-pointer text-center transition-all duration-150"
+                    style={{ background: K.g850, border: `1px solid ${K.g700}` }}
+                  >
+                    Continue with <span style={{ color: p.c }}>{p.l}</span>
+                  </button>
+                ))}
+              </div>
               <p className="font-mono text-caption text-t4 text-center mt-4">
                 Already have an account?{" "}
                 <span style={{ color: K.tBlue, cursor:"pointer" }} onClick={() => router.push("/auth/login")}>Sign in →</span>

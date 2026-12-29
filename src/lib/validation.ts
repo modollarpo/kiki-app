@@ -100,9 +100,9 @@ export const signalSendSchema = z.object({
 
 // ── Helpers ─────────────────────────────────────────────────
 
-export type ValidationSchema = z.ZodSchema;
+export type ValidationSchema = z.ZodType;
 
-export function validateSearchParams<T extends z.ZodSchema>(
+export function validateSearchParams<T extends z.ZodType>(
   req: Request,
   schema: T
 ): { ok: true; data: z.infer<T> } | { ok: false; response: Response } {
@@ -123,7 +123,7 @@ export function validateSearchParams<T extends z.ZodSchema>(
   return { ok: true, data: result.data };
 }
 
-export async function validateBody<T extends z.ZodSchema>(
+export async function validateBody<T extends z.ZodType>(
   req: Request,
   schema: T
 ): Promise<{ ok: true; data: z.infer<T> } | { ok: false; response: Response }> {

@@ -11,7 +11,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint && npm run audit:type",
+    "lint": "eslint src --ext .ts,.tsx --max-warnings=0 && npm run audit:type",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -22,13 +22,12 @@
     "audit:a11y": "node scripts/a11y-audit.mjs",
     "shots:before": "node scripts/screenshots.mjs --out docs/design/before",
     "shots:after": "node scripts/screenshots.mjs --out docs/design/after",
-    "predeploy": "npm run type-check && npm run lint && npm run test",
+    "predeploy": "npm run type-check && npm run lint && npm run audit:stubs && npm run test",
     "deploy": "node scripts/deploy.mjs",
     "video": "cd packages/demo-video && npm start",
     "video:build": "cd packages/demo-video && npm run build"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.9.0",
     "@tanstack/react-query": "^5",
     "clsx": "^2",
     "date-fns": "^3",
@@ -37,19 +36,17 @@
     "jspdf": "^4.2.1",
     "lucide-react": "^0",
     "marked": "^18.0.7",
-    "next": "15.5.28",
+    "next": "15.5.31",
     "next-themes": "^0",
     "nodemailer": "^10.1.7",
     "otplib": "^13.5.0",
     "pg": "^8.13.0",
-    "puppeteer": "^25.3.0",
     "qrcode": "^1.5.4",
-    "react-hook-form": "^7",
     "react-hot-toast": "^2",
     "recharts": "^2",
     "stripe": "^17.7.0",
     "ua-parser-js": "^2.0.10",
-    "zod": "^3.25.76",
+    "zod": "4.6.7",
     "zustand": "^4.5.0"
   },
   "devDependencies": {
@@ -65,7 +62,7 @@
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.0",
     "eslint": "^8.57.0",
-    "eslint-config-next": "15.5.28",
+    "eslint-config-next": "15.5.31",
     "opencode-ai": "^1.18.2",
     "postcss": "^8.5.31",
     "react": "^18.3.1",
@@ -76,6 +73,7 @@
     "vitest": "^2.1.9"
   },
   "overrides": {
-    "postcss": "^8.5.31"
+    "postcss": "^8.5.31",
+    "dompurify": "^3.5.2"
   }
 }

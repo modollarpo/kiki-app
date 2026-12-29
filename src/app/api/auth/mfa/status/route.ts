@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 import { getUserFromRequest, json, jsonError } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { logger } from "@/lib/logger";
 
 export async function GET(req: Request) {
   const user = getUserFromRequest(req);
@@ -17,7 +18,9 @@ export async function GET(req: Request) {
       try {
         const parsed = JSON.parse(row.mfa_backup_codes);
         if (Array.isArray(parsed)) backupCodesRemaining = parsed.length;
-      } catch { /* ignore malformed */ }
+      } catch (e) {
+        logger.warn("[MFA] backup codes unreadable; counting as none", { error: (e as Error).message });
+      }
     }
 
     return json({

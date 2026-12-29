@@ -40,13 +40,33 @@ jobs:
           cache: npm
 
       - run: npm ci --engine-strict=false
+      - name: Type-check packages/shared
+        run: |
+          npm ci --prefix packages/shared --engine-strict=false
+          npx tsc --noEmit -p packages/shared/tsconfig.json
       - run: npm run type-check
       - run: npm run lint
+      - run: npm run audit:type
       - run: npm run test
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - run: npm ci --engine-strict=false
+      # Block production deploys on high/critical advisories in shipped dependencies.
+      - run: npm audit --omit=dev --audit-level=high
 
   build-and-deploy:
     name: Build & deploy to Container App
-    needs: check
+    needs: [check, audit]
     runs-on: ubuntu-latest
     environment: production
     permissions:

@@ -83,7 +83,7 @@ export async function POST(req: Request) {
     }, 201);
   } catch (error) {
     if (error instanceof ZodError) {
-      return jsonError(error.errors[0]?.message || "Invalid input", 400);
+      return jsonError(error.issues[0]?.message || "Invalid input", 400);
     }
     logger.error("auth/signup request failed", {
       message: error instanceof Error ? error.message : "Unknown error",

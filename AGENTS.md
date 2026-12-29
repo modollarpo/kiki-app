@@ -25,7 +25,7 @@ src/
 │   ├── auth/login/page.tsx         # Login
 │   ├── auth/signup/page.tsx        # Signup
 │   ├── dashboard/                  # 42 dashboard pages (see §3)
-│   └── api/                        # 55+ REST routes (see §4)
+│   └── api/                        # 113 route handlers (see §4)
 ├── components/
 │   ├── ui/                         # StatCard, Card, Badge, Button, ProgressBar, AIThinking, StatusBadge
 │   ├── layout/
@@ -131,7 +131,7 @@ Every page lives under `src/app/dashboard/[slug]/page.tsx`. All use `"use client
 
 ---
 
-## 4. API Routes (101 routes)
+## 4. API Routes (113 route handlers)
 
 All routes live under `src/app/api/[slug]/route.ts`. Auth via `Authorization: Bearer <jwt>` header. Response format: `{ ok: boolean, ...data }` or `{ ok: false, error: string }`.
 
@@ -214,7 +214,18 @@ All routes live under `src/app/api/[slug]/route.ts`. Auth via `Authorization: Be
 | `/api/health` | GET | Liveness/readiness probe |
 | `/api/commerce/ltv-accuracy` | GET | LTV prediction accuracy |
 | `/api/influencer/dark-social` | GET/POST | Dark-social influencer signals |
-| `/api/mobile/v1/*` | GET/POST | Mobile app API (auth, agents, campaigns, wallet, analytics, notifications) |
+| `/api/mobile/v1/auth/login` | POST | Mobile login → access + refresh tokens |
+| `/api/mobile/v1/auth/refresh` | POST | Exchange refresh token (rate-limited; rejects access tokens) |
+| `/api/mobile/v1/auth/me` | GET | Mobile current user profile |
+| `/api/mobile/v1/agents` | GET | Mobile agent list with 30-day metrics |
+| `/api/mobile/v1/agents/[id]` | GET/PATCH | Mobile agent detail; PATCH updates status/config |
+| `/api/mobile/v1/analytics` | GET | Mobile analytics (`range` = 7d/30d/90d/all) |
+| `/api/mobile/v1/campaigns` | GET/POST | Mobile campaign list (`page`, `limit`, `status`) and create |
+| `/api/mobile/v1/campaigns/[id]` | GET | Mobile campaign detail, signals, bid history |
+| `/api/mobile/v1/notifications` | GET/POST | Mobile notification inbox; POST registers push token |
+| `/api/mobile/v1/notifications/read` | POST | Mark mobile notifications read |
+| `/api/mobile/v1/wallet` | GET | Mobile wallet balance and summary |
+| `/api/mobile/v1/wallet/transactions` | GET/POST | Ledger list; POST credit (Stripe Checkout) or withdrawal (Idempotency-Key required) |
 | `/api/webhooks/meta` | POST | Meta CAPI webhook |
 | `/api/webhooks/google` | POST | Google Ads webhook |
 | `/api/webhooks/tiktok` | POST | TikTok webhook |
@@ -225,6 +236,20 @@ All routes live under `src/app/api/[slug]/route.ts`. Auth via `Authorization: Be
 | `/api/webhooks/shopify` | POST | Shopify webhook |
 | `/api/webhooks/slack` | POST | Slack webhook |
 | `/api/webhooks/woocommerce` | POST | WooCommerce webhook |
+| `/api/ads/request` | POST | Ad request decisioning |
+| `/api/ads/click` | GET | Ad click tracking redirect |
+| `/api/ads/beacon` | GET | Ad impression beacon |
+| `/api/ads/vast` | GET | VAST ad markup |
+| `/api/auth/mfa/setup` | POST | Begin MFA enrolment |
+| `/api/auth/mfa/verify` | POST | Verify MFA code |
+| `/api/auth/mfa/disable` | POST | Disable MFA |
+| `/api/auth/mfa/status` | GET | MFA status |
+| `/api/auth/sso/linkedin` | GET | LinkedIn SSO redirect |
+| `/api/auth/sso/linkedin/callback` | GET | LinkedIn SSO callback (fragment token handoff) |
+| `/api/auth/callback/linkedin` | GET | LinkedIn platform connection callback |
+| `/api/competitive` | GET | Competitive intelligence feed |
+| `/api/kyc` | GET/POST | KYC verification status and submissions |
+| `/api/wallet/checkout` | POST | Create Stripe Checkout session for wallet top-up |
 
 ---
 

@@ -71,6 +71,8 @@ export default function LoginPage() {
   const handleProviderLogin = (provider: string) => {
     if (provider === "Google Workspace") {
       window.location.href = "/api/auth/sso/google";
+    } else if (provider === "LinkedIn") {
+      window.location.href = "/api/auth/sso/linkedin";
     }
   };
 
@@ -180,7 +182,7 @@ export default function LoginPage() {
             <p className="font-sans font-bold text-h4 text-t1 mb-1.5">Single Sign-On</p>
             <p className="font-sans text-small text-t3 mb-[22px]">Continue with your identity provider</p>
             <div className="flex gap-2.5">
-              {[{l:"Google Workspace",c:"#4285F4"}].map(p => (
+              {[{l:"Google Workspace",c:"#4285F4"},{l:"LinkedIn",c:"#0A66C2"}].map(p => (
                 <button key={p.l} onClick={() => handleProviderLogin(p.l)}
                   className="flex-1 px-2 py-2 rounded-sm font-mono text-caption text-t2 cursor-pointer text-center transition-all duration-150"
                   style={{ background:K.g850, border:`1px solid ${K.g700}` }}

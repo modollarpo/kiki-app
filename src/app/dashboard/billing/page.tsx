@@ -114,7 +114,7 @@ export default function BillingPage() {
   ];
 
   return (
-    <RoleGuard allowedRoles={["admin", "superadmin", "finance"]}>
+    <RoleGuard allowedRoles={["admin", "superadmin", "finance", "advertiser"]}>
     <DashboardLayout>
       <div className="max-w-[1400px] p-[clamp(14px,3vw,28px)]">
         <div className="flex justify-between items-start mb-5 gap-3 flex-wrap">

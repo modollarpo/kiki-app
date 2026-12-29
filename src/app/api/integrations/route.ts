@@ -322,7 +322,12 @@ const stateRecord = await db.prepare(`
             resolvedAccountId = resolvedAccountId || accountResult.data.id || "";
             resolvedAccountName = resolvedAccountName || accountResult.data.name || "";
           }
-        } catch { /* account info is optional */ }
+        } catch (e) {
+          // Account details are optional enrichment; the connection still succeeds.
+          logger.warn("[Integrations] account lookup failed; continuing without account info", {
+            error: (e as Error).message,
+          });
+        }
 
         const db = await getDb();
         await db.prepare(`

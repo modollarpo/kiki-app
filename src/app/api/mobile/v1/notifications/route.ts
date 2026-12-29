@@ -1,5 +1,6 @@
 // GET /api/mobile/v1/notifications
 import { NextRequest, NextResponse } from 'next/server';
+import { logger } from '@/lib/logger';
 import { getDb } from '@/lib/db';
 import { requireMobileAuth } from '@/lib/mobile/auth';
 
@@ -38,7 +39,7 @@ export async function GET(request: NextRequest) {
     const tenantId = auth.tenantId;
 
     let query = `
-      SELECT * FROM notifications
+      SELECT * FROM mobile_notifications
       WHERE tenant_id = ?
     `;
     const params: (string | number)[] = [tenantId];
@@ -60,7 +61,7 @@ export async function GET(request: NextRequest) {
 
     // Get unread count
     const unreadCount = await db.prepare(
-      'SELECT COUNT(*) as count FROM notifications WHERE tenant_id = ? AND status = ?'
+      'SELECT COUNT(*) as count FROM mobile_notifications WHERE tenant_id = ? AND status = ?'
     ).get<CountRow>(tenantId, 'unread');
 
     return NextResponse.json({
@@ -88,7 +89,7 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error('Notifications error:', error);
+    logger.error('Notifications error:', { error: error instanceof Error ? error.message : String(error) });
     return NextResponse.json(
       { ok: false, error: 'Failed to fetch notifications', code: 'FETCH_FAILED' },
       { status: 500 }
@@ -118,12 +119,12 @@ export async function POST(request: NextRequest) {
 
     await db.prepare(`
       INSERT OR REPLACE INTO push_tokens (tenant_id, user_id, token, platform, updated_at)
-      VALUES (?, ?, ?, ?, datetime('now'))
-    `).run(auth.tenantId, auth.userId, token, platform);
+      VALUES (?, ?, ?, ?, ?)
+    `).run(auth.tenantId, auth.userId, token, platform, new Date().toISOString());
 
     return NextResponse.json({ ok: true, message: 'Push token registered' });
   } catch (error) {
-    console.error('Push token error:', error);
+    logger.error('Push token error:', { error: error instanceof Error ? error.message : String(error) });
     return NextResponse.json(
       { ok: false, error: 'Failed to register push token', code: 'REGISTER_FAILED' },
       { status: 500 }
