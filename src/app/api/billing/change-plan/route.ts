@@ -39,80 +39,85 @@ export async function POST(req: NextRequest) {
 
     const db = await getDb();
 
-    // Get current subscription
-    const sub =   await db.prepare(`
+    // Get current subscription (active or trialing).
+    const sub = await db.prepare(`
       SELECT * FROM subscriptions
       WHERE tenant_id = ? AND status IN ('active', 'trialing')
       ORDER BY created_at DESC LIMIT 1
     `).get<{ id: string; stripe_subscription_id: string | null; stripe_subscription_item_id: string | null }>(user.tenantId);
 
-    // Update Stripe subscription when configured
-    let stripeUpdated = false;
     if (stripe && stripeEnabled) {
-      try {
-        const newPriceId = priceIdForPlan(plan);
-        if (sub?.stripe_subscription_id && sub.stripe_subscription_item_id && newPriceId) {
-          await stripe.subscriptions.update(sub.stripe_subscription_id, {
-            items: [{
-              id: sub.stripe_subscription_item_id,
-              price: newPriceId,
-            }],
-            proration_behavior: "create_prorations",
-          });
-          stripeUpdated = true;
-        } else if (sub?.stripe_subscription_id && newPriceId) {
+      const newPriceId = priceIdForPlan(plan);
+      if (!newPriceId) {
+        return NextResponse.json({ ok: false, error: `Stripe price not configured for ${plan}` }, { status: 503 });
+      }
+
+      if (sub?.stripe_subscription_id) {
+        // Existing Stripe subscription: update the item price and sync the
+        // subscription metadata (tenantId) so webhook upserts keep working.
+        let itemId = sub.stripe_subscription_item_id;
+        if (!itemId) {
           const retrieved = await stripe.subscriptions.retrieve(sub.stripe_subscription_id);
-          if (retrieved.items.data[0]) {
-            await stripe.subscriptions.update(sub.stripe_subscription_id, {
-              items: [{ id: retrieved.items.data[0].id, price: newPriceId }],
-              proration_behavior: "create_prorations",
-            });
-            stripeUpdated = true;
-            if (retrieved.items.data[0].id && !sub.stripe_subscription_item_id) {
-              await db.prepare("UPDATE subscriptions SET stripe_subscription_item_id = ? WHERE id = ?").run(retrieved.items.data[0].id, sub.id);
-            }
+          itemId = retrieved.items.data[0]?.id || null;
+          if (itemId) {
+            await db.prepare("UPDATE subscriptions SET stripe_subscription_item_id = ? WHERE id = ?").run(itemId, sub.id);
           }
-        } else if (newPriceId && user.email) {
-          const customer = await stripe.customers.create({
-            email: user.email,
+        }
+
+        if (itemId) {
+          await stripe.subscriptions.update(sub.stripe_subscription_id, {
+            items: [{ id: itemId, price: newPriceId }],
+            proration_behavior: "create_prorations",
             metadata: { tenantId: user.tenantId },
           });
-          const created = await stripe.subscriptions.create({
-            customer: customer.id,
-            items: [{ price: newPriceId }],
-            proration_behavior: "create_prorations",
+          // The subscription already exists, so the plan change is immediate.
+          await db.prepare("UPDATE subscriptions SET plan = ? WHERE id = ?").run(plan, sub.id);
+          await db.prepare("UPDATE users SET plan = ? WHERE tenant_id = ?").run(plan, user.tenantId);
+          return NextResponse.json({
+            ok: true,
+            data: {
+              plan,
+              stripeUpdated: true,
+              message: `Plan changed to ${plan.charAt(0).toUpperCase() + plan.slice(1)}`,
+              price: PLAN_PRICING[plan]?.monthlyPrice || 0,
+            },
           });
-          stripeUpdated = true;
-          if (sub) {
-            await db.prepare("UPDATE subscriptions SET stripe_subscription_id = ?, stripe_subscription_item_id = ? WHERE id = ?")
-              .run(created.id, created.items.data[0]?.id || null, sub.id);
-          }
-        }
-      } catch (err) {
-        logger.error("change-plan: Stripe update failed", {
-          message: err instanceof Error ? err.message : String(err),
-        });
-        if (process.env.NODE_ENV === "production") {
-          return NextResponse.json({ ok: false, error: "Failed to update subscription in billing provider" }, { status: 502 });
         }
       }
-    } else if (process.env.NODE_ENV === "production" && plan !== "starter") {
+
+      // No existing Stripe subscription: create a Checkout Session (mode:
+      // "subscription") so the plan is only activated after payment. Do not
+      // update local plan data yet.
+      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://keekii.net";
+      const session = await stripe.checkout.sessions.create({
+        mode: "subscription",
+        line_items: [{ quantity: 1, price: newPriceId }],
+        success_url: `${baseUrl}/dashboard/billing`,
+        cancel_url: `${baseUrl}/dashboard/billing`,
+        metadata: { tenantId: user.tenantId },
+        subscription_data: { metadata: { tenantId: user.tenantId } },
+      });
+      if (!session.url) {
+        throw new Error("Stripe did not return a checkout URL");
+      }
+      return NextResponse.json({
+        ok: true,
+        data: {
+          checkoutUrl: session.url,
+          plan,
+          message: "Complete checkout to activate the plan",
+        },
+      });
+    }
+
+    if (process.env.NODE_ENV === "production" && plan !== "starter") {
       return NextResponse.json({ ok: false, error: "Billing provider not configured" }, { status: 503 });
     }
 
-    if (process.env.NODE_ENV === "production" && stripeEnabled && !priceIdForPlan(plan)) {
-      return NextResponse.json({ ok: false, error: `Stripe price not configured for ${plan}` }, { status: 503 });
-    }
-
-    // Update local subscription
+    // No Stripe checkout required (local/demo mode). Update local data now.
     if (sub) {
-      await db.prepare(`
-        UPDATE subscriptions
-        SET plan = ?, updated_at = datetime('now')
-        WHERE id = ?
-      `).run(plan, sub.id);
+      await db.prepare("UPDATE subscriptions SET plan = ? WHERE id = ?").run(plan, sub.id);
     } else {
-      // No active subscription — create one
       const subId = `sub_${Date.now()}_sub`;
       const periodEnd = new Date();
       periodEnd.setMonth(periodEnd.getMonth() + 1);
@@ -122,24 +127,22 @@ export async function POST(req: NextRequest) {
       `).run(subId, user.tenantId, plan, periodEnd.toISOString());
     }
 
-    // Update user's plan
-    await db.prepare(`
-      UPDATE users SET plan = ?, updated_at = datetime('now') WHERE id = ?
-    `).run(plan, user.id);
+    // Sync the tenant's users (by tenant_id, not by a single user id).
+    await db.prepare("UPDATE users SET plan = ? WHERE tenant_id = ?").run(plan, user.tenantId);
 
     eventBus.emit("billing.plan_changed", {
       tenantId: user.tenantId,
       userId: user.id,
       previousPlan: user.plan,
       newPlan: plan,
-      stripeUpdated,
+      stripeUpdated: false,
     });
 
     return NextResponse.json({
       ok: true,
       data: {
         plan,
-        stripeUpdated,
+        stripeUpdated: false,
         message: `Plan changed to ${plan.charAt(0).toUpperCase() + plan.slice(1)}`,
         price: PLAN_PRICING[plan]?.monthlyPrice || 0,
       },

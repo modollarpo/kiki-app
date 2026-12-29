@@ -81,6 +81,12 @@ export default function BillingPage() {
       });
       const result = await res.json().catch(() => null);
       if (!res.ok || !result?.ok) throw new Error(result?.error || "Failed to change plan");
+      // New subscriptions are created via Stripe Checkout; send the user to
+      // the hosted checkout URL.
+      if (result?.data?.checkoutUrl) {
+        window.location.href = result.data.checkoutUrl;
+        return;
+      }
       await fetchBilling();
       addToast("success", result?.data?.message || `Plan changed to ${nextPlan}`);
     } catch (e) {

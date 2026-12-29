@@ -4,7 +4,8 @@
 // ============================================================
 
 import crypto from "crypto";
-import { getDb } from "./db";
+import { getDb, withTransaction } from "./db";
+import type { DbLike } from "./db/types";
 import { eventBus, EVENTS } from "./events";
 import { cardIssuer } from "./card-issuer";
 import { stripe, stripeEnabled } from "./stripe";
@@ -181,8 +182,8 @@ export async function checkAndFreezeOnCAC(
 
 // ── Check & Freeze on Daily Limit ──────────────────────────
 
-export async function checkAndFreezeOnDailyLimit(cardId: string): Promise<FreezeResult | null> {
-  const db = await getDb();
+export async function checkAndFreezeOnDailyLimit(cardId: string, dbParam?: DbLike): Promise<FreezeResult | null> {
+  const db = dbParam ?? await getDb();
   const card = await db.prepare(`
     SELECT * FROM wallet_cards WHERE id = ? AND status = 'active'
   `).get<WalletCardRow>(cardId);
@@ -235,8 +236,8 @@ export async function checkAndFreezeOnDailyLimit(cardId: string): Promise<Freeze
 
 // ── Check & Freeze on Wallet Balance ───────────────────────
 
-export async function checkAndFreezeOnBalance(cardId: string): Promise<FreezeResult | null> {
-  const db = await getDb();
+export async function checkAndFreezeOnBalance(cardId: string, dbParam?: DbLike): Promise<FreezeResult | null> {
+  const db = dbParam ?? await getDb();
   const card = await db.prepare(`
     SELECT * FROM wallet_cards WHERE id = ? AND status = 'active'
   `).get<WalletCardRow>(cardId);
@@ -390,27 +391,46 @@ export async function withdrawFromWallet(
 
   // Claim the transaction (and its idempotency key) before debiting, so a
   // duplicate request is rejected before any balance change.
-  const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
-  const claimKey = idempotencyKey ? `withdraw:${tenantId}:${idempotencyKey}` : null;
-  const claim = await db.prepare(`
-    INSERT OR IGNORE INTO wallet_transactions (id, wallet_id, type, amount, description, status, idempotency_key, created_at)
-    VALUES (?, ?, 'withdrawal', ?, ?, 'pending', ?, datetime('now'))
-  `).run(txId, wallet.id, amount, description, claimKey);
-  if (claim.changes === 0 && claimKey) {
-    const prior = await db.prepare(
-      "SELECT status FROM wallet_transactions WHERE idempotency_key = ?"
-    ).get<{ status: string }>(claimKey);
-    if (prior?.status === "pending") return { success: false, code: "IN_PROGRESS", error: "Withdrawal already in progress" };
-    return { success: prior?.status !== "failed", code: "ALREADY_APPLIED" };
-  }
+  // The claim + conditional debit run in a transaction; the external
+  // Stripe transfer happens after that transaction commits.
+  type WithdrawPhase = {
+    success: boolean;
+    txId?: string;
+    walletId?: string;
+    balance?: number;
+    code?: string;
+    error?: string;
+  };
 
-  const res = await db.prepare(
-    "UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?"
-  ).run(amount, wallet.id, amount);
-  if (!res.changes) {
-    await db.prepare("UPDATE wallet_transactions SET status = 'failed' WHERE id = ?").run(txId);
-    return { success: false, code: "INSUFFICIENT_FUNDS", error: "Insufficient wallet balance" };
-  }
+  const phase = await withTransaction(async (txDb) => {
+    const db = txDb;
+    const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
+    const claimKey = idempotencyKey ? `withdraw:${tenantId}:${idempotencyKey}` : null;
+    const claim = await db.prepare(`
+      INSERT OR IGNORE INTO wallet_transactions (id, wallet_id, type, amount, description, status, idempotency_key, created_at)
+      VALUES (?, ?, 'withdrawal', ?, ?, 'pending', ?, datetime('now'))
+    `).run(txId, wallet.id, amount, description, claimKey);
+    if (claim.changes === 0 && claimKey) {
+      const prior = await db.prepare(
+        "SELECT status FROM wallet_transactions WHERE idempotency_key = ?"
+      ).get<{ status: string }>(claimKey);
+      if (prior?.status === "pending") return { success: false, code: "IN_PROGRESS", error: "Withdrawal already in progress" } as WithdrawPhase;
+      return { success: prior?.status !== "failed", code: "ALREADY_APPLIED" } as WithdrawPhase;
+    }
+
+    const res = await db.prepare(
+      "UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?"
+    ).run(amount, wallet.id, amount);
+    if (!res.changes) {
+      await db.prepare("UPDATE wallet_transactions SET status = 'failed' WHERE id = ?").run(txId);
+      return { success: false, code: "INSUFFICIENT_FUNDS", error: "Insufficient wallet balance" } as WithdrawPhase;
+    }
+
+    return { success: true, txId, walletId: wallet.id, balance: wallet.balance - amount } as WithdrawPhase;
+  });
+
+  if (!phase.success) return phase;
+  if (!phase.txId || !phase.walletId) return phase;
 
   try {
     const transfer = await stripe.transfers.create({
@@ -418,24 +438,38 @@ export async function withdrawFromWallet(
       currency: "usd",
       destination: connectAccount,
       description,
-      metadata: { tenantId, walletId: wallet.id, transactionId: txId },
+      metadata: { tenantId, walletId: phase.walletId!, transactionId: phase.txId! },
     });
 
-    await db.prepare(
-      "UPDATE wallet_transactions SET status = 'settled' WHERE id = ?"
-    ).run(txId);
+    // Mark the withdrawal settled in its own transaction.
+    if (phase.txId && phase.walletId) {
+      await withTransaction(async (txDb) => {
+        await txDb.prepare(
+          "UPDATE wallet_transactions SET status = 'settled' WHERE id = ?"
+        ).run(phase.txId!);
+      });
+    }
 
     eventBus.emit(EVENTS.WALLET_UPDATED, {
-      walletId: wallet.id,
+      walletId: phase.walletId!,
       amount: -amount,
       type: "withdrawal",
-      balance: wallet.balance - amount,
+      balance: phase.balance ?? 0,
     });
 
-    return { success: true, balance: wallet.balance - amount, transferId: transfer.id };
+    return { success: true, balance: phase.balance, transferId: transfer.id };
   } catch (e) {
-    await db.prepare("UPDATE wallets SET balance = balance + ? WHERE id = ?").run(amount, wallet.id);
-    await db.prepare("UPDATE wallet_transactions SET status = 'failed' WHERE id = ?").run(txId);
+    // Refund the debit and mark the transaction failed atomically.
+    if (phase.txId && phase.walletId) {
+      await withTransaction(async (txDb) => {
+        await txDb.prepare(
+          "UPDATE wallets SET balance = balance + ? WHERE id = ?"
+        ).run(amount, phase.walletId!);
+        await txDb.prepare(
+          "UPDATE wallet_transactions SET status = 'failed' WHERE id = ?"
+        ).run(phase.txId!);
+      });
+    }
     return { success: false, error: e instanceof Error ? e.message : String(e) };
   }
 }
@@ -468,42 +502,44 @@ export async function spendFromWallet(
     return { success: false, error: "IDEMPOTENCY_KEY_REQUIRED" };
   }
 
-  const db = await getDb();
-  const wallet = await db.prepare(
-    "SELECT id, balance FROM wallets WHERE tenant_id = ?"
-  ).get<WalletRow>(tenantId);
-  if (!wallet) return { success: false, error: "WALLET_NOT_FOUND" };
+  return withTransaction(async (txDb) => {
+    const db = txDb;
+    const wallet = await db.prepare(
+      "SELECT id, balance FROM wallets WHERE tenant_id = ?"
+    ).get<WalletRow>(tenantId);
+    if (!wallet) return { success: false, error: "WALLET_NOT_FOUND" };
 
-  // 1. Claim the idempotency key BEFORE any money moves. The partial unique
-  //    index on wallet_transactions.idempotency_key makes this insert the
-  //    serialization point: exactly one caller can claim a given key.
-  const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
-  const claim = await db.prepare(`
-    INSERT OR IGNORE INTO wallet_transactions
-      (id, wallet_id, type, amount, description, campaign, status, idempotency_key, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, datetime('now'))
-  `).run(txId, wallet.id, options?.type ?? "debit", amount, description, options?.campaign ?? null, idempotencyKey);
-  if (claim.changes === 0) {
-    return replayOutcome(tenantId, idempotencyKey);
-  }
+    // 1. Claim the idempotency key BEFORE any money moves. The partial unique
+    //    index on wallet_transactions.idempotency_key makes this insert the
+    //    serialization point: exactly one caller can claim a given key.
+    const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
+    const claim = await db.prepare(`
+      INSERT OR IGNORE INTO wallet_transactions
+        (id, wallet_id, type, amount, description, campaign, status, idempotency_key, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, datetime('now'))
+    `).run(txId, wallet.id, options?.type ?? "debit", amount, description, options?.campaign ?? null, idempotencyKey);
+    if (claim.changes === 0) {
+      return replayOutcome(tenantId, idempotencyKey, db);
+    }
 
-  // 2. Atomic conditional debit — can never drive the balance negative.
-  const res = await db.prepare(
-    "UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?"
-  ).run(amount, wallet.id, amount);
-  if (!res.changes) {
-    await db.prepare("UPDATE wallet_transactions SET status = 'failed' WHERE id = ?").run(txId);
-    return { success: false, error: "INSUFFICIENT_BALANCE" };
-  }
+    // 2. Atomic conditional debit — can never drive the balance negative.
+    const res = await db.prepare(
+      "UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?"
+    ).run(amount, wallet.id, amount);
+    if (!res.changes) {
+      await db.prepare("UPDATE wallet_transactions SET status = 'failed' WHERE id = ?").run(txId);
+      return { success: false, error: "INSUFFICIENT_BALANCE" };
+    }
 
-  await db.prepare("UPDATE wallet_transactions SET status = 'settled' WHERE id = ?").run(txId);
-  const bal = await getWalletBalance(tenantId);
-  return { success: true, transactionId: txId, balanceAfter: bal.balance };
+    await db.prepare("UPDATE wallet_transactions SET status = 'settled' WHERE id = ?").run(txId);
+    const bal = await getWalletBalance(tenantId, db);
+    return { success: true, transactionId: txId, balanceAfter: bal.balance };
+  });
 }
 
 // Outcome for a request whose idempotency key was already claimed.
-async function replayOutcome(tenantId: string, idempotencyKey: string): Promise<SpendResult> {
-  const db = await getDb();
+async function replayOutcome(tenantId: string, idempotencyKey: string, dbParam?: DbLike): Promise<SpendResult> {
+  const db = dbParam ?? await getDb();
   const prior = await db.prepare(
     "SELECT id, status FROM wallet_transactions WHERE idempotency_key = ?"
   ).get<{ id: string; status: string }>(idempotencyKey);
@@ -513,7 +549,7 @@ async function replayOutcome(tenantId: string, idempotencyKey: string): Promise<
   if (prior.status === "pending") {
     return { success: false, error: "IN_PROGRESS", transactionId: prior.id };
   }
-  const bal = await getWalletBalance(tenantId);
+  const bal = await getWalletBalance(tenantId, db);
   return {
     success: prior.status !== "failed",
     transactionId: prior.id,
@@ -529,50 +565,52 @@ export async function recordCardTransaction(
   amount: number,
   description: string
 ): Promise<{ success: boolean; error?: string }> {
-  const db = await getDb();
-  const card = await db.prepare(`
-    SELECT * FROM wallet_cards WHERE id = ? AND status = 'active'
-  `).get<WalletCardRow>(cardId);
+  return withTransaction(async (txDb) => {
+    const db = txDb;
+    const card = await db.prepare(`
+      SELECT * FROM wallet_cards WHERE id = ? AND status = 'active'
+    `).get<WalletCardRow>(cardId);
 
-  if (!card) {
-    return { success: false, error: "Card not found or frozen" };
-  }
+    if (!card) {
+      return { success: false, error: "Card not found or frozen" };
+    }
 
-  // Atomic debit — the conditional WHERE prevents any overdraft even under
-  // concurrent charges (the previous read-then-write could go negative).
-  const res = await db.prepare(`
-    UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?
-  `).run(amount, card.wallet_id, amount);
+    // Atomic debit — the conditional WHERE prevents any overdraft even under
+    // concurrent charges (the previous read-then-write could go negative).
+    const res = await db.prepare(`
+      UPDATE wallets SET balance = balance - ? WHERE id = ? AND balance >= ?
+    `).run(amount, card.wallet_id, amount);
 
-  if (!res.changes) {
-    return { success: false, error: "Insufficient wallet balance" };
-  }
+    if (!res.changes) {
+      return { success: false, error: "Insufficient wallet balance" };
+    }
 
-  // Update card spent
-  await db.prepare(`
-    UPDATE wallet_cards SET spent = spent + ? WHERE id = ?
-  `).run(amount, cardId);
+    // Update card spent
+    await db.prepare(`
+      UPDATE wallet_cards SET spent = spent + ? WHERE id = ?
+    `).run(amount, cardId);
 
-  // Record transaction
-  const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
-  await db.prepare(`
-    INSERT INTO wallet_transactions (id, wallet_id, type, amount, description, campaign, status, created_at)
-    VALUES (?, ?, 'debit', ?, ?, ?, 'settled', datetime('now'))
-  `).run(txId, card.wallet_id, amount, description, card.campaign);
+    // Record transaction
+    const txId = `tx_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
+    await db.prepare(`
+      INSERT INTO wallet_transactions (id, wallet_id, type, amount, description, campaign, status, created_at)
+      VALUES (?, ?, 'debit', ?, ?, ?, 'settled', datetime('now'))
+    `).run(txId, card.wallet_id, amount, description, card.campaign);
 
-  // Check limits after transaction
-  await checkAndFreezeOnDailyLimit(cardId);
-  await checkAndFreezeOnBalance(cardId);
+    // Check limits after transaction
+    await checkAndFreezeOnDailyLimit(cardId, db);
+    await checkAndFreezeOnBalance(cardId, db);
 
-  // Emit events
-  eventBus.emit(EVENTS.WALLET_UPDATED, {
-    walletId: card.wallet_id,
-    cardId,
-    amount: -amount,
-    type: "card_charge",
+    // Emit events
+    eventBus.emit(EVENTS.WALLET_UPDATED, {
+      walletId: card.wallet_id,
+      cardId,
+      amount: -amount,
+      type: "card_charge",
+    });
+
+    return { success: true };
   });
-
-  return { success: true };
 }
 
 // ── Get Cards for Campaign ─────────────────────────────────
@@ -673,6 +711,9 @@ export async function topUpWallet(
 
   if (amount <= 0) {
     return { success: false, walletId: "", balance: 0, error: "Amount must be positive" };
+  }
+  if (method !== "card") {
+    return { success: false, walletId: "", balance: 0, error: "Only card top-ups are supported" };
   }
 
   // When a real PSP is configured, create the payment intent first and
@@ -779,15 +820,14 @@ export async function createTopUpCheckoutSession(
   return { success: true, url: session.url };
 }
 
-/** Credits a wallet immediately (local/demo mode, no PSP). */
-async function creditTopUp(
+/** Applies a wallet top-up credit using an existing DB handle. */
+async function applyTopUpCredit(
+  db: DbLike,
   tenantId: string,
   amount: number,
   method: "card" | "bank_transfer" | "invoice",
   description: string
 ): Promise<{ success: boolean; walletId: string; balance: number; error?: string }> {
-  const db = await getDb();
-
   // Get or create wallet
   let wallet =   await db.prepare(`
     SELECT id, balance FROM wallets WHERE tenant_id = ?
@@ -832,39 +872,76 @@ async function creditTopUp(
   return { success: true, walletId: wallet.id, balance: wallet.balance };
 }
 
+/** Credits a wallet immediately (local/demo mode, no PSP). */
+async function creditTopUp(
+  tenantId: string,
+  amount: number,
+  method: "card" | "bank_transfer" | "invoice",
+  description: string,
+  dbParam?: DbLike
+): Promise<{ success: boolean; walletId: string; balance: number; error?: string }> {
+  if (dbParam) {
+    return applyTopUpCredit(dbParam, tenantId, amount, method, description);
+  }
+  return withTransaction(async (txDb) => {
+    return applyTopUpCredit(txDb, tenantId, amount, method, description);
+  });
+}
+
 /**
  * Settles a pending top-up after Stripe confirms payment. Called by the
  * Stripe webhook handler with either a PaymentIntent id (direct top-ups)
  * or a Checkout Session id (Checkout top-ups). Idempotent: a reference is
  * credited at most once.
  */
-export async function confirmTopUp(paymentIntentId: string): Promise<{ success: boolean; error?: string }> {
-  const db = await getDb();
-  const pending = await db.prepare(`
-    SELECT id, tenant_id, amount, method, description, status
-    FROM wallet_topups WHERE payment_intent_id = ?
-  `).get<WalletTopupRow>(paymentIntentId);
+export async function confirmTopUp(paymentIntentId: string, dbParam?: DbLike): Promise<{ success: boolean; error?: string }> {
+  if (dbParam) {
+    const db = dbParam;
+    const pending = await db.prepare(`
+      SELECT id, tenant_id, amount, method, description, status
+      FROM wallet_topups WHERE payment_intent_id = ?
+    `).get<WalletTopupRow>(paymentIntentId);
 
-  if (!pending) {
-    return { success: false, error: "Unknown payment intent" };
-  }
-  if (pending.status === "settled") {
+    if (!pending) {
+      return { success: false, error: "Unknown payment intent" };
+    }
+    if (pending.status === "settled") {
+      return { success: true };
+    }
+
+    await applyTopUpCredit(db, pending.tenant_id, pending.amount, pending.method, pending.description);
+    await db.prepare(`
+      UPDATE wallet_topups SET status = 'settled', settled_at = datetime('now') WHERE id = ?
+    `).run(pending.id);
     return { success: true };
   }
 
-  await creditTopUp(pending.tenant_id, pending.amount, pending.method, pending.description);
+  return withTransaction(async (txDb) => {
+    const db = txDb;
+    const pending = await db.prepare(`
+      SELECT id, tenant_id, amount, method, description, status
+      FROM wallet_topups WHERE payment_intent_id = ?
+    `).get<WalletTopupRow>(paymentIntentId);
 
-  await db.prepare(`
-    UPDATE wallet_topups SET status = 'settled', settled_at = datetime('now') WHERE id = ?
-  `).run(pending.id);
+    if (!pending) {
+      return { success: false, error: "Unknown payment intent" };
+    }
+    if (pending.status === "settled") {
+      return { success: true };
+    }
 
-  return { success: true };
+    await applyTopUpCredit(db, pending.tenant_id, pending.amount, pending.method, pending.description);
+    await db.prepare(`
+      UPDATE wallet_topups SET status = 'settled', settled_at = datetime('now') WHERE id = ?
+    `).run(pending.id);
+    return { success: true };
+  });
 }
 
 // ── Wallet Balance Check ───────────────────────────────────
 
-export async function getWalletBalance(tenantId: string): Promise<{ balance: number; walletId: string }> {
-  const db = await getDb();
+export async function getWalletBalance(tenantId: string, dbParam?: DbLike): Promise<{ balance: number; walletId: string }> {
+  const db = dbParam ?? await getDb();
   const wallet =   await db.prepare(`
     SELECT id, balance FROM wallets WHERE tenant_id = ?
   `).get<WalletRow>(tenantId);

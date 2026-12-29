@@ -106,6 +106,13 @@ const nextConfig: NextConfig = {
   // ── Redirects ────────────────────────────────────────────
   async redirects() {
     return [
+      // www.keekii.net → apex domain (permanent)
+      {
+        source: "/:path*",
+        destination: "https://keekii.net/:path*",
+        permanent: true,
+        has: [{ type: "host", value: "www.keekii.net" }],
+      },
       // Legacy URL cleanup
       { source: "/home",     destination: "/",          permanent: true  },
       { source: "/login",    destination: "/auth/login", permanent: true  },

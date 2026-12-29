@@ -4,7 +4,7 @@ import { withRetry } from "./retry";
 const AZURE_TRANSLATOR_ENDPOINT = process.env.AZURE_TRANSLATOR_ENDPOINT || "";
 const AZURE_TRANSLATOR_KEY = process.env.AZURE_TRANSLATOR_KEY || "";
 const AZURE_TRANSLATOR_REGION = process.env.AZURE_TRANSLATOR_REGION || "swedencentral";
-const LIBRE_TRANSLATE_URL = process.env.LIBRE_TRANSLATE_URL || "http://libretranslate:5000";
+const LIBRE_TRANSLATE_URL = process.env.LIBRE_TRANSLATE_URL || "http://localhost:5000";
 
 interface TranslationResult {
   translatedText: string;

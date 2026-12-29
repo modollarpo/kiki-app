@@ -42,7 +42,14 @@ export async function POST(req: Request) {
 
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
     const resetUrl = `${baseUrl}/auth/reset-password/${token}`;
-    await sendPasswordResetEmail(email, resetUrl);
+    const sent = await sendPasswordResetEmail(email, resetUrl);
+    if (!sent) {
+      // SMTP may be unconfigured; do not claim success. Keep the response
+      // distinct from the "user not found" path (anti-enumeration), but log
+      // the configuration problem without exposing the reset URL or token.
+      logger.warn("[Auth] Password reset email not sent", { email });
+      return jsonError("Failed to send reset email", 500);
+    }
 
     logger.info("[Auth] Password reset token generated and emailed", { email });
     return json({ message: "If that email exists, a reset link has been sent" });

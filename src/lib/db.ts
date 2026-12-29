@@ -3,13 +3,13 @@
 // Re-exports modularized PostgreSQL, SQLite, and in-memory adapters.
 // ============================================================
 
-import { Pool, types } from "pg";
+import { Pool, PoolClient, types } from "pg";
 import { logger } from "./logger";
 import { shouldSeedDemoData } from "./env";
 import { nowMs } from "./metrics";
 import { recordDbTiming, type SqlParam, type SqlValue, type SqlRow, type DbLike } from "./db/types";
 import { translate } from "./db/sql-translator";
-import { createSqliteDb, type SqliteDb } from "./db/sqlite-fallback";
+import { createSqliteDb, SqliteDb } from "./db/sqlite-fallback";
 import { createMemoryDb, type MemoryDb } from "./db/memory-fallback";
 import { PG_SCHEMA, SQLITE_SCHEMA, PG_CASTS, DATETIME_FN, STRFTIME_FN, JSON_EXTRACT_FN } from "./db/schema";
 import { runMigrations, seedIfEmpty, seedFeatureDemoIfEmpty, ensureAdNetworkPlacements, ensureAdNetworkCreatives, seedBillingIfEmpty } from "./db/seed";
@@ -18,6 +18,15 @@ export type { SqlParam, SqlValue, SqlRow };
 export { createMemoryDb };
 
 types.setTypeParser(20, (val: string) => Number(val));
+
+interface QueryResultRow {
+  [key: string]: unknown;
+}
+
+interface QueryResultShape {
+  rows: QueryResultRow[];
+  rowCount: number | null;
+}
 
 const connectionString =
   process.env.DATABASE_URL ||
@@ -28,6 +37,12 @@ const pool = new Pool({
   max: 5,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
+});
+
+// Log idle-client errors (e.g. server closed the connection) instead of
+// letting an unhandled 'error' event crash the process.
+pool.on("error", (err) => {
+  logger.error("[DB] Pool client error", { message: err instanceof Error ? err.message : String(err) });
 });
 
 export class PgStatement {
@@ -69,21 +84,21 @@ export class PgStatement {
     if (/^insert\s+/i.test(trimmed)) {
       let res;
       try {
-        res = await pool.query(/\breturning\b/i.test(q) ? q : `${q} RETURNING id`, params);
+        res = await this.db.query(/\breturning\b/i.test(q) ? q : `${q} RETURNING id`, params);
       } catch (e) {
         // Tables without an `id` column (oauth_states, push_tokens, user_devices…)
         // reject the synthetic RETURNING — retry the statement unchanged.
         const err = e as { code?: string };
         if (err.code === "42703") {
-          res = await pool.query(q, params);
+          res = await this.db.query(q, params);
         } else {
           throw e;
         }
       }
-      if (res.rows[0] && res.rows[0].id !== undefined) lastInsertRowid = res.rows[0].id;
+      if (res.rows[0] && res.rows[0].id !== undefined) lastInsertRowid = res.rows[0].id as string | number;
       changes = res.rowCount ?? 0;
     } else {
-      const res = await pool.query(q, params);
+      const res = await this.db.query(q, params);
       changes = res.rowCount ?? 0;
     }
     this.db.lastRowCount = changes;
@@ -106,7 +121,7 @@ export class PgStatement {
   private async getInner<T>(params: SqlParam[]): Promise<T | undefined> {
     const synthetic = this.interceptSynthetic();
     if (synthetic !== null) return synthetic as T;
-    const res = await pool.query(translate(this.sql), params);
+    const res = await this.db.query(translate(this.sql), params);
     return (res.rows[0] ?? undefined) as T | undefined;
   }
 
@@ -125,7 +140,7 @@ export class PgStatement {
   private async allInner<T>(params: SqlParam[]): Promise<T[]> {
     const synthetic = this.interceptSynthetic();
     if (synthetic !== null) return [synthetic as T];
-    const res = await pool.query(translate(this.sql), params);
+    const res = await this.db.query(translate(this.sql), params);
     return res.rows as T[];
   }
 }
@@ -138,6 +153,10 @@ export class PgDb {
     return new PgStatement(this, sql);
   }
 
+  async query(sql: string, params: SqlParam[] = []): Promise<QueryResultShape> {
+    return pool.query(sql, params) as Promise<QueryResultShape>;
+  }
+
   async exec(sql: string): Promise<void> {
     const statements = sql
       .split(";")
@@ -147,12 +166,22 @@ export class PgDb {
       .map((s) => s.replace(/^[ \t]*--.*$/gm, "").trim())
       .filter((s) => s.length > 0);
     for (const s of statements) {
-      await pool.query(s);
+      await this.query(s);
     }
   }
 
   async pragma(_name: string): Promise<unknown> {
     return undefined;
+  }
+}
+
+class PgDbWithClient extends PgDb {
+  constructor(private client: PoolClient) {
+    super();
+  }
+
+  override async query(sql: string, params: SqlParam[] = []): Promise<QueryResultShape> {
+    return this.client.query(sql, params) as Promise<QueryResultShape>;
   }
 }
 
@@ -259,6 +288,43 @@ export async function getDb(): Promise<PgDb | SqliteDb | MemoryDb> {
     });
   }
   return globalForDb.__kikiDbPromise;
+}
+
+// ── Transaction helper ────────────────────────────────────
+// Runs `fn` inside a database transaction. For PostgreSQL, a dedicated
+// client is used so the transaction is isolated from the pool. For SQLite,
+// the same underlying connection is used (SQLite transactions are per
+// connection). For the in-memory fallback there is nothing to isolate.
+export async function withTransaction<T>(fn: (txDb: DbLike) => Promise<T>): Promise<T> {
+  const db = await getDb();
+  if (db instanceof PgDb) {
+    const client = await pool.connect();
+    const txDb = new PgDbWithClient(client);
+    await client.query("BEGIN");
+    try {
+      const result = await fn(txDb);
+      await client.query("COMMIT");
+      return result;
+    } catch (e) {
+      await client.query("ROLLBACK");
+      throw e;
+    } finally {
+      client.release();
+    }
+  }
+  if (db instanceof SqliteDb) {
+    const txDb = new SqliteDb(db.raw);
+    await db.raw.exec("BEGIN IMMEDIATE");
+    try {
+      const result = await fn(txDb);
+      await db.raw.exec("COMMIT");
+      return result;
+    } catch (e) {
+      await db.raw.exec("ROLLBACK");
+      throw e;
+    }
+  }
+  return fn(db);
 }
 
 // ── Helper: generate unique ID ────────────────────────────

@@ -329,10 +329,17 @@ export async function checkTrialExpired(tenantId: string): Promise<EnforcementRe
 
   const trialEnd = new Date(row.trial_ends_at).getTime();
   if (Date.now() > trialEnd) {
-    // Trial expired — keep on starter but mark it
-    await db.prepare(
-      "UPDATE users SET updated_at = datetime('now') WHERE tenant_id = ?"
-    ).run(tenantId);
+    // Trial expired. If the tenant has no active paid subscription, downgrade
+    // all of its users to the starter plan so limit/feature lookups use the
+    // starter tier.
+    const sub = await db.prepare(
+      "SELECT id FROM subscriptions WHERE tenant_id = ? AND status IN ('active', 'trialing') LIMIT 1"
+    ).get<{ id: string }>(tenantId);
+    if (!sub) {
+      await db.prepare(
+        "UPDATE users SET plan = 'starter', updated_at = datetime('now') WHERE tenant_id = ?"
+      ).run(tenantId);
+    }
     return {
       allowed: true,
       reason: "Your trial has ended. Some features may be limited.",
@@ -377,9 +384,13 @@ export async function expireTrials(): Promise<number> {
     AND trial_ends_at < datetime('now')
   `).all<TenantIdRow>();
   for (const row of expired) {
-    await db.prepare(
-      "UPDATE users SET updated_at = datetime('now') WHERE tenant_id = ?"
-    ).run(row.tenant_id);
+    await db.prepare(`
+      UPDATE users SET plan = 'starter', updated_at = datetime('now')
+      WHERE tenant_id = ?
+      AND NOT EXISTS (
+        SELECT 1 FROM subscriptions WHERE tenant_id = ? AND status IN ('active', 'trialing')
+      )
+    `).run(row.tenant_id, row.tenant_id);
     eventBus.emit("billing.trial_expired", { tenantId: row.tenant_id });
   }
   return expired.length;

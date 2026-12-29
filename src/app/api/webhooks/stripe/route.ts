@@ -23,6 +23,56 @@ const WEBHOOK_TUNING = {
   ] as const,
 };
 
+// Upsert a Stripe subscription into the local `subscriptions` table and sync
+// the tenant user plan. The plan is only granted for paid statuses
+// (active or trialing).
+async function upsertSubscription(sub: Stripe.Subscription, tenantId: string): Promise<void> {
+  const db = await getDb();
+  const plan = mapStripePriceToPlan(sub.items?.data?.[0]?.price?.id);
+  const status = mapStripeStatus(sub.status);
+  const periodStart = new Date(sub.current_period_start * 1000).toISOString();
+  const periodEnd = new Date(sub.current_period_end * 1000).toISOString();
+
+  // Upsert subscription record
+  const existing = await db.prepare(
+    "SELECT id FROM subscriptions WHERE stripe_subscription_id = ?"
+  ).get<{ id: string }>(sub.id);
+
+  if (existing) {
+    await db.prepare(`
+      UPDATE subscriptions
+      SET plan = ?, status = ?, current_period_start = ?, current_period_end = ?,
+          cancel_at_period_end = ?, updated_at = datetime('now')
+      WHERE id = ?
+    `).run(
+      plan || "starter",
+      status,
+      periodStart,
+      periodEnd,
+      sub.cancel_at_period_end ? 1 : 0,
+      existing.id
+    );
+  } else {
+    const subId = `sub_stripe_${sub.id}`;
+    await db.prepare(`
+      INSERT INTO subscriptions (id, tenant_id, stripe_subscription_id, plan, status,
+        current_period_start, current_period_end, cancel_at_period_end, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+    `).run(subId, tenantId, sub.id, plan || "starter", status, periodStart, periodEnd, sub.cancel_at_period_end ? 1 : 0);
+  }
+
+  // Sync user plan. Only grant the plan for paid statuses (active or
+  // trialing); incomplete/past-due/cancelled subscriptions must not
+  // upgrade the tenant plan.
+  const isPaidStatus = status === "active" || status === "trialing";
+  if (isPaidStatus && plan) {
+    await db.prepare(`
+      UPDATE users SET plan = ?, updated_at = datetime('now')
+      WHERE tenant_id = ?
+    `).run(plan, tenantId);
+  }
+}
+
 export async function POST(req: NextRequest) {
   if (!stripeEnabled || !stripe) {
     return NextResponse.json({ ok: false, error: "Stripe not configured" }, { status: 503 });
@@ -63,6 +113,23 @@ export async function POST(req: NextRequest) {
 
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
+        // Subscription-mode Checkout sessions are handled by the
+        // customer.subscription.* webhooks; retrieve the subscription here
+        // so the local record is created promptly.
+        if (session.mode === "subscription") {
+          const tenantId = session.metadata?.tenantId;
+          if (!tenantId || typeof session.subscription !== "string") {
+            logger.warn("stripe webhook: subscription checkout without tenantId or subscription id", { sessionId: session.id });
+            break;
+          }
+          try {
+            const sub = await stripe.subscriptions.retrieve(session.subscription);
+            await upsertSubscription(sub, tenantId);
+          } catch (err) {
+            throw err;
+          }
+          break;
+        }
         if (session.metadata?.kind !== "wallet_topup") break;
         if (session.payment_status !== "paid") break;
         const result = await confirmTopUp(session.id);
@@ -80,48 +147,9 @@ export async function POST(req: NextRequest) {
           logger.warn("stripe webhook: subscription event without tenantId metadata", { subId: sub.id });
           break;
         }
-        const db = await getDb();
         const plan = mapStripePriceToPlan(sub.items?.data?.[0]?.price?.id);
         const status = mapStripeStatus(sub.status);
-        const periodStart = new Date(sub.current_period_start * 1000).toISOString();
-        const periodEnd = new Date(sub.current_period_end * 1000).toISOString();
-
-        // Upsert subscription record
-        const existing =   await db.prepare(
-          "SELECT id FROM subscriptions WHERE stripe_subscription_id = ?"
-        ).get<{ id: string }>(sub.id);
-
-        if (existing) {
-          await db.prepare(`
-            UPDATE subscriptions
-            SET plan = ?, status = ?, current_period_start = ?, current_period_end = ?,
-                cancel_at_period_end = ?, updated_at = datetime('now')
-            WHERE id = ?
-          `).run(
-            plan || "starter",
-            status,
-            periodStart,
-            periodEnd,
-            sub.cancel_at_period_end ? 1 : 0,
-            existing.id
-          );
-        } else {
-          const subId = `sub_stripe_${sub.id}`;
-          await db.prepare(`
-            INSERT INTO subscriptions (id, tenant_id, stripe_subscription_id, plan, status,
-              current_period_start, current_period_end, cancel_at_period_end, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
-          `).run(subId, tenantId, sub.id, plan || "starter", status, periodStart, periodEnd, sub.cancel_at_period_end ? 1 : 0);
-        }
-
-        // Sync user plan
-        if (plan && plan !== "enterprise") {
-          await db.prepare(`
-            UPDATE users SET plan = ?, updated_at = datetime('now')
-            WHERE tenant_id = ?
-          `).run(plan, tenantId);
-        }
-
+        await upsertSubscription(sub, tenantId);
         eventBus.emit("billing.subscription_synced", { tenantId, plan, status });
         break;
       }
@@ -160,6 +188,11 @@ export async function POST(req: NextRequest) {
         const invTenantId = invoice.metadata?.tenantId || invoice.subscription_details?.metadata?.tenantId;
         if (invTenantId) {
           const db = await getDb();
+          // Idempotent insert: Stripe may redeliver the same invoice event.
+          const existing = await db.prepare(`
+            SELECT id FROM invoices WHERE stripe_invoice_id = ?
+          `).get<{ id: string }>(invoice.id);
+          if (existing) break;
           const invId = `inv_stripe_${invoice.id}`;
           await db.prepare(`
             INSERT INTO invoices (id, tenant_id, stripe_invoice_id, amount, currency, status, period_start, period_end, created_at)
@@ -198,8 +231,9 @@ export async function POST(req: NextRequest) {
       eventType: event.type,
       message: err instanceof Error ? err.message : String(err),
     });
-    // Return 200 to acknowledge receipt — we'll retry on next webhook delivery
-    return NextResponse.json({ ok: true, received: true, warning: "Processing error, see logs" });
+    // Return 500 so Stripe retries the delivery. Acknowledging with 200
+    // would tell Stripe the event was handled even though it was not.
+    return NextResponse.json({ ok: false, error: "Webhook processing failed" }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true, received: true });

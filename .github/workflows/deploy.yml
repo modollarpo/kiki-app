@@ -99,7 +99,7 @@ jobs:
             -r "${{ env.ACR_NAME }}" \
             -t "${{ env.IMAGE }}:latest" \
             -t "${{ env.IMAGE }}:$TAG" \
-            --build-arg NEXT_PUBLIC_API_URL=https://keekii.net \
+            --build-arg NEXT_PUBLIC_API_URL= \
             --build-arg NEXT_PUBLIC_SITE_URL=https://keekii.net \
             -f Dockerfile .
           az acr build \
@@ -110,23 +110,12 @@ jobs:
 
       - name: Deploy to Container App
         # Unique immutable tag forces a fresh image pull + new revision.
+        # Env vars are set here (and only here) so no extra revision is created.
         run: |
           TAG="${{ github.sha }}"
-          az containerapp update \
-            -g "${{ env.RESOURCE_GROUP }}" \
-            -n "${{ env.CONTAINER_APP }}" \
-            --container-name kiki-web \
-            --image "${{ env.ACR_NAME }}.azurecr.io/${{ env.IMAGE }}:$TAG"
-
-      - name: Sync environment variables
-        # Resolve the app FQDN at runtime instead of hardcoding it, and only
-        # set SMTP vars when the corresponding secret is configured.
-        run: |
-          FQDN=$(az containerapp show \
-            -g "${{ env.RESOURCE_GROUP }}" \
-            -n "${{ env.CONTAINER_APP }}" \
-            --query properties.configuration.ingress.fqdn -o tsv)
-          ENV_VARS=("NEXT_PUBLIC_BASE_URL=https://$FQDN")
+          ENV_VARS=("NEXT_PUBLIC_BASE_URL=https://keekii.net" \
+                     "NEXT_PUBLIC_SITE_URL=https://keekii.net" \
+                     "LIBRE_TRANSLATE_URL=http://localhost:5000")
           for pair in \
             "SMTP_HOST=${{ secrets.SMTP_HOST }}" \
             "SMTP_PORT=${{ secrets.SMTP_PORT }}" \
@@ -142,4 +131,16 @@ jobs:
             -g "${{ env.RESOURCE_GROUP }}" \
             -n "${{ env.CONTAINER_APP }}" \
             --container-name kiki-web \
-            --set-env-vars "${ENV_VARS[@]}"
+            --image "${{ env.ACR_NAME }}.azurecr.io/${{ env.IMAGE }}:$TAG" \
+            --set-env-vars "${ENV_VARS[@]}" \
+            --remove-env-vars NEXT_PUBLIC_API_URL SEED_DEMO_DATA
+          az containerapp update \
+            -g "${{ env.RESOURCE_GROUP }}" \
+            -n "${{ env.CONTAINER_APP }}" \
+            --container-name ml-service \
+            --image "${{ env.ACR_NAME }}.azurecr.io/ml-service:$TAG"
+          az containerapp update \
+            -g "${{ env.RESOURCE_GROUP }}" \
+            -n "${{ env.CONTAINER_APP }}" \
+            --container-name opencode-backend \
+            --image "${{ env.ACR_NAME }}.azurecr.io/${{ env.IMAGE }}:$TAG"

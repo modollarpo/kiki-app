@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useKikiStore } from "@/store";
 import { useAuth } from "@/hooks/useAuth";
@@ -22,12 +22,34 @@ export default function LoginPage() {
   const [keepSignedIn, setKeepSignedIn] = useState(false);
   const [mfaCode, setMfaCode] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string; mfaCode?: string }>({});
+  const [ssoAvailable, setSsoAvailable] = useState<{ google: boolean; linkedin: boolean } | null>(null);
 
   const validateEmail = (v: string) => {
     if (!v) return "Email is required";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Enter a valid email address";
     return undefined;
   };
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/auth/sso/status")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data) setSsoAvailable(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const ssoTab = Boolean(ssoAvailable && (ssoAvailable.google || ssoAvailable.linkedin));
+  const tabList: Array<"login" | "forgot" | "sso"> = ["login", "forgot"];
+  if (ssoTab) tabList.push("sso");
+  const ssoProviders = [
+    ...(ssoAvailable?.google ? [{ id: "google", label: "Google Workspace", color: "#4285F4" }] : []),
+    ...(ssoAvailable?.linkedin ? [{ id: "linkedin", label: "LinkedIn", color: "#0A66C2" }] : []),
+  ];
 
   const validatePassword = (v: string) => {
     if (!v) return "Password is required";
@@ -58,14 +80,22 @@ export default function LoginPage() {
     if (emailErr) { setErrors({ email: emailErr }); return; }
     setSendingReset(true);
     try {
-      await fetch("/api/auth/forgot-password", {
+      const res = await fetch("/api/auth/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        addToast("error", data?.error || "Failed to send reset link");
+        return;
+      }
       setEmailSent(true);
-    } catch { addToast("error", "Failed to send reset link"); }
-    setSendingReset(false);
+    } catch {
+      addToast("error", "Failed to send reset link");
+    } finally {
+      setSendingReset(false);
+    }
   };
 
   const handleProviderLogin = (provider: string) => {
@@ -90,7 +120,7 @@ export default function LoginPage() {
       </div>
 
       <div className="relative flex gap-1 mb-6 p-1 rounded-sm bg-g850">
-        {(["login","forgot","sso"] as const).map(s => (
+        {tabList.map(s => (
           <button key={s} onClick={() => { setScreen(s); setErrors({}); }}
             className="px-3.5 py-[5px] font-mono text-caption font-semibold tracking-[0.06em] rounded-sm border-none uppercase cursor-pointer"
             style={{ background:screen===s?K.g700:"transparent", color:screen===s?K.t1:K.t3 }}>
@@ -142,7 +172,9 @@ export default function LoginPage() {
               <Button full variant="ghost" size="sm" onClick={() => { setEmail(demoEmail); setPassword(demoPassword); setTimeout(() => handleLogin(), 100); }} className="mt-3">🚀 Demo Login ({demoEmail})</Button>
             )}
             <div className="my-3 h-px" style={{ background:`linear-gradient(90deg,transparent,${K.g700},transparent)` }} />
-            <Button full variant="secondary" size="md" onClick={() => setScreen("sso")} icon={<span>⬡</span>}>Sign in with SSO</Button>
+            {ssoTab && (
+              <Button full variant="secondary" size="md" onClick={() => setScreen("sso")} icon={<span>⬡</span>}>Sign in with SSO</Button>
+            )}
             <p className="font-mono text-caption text-t4 text-center mt-4">
               No account?{" "}
               <span style={{ color: K.tBlue, cursor:"pointer" }} onClick={() => router.push("/auth/signup")}>Create account →</span>
@@ -182,14 +214,14 @@ export default function LoginPage() {
             <p className="font-sans font-bold text-h4 text-t1 mb-1.5">Single Sign-On</p>
             <p className="font-sans text-small text-t3 mb-[22px]">Continue with your identity provider</p>
             <div className="flex gap-2.5">
-              {[{l:"Google Workspace",c:"#4285F4"},{l:"LinkedIn",c:"#0A66C2"}].map(p => (
-                <button key={p.l} onClick={() => handleProviderLogin(p.l)}
+              {ssoProviders.map(p => (
+                <button key={p.id} onClick={() => handleProviderLogin(p.label)}
                   className="flex-1 px-2 py-2 rounded-sm font-mono text-caption text-t2 cursor-pointer text-center transition-all duration-150"
                   style={{ background:K.g850, border:`1px solid ${K.g700}` }}
                   onMouseEnter={e => { e.currentTarget.style.background = K.g800; e.currentTarget.style.borderColor = K.g600; }}
                   onMouseLeave={e => { e.currentTarget.style.background = K.g850; e.currentTarget.style.borderColor = K.g700; }}>
-                  <div className="w-6 h-6 rounded-full mx-auto mb-[5px] flex items-center justify-center font-mono font-bold text-caption" style={{ background:`${p.c}18`, color:p.c }}>{p.l[0]}</div>
-                  {p.l}
+                  <div className="w-6 h-6 rounded-full mx-auto mb-[5px] flex items-center justify-center font-mono font-bold text-caption" style={{ background:`${p.color}18`, color:p.color }}>{p.label[0]}</div>
+                  {p.label}
                 </button>
               ))}
             </div>
