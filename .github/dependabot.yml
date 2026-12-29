@@ -42,22 +42,13 @@ updates:
           - "patch"
           - "minor"
     ignore:
-      # Majors below require coordinated code/config migrations and cannot be
-      # validated as automated dependency bumps — upgrade them in dedicated PRs.
-      # Next major must move together with React, eslint-config-next, and App Router APIs.
-      - dependency-name: "next"
-        update-types: ["version-update:semver-major"]
-      # TypeScript 7 (native tsgo port) has no ts.sys API, which Next's next.config.ts loader uses.
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      # ESLint 10 requires flat config (this repo uses .eslintrc / eslint-config-next 15).
-      - dependency-name: "eslint"
-        update-types: ["version-update:semver-major"]
-      # Tailwind 4 moves PostCSS plugin and config format (@tailwindcss/postcss).
-      - dependency-name: "tailwindcss"
-        update-types: ["version-update:semver-major"]
-      # Keep @types/node aligned with the Node major used in Docker and CI (Node 24).
-      - dependency-name: "@types/node"
+      # Semver-major upgrades on this app are deliberate, reviewed migrations:
+      # - next + eslint-config-next + react + react-dom + @types/* must move in lockstep.
+      # - typescript 7 (tsgo) lacks ts.sys used by Next config loader; eslint 10 / tailwind 4
+      #   / vitest 5 require config and plugin migrations.
+      # - stripe majors pin a new Stripe API version and change webhook object shapes.
+      # Major candidates are evaluated and merged manually with full CI + deploy checks.
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
@@ -72,10 +63,8 @@ updates:
           - "patch"
           - "minor"
     ignore:
-      # packages/shared builds with classic tsc (CJS + declarations); migrate to TS 7 manually.
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "zod"
+      # packages/shared builds with classic tsc (CJS + declarations) — migrate TS/zod majors manually.
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions

@@ -31,7 +31,6 @@ env:
   ACR_NAME: ${{ vars.ACR_NAME || 'kikiagentacrchrdtvff' }}
   CONTAINER_APP: ${{ vars.CONTAINER_APP || 'kiki-app' }}
   IMAGE: ${{ vars.IMAGE || 'kiki-app' }}
-  PUPPETEER_SKIP_DOWNLOAD: "true"
 
 jobs:
   check:

@@ -13,8 +13,6 @@ COPY package.json package-lock.json* ./
 # better-sqlite3 needs its install script (prebuilt binary fetch).
 # --include=dev is required: NODE_ENV=production would otherwise skip
 # tailwindcss/typescript needed by `next build`.
-# PUPPETEER_SKIP_DOWNLOAD avoids Chrome download in slim image (PDFs use Edge headless on host).
-ENV PUPPETEER_SKIP_DOWNLOAD=true
 RUN npm install --ignore-scripts=false --engine-strict=false --include=dev
 
 # ── Builder ───────────────────────────────────────────────

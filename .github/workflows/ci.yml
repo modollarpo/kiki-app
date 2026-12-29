@@ -8,13 +8,15 @@ on:
     branches: [main]
   workflow_dispatch: {}
 
+# Cancel superseded runs on the same PR when it is rebased or updated.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 # Least privilege: CI only ever reads the repository. Actions are pinned to
 # full commit SHAs so a compromised/moved tag cannot inject code.
 permissions:
   contents: read
-
-env:
-  PUPPETEER_SKIP_DOWNLOAD: "true"
 
 jobs:
   check:
