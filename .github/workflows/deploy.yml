@@ -6,6 +6,12 @@ name: Deploy to Production
 on:
   push:
     branches: [main]
+    paths-ignore:
+      # Metadata/docs-only changes do not alter the application image and
+      # should not trigger a full ACR build + Container App revision rollout.
+      - ".github/dependabot.yml"
+      - "docs/**"
+      - "**/*.md"
   workflow_dispatch: {}
 
 # Top-level: read-only. The deploy job elevates to id-token: write so only the
