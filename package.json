@@ -44,7 +44,7 @@
     "qrcode": "^1.5.4",
     "react-hot-toast": "^2",
     "recharts": "^2",
-    "stripe": "^17.7.0",
+    "stripe": "^23.4.0",
     "ua-parser-js": "^2.0.10",
     "zod": "4.6.7",
     "zustand": "^4.5.0"
