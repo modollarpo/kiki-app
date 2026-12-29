@@ -18,8 +18,8 @@ updates:
           - "@types/react"
           - "@types/react-dom"
         update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
+          - "patch"
+          - "minor"
       dev-patch-minor:
         dependency-type: development
         exclude-patterns:
@@ -30,8 +30,8 @@ updates:
           - "@types/react"
           - "@types/react-dom"
         update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
+          - "patch"
+          - "minor"
       prod-patch-minor:
         dependency-type: production
         exclude-patterns:
@@ -39,8 +39,8 @@ updates:
           - "react"
           - "react-dom"
         update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
+          - "patch"
+          - "minor"
     ignore:
       # Majors below require coordinated code/config migrations and cannot be
       # validated as automated dependency bumps — upgrade them in dedicated PRs.
@@ -69,8 +69,8 @@ updates:
     groups:
       patch-minor:
         update-types:
-          - "version-update:semver-patch"
-          - "version-update:semver-minor"
+          - "patch"
+          - "minor"
     ignore:
       # packages/shared builds with classic tsc (CJS + declarations); migrate to TS 7 manually.
       - dependency-name: "typescript"
