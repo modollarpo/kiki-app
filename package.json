@@ -5,7 +5,7 @@
   "author": "KIKI Agent Team <ops@kiki.ai>",
   "description": "KIKI Agent™ — Autonomous LTV Campaign Execution Platform",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "dev": "next dev",
@@ -28,7 +28,7 @@
     "video:build": "cd packages/demo-video && npm run build"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5",
+    "@tanstack/react-query": "^5.108.10",
     "clsx": "^2",
     "date-fns": "^4",
     "framer-motion": "^15",
@@ -42,7 +42,7 @@
     "otplib": "^13.6.0",
     "pg": "^8.23.1",
     "qrcode": "^1.5.4",
-    "react-hot-toast": "^2",
+    "react-hot-toast": "^2.6.1",
     "recharts": "^2",
     "stripe": "^17.7.0",
     "ua-parser-js": "^2.0.11",
@@ -52,7 +52,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
-    "@types/node": "^20.19.43",
+    "@types/node": "^24.19.5",
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
@@ -63,7 +63,7 @@
     "eslint": "^8.57.0",
     "eslint-config-next": "15.5.31",
     "opencode-ai": "^1.19.6",
-    "postcss": "^8.5.31",
+    "postcss": "^8.5.35",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sharp": "^0.35.6",

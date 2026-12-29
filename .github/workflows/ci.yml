@@ -54,10 +54,12 @@ jobs:
           cache: 'npm'
 
       - run: npm ci --engine-strict=false
-      # Blocking: high/critical advisories in dependencies we actually ship.
+      - run: npm ci --prefix packages/shared --engine-strict=false
+      # Blocking: high/critical advisories in dependencies we actually ship
+      # (both root app and packages/shared, which has its own lockfile).
       - run: npm audit --omit=dev --audit-level=high
-      # Non-blocking: dev-only toolchain advisories (vitest/tailwind/eslint)
-      # stay visible until they can be upgraded without a breaking change.
+      - run: npm audit --prefix packages/shared --omit=dev --audit-level=high
+      # Non-blocking: dev-only toolchain advisories stay visible without failing PRs.
       - name: Full audit incl. dev dependencies (non-blocking)
         run: npm audit --audit-level=high || echo "::warning::dev-only advisories present (non-blocking)"
 

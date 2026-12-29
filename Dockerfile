@@ -9,11 +9,12 @@ WORKDIR /app
 # ── Dependencies ──────────────────────────────────────────
 FROM base AS deps
 WORKDIR /app
-COPY package.json package-lock.json* ./
+COPY package.json package-lock.json* .npmrc ./
 # better-sqlite3 needs its install script (prebuilt binary fetch).
 # --include=dev is required: NODE_ENV=production would otherwise skip
 # tailwindcss/typescript needed by `next build`.
-RUN npm install --ignore-scripts=false --engine-strict=false --include=dev
+# npm ci matches CI exactly (lockfile-exact, strict peer resolution).
+RUN npm ci --ignore-scripts=false --include=dev
 
 # ── Builder ───────────────────────────────────────────────
 FROM base AS builder
