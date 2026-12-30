@@ -14,9 +14,9 @@ import {
 
 export async function GET() {
   setRequestId(generateRequestId());
-  const clientId = process.env.GOOGLE_OAUTH_CLIENT_ID;
+  const clientId = process.env.GOOGLE_OAUTH_CLIENT_ID || process.env.GOOGLE_CLIENT_ID;
   if (!clientId) {
-    logger.warn("[Auth] Google SSO not configured — GOOGLE_OAUTH_CLIENT_ID missing");
+    logger.warn("[Auth] Google SSO not configured — GOOGLE_OAUTH_CLIENT_ID/GOOGLE_CLIENT_ID missing");
     return jsonError("Google SSO is not configured", 501);
   }
 
