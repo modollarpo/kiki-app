@@ -139,11 +139,12 @@ jobs:
             -n "${{ env.CONTAINER_APP }}" \
             --container-name ml-service \
             --image "${{ env.ACR_NAME }}.azurecr.io/ml-service:$TAG"
+          # opencode-backend startup command is owned by infra/main.bicep and
+          # preserved on the existing Container App by `az containerapp update`.
           az containerapp update \
             -g "${{ env.RESOURCE_GROUP }}" \
             -n "${{ env.CONTAINER_APP }}" \
             --container-name opencode-backend \
             --image "${{ env.ACR_NAME }}.azurecr.io/${{ env.IMAGE }}:$TAG" \
-            --command "npx" "-y" "opencode-ai@1.18.2" "serve" "--port" "8080" "--hostname" "127.0.0.1" \
             --set-env-vars "OPENCODE_SERVER_PASSWORD=secretref:opencode-secret" \
             --remove-env-vars OPENCODE_SECRET
