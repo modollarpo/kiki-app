@@ -7,7 +7,14 @@ import { recordLatency, nowMs } from "./metrics";
 // ============================================================
 
 const OPENCODE_ENDPOINT = process.env.OPENCODE_ENDPOINT || "";
-const OPENCODE_SECRET = process.env.OPENCODE_SECRET || "";
+// OpenCode serve uses HTTP Basic auth (username "opencode", password from
+// OPENCODE_PASSWORD/OPENCODE_SERVER_PASSWORD on the server). We accept the
+// existing OPENCODE_SECRET name for backward compat.
+const OPENCODE_SECRET =
+  process.env.OPENCODE_SECRET ||
+  process.env.OPENCODE_SERVER_PASSWORD ||
+  process.env.OPENCODE_PASSWORD ||
+  "";
 
 // ── Check if OpenCode is configured ───────────────────────
 export function isOpenCodeConfigured(): boolean {
@@ -38,7 +45,9 @@ function buildHeaders(): Record<string, string> {
     "Content-Type": "application/json",
   };
   if (OPENCODE_SECRET) {
-    headers["Authorization"] = `Bearer ${OPENCODE_SECRET}`;
+    // opencode serve expects Basic auth (user "opencode", password = secret).
+    const token = Buffer.from(`opencode:${OPENCODE_SECRET}`).toString("base64");
+    headers["Authorization"] = `Basic ${token}`;
   }
   return headers;
 }
@@ -145,7 +154,10 @@ export async function healthCheck(): Promise<boolean> {
   if (!isOpenCodeConfigured()) return false;
 
   try {
-    const res = await fetch(`${OPENCODE_ENDPOINT}/health`, {
+    // opencode-ai 1.x exposes /global/health (gated behind basic auth when
+    // OPENCODE_SERVER_PASSWORD is set).
+    const res = await fetch(`${OPENCODE_ENDPOINT}/global/health`, {
+      headers: buildHeaders(),
       signal: AbortSignal.timeout(3000),
     });
     return res.ok;

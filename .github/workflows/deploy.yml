@@ -143,4 +143,7 @@ jobs:
             -g "${{ env.RESOURCE_GROUP }}" \
             -n "${{ env.CONTAINER_APP }}" \
             --container-name opencode-backend \
-            --image "${{ env.ACR_NAME }}.azurecr.io/${{ env.IMAGE }}:$TAG"
+            --image "${{ env.ACR_NAME }}.azurecr.io/${{ env.IMAGE }}:$TAG" \
+            --command "npx" "-y" "opencode-ai@1.18.2" "serve" "--port" "8080" "--hostname" "127.0.0.1" \
+            --set-env-vars "OPENCODE_SERVER_PASSWORD=secretref:opencode-secret" \
+            --remove-env-vars OPENCODE_SECRET

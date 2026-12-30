@@ -277,7 +277,7 @@ resource containerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
               { name: 'OPENCODE_ENDPOINT', value: 'http://localhost:8080' }
               { name: 'OPENCODE_SECRET', secretRef: 'opencode-secret' }
               { name: 'ML_SERVICE_URL', value: 'http://localhost:8000' }
-              { name: 'LIBRE_TRANSLATE_URL', value: 'http://libretranslate:5000' }
+              { name: 'LIBRE_TRANSLATE_URL', value: 'http://localhost:5000' }
               { name: 'AZURE_SPEECH_REGION', value: location }
               { name: 'AZURE_TRANSLATOR_REGION', value: location }
               { name: 'SEED_DEMO_DATA', value: 'false' }
@@ -298,6 +298,22 @@ resource containerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
           volumeMounts: [
             { volumeName: 'data', mountPath: '/app/data' }
           ]
+          probes: [
+            {
+              type: 'Liveness'
+              httpGet: { path: '/api/health', port: 3000 }
+              initialDelaySeconds: 15
+              periodSeconds: 15
+              failureThreshold: 3
+            }
+            {
+              type: 'Readiness'
+              httpGet: { path: '/api/health', port: 3000 }
+              initialDelaySeconds: 5
+              periodSeconds: 10
+              failureThreshold: 3
+            }
+          ]
         }
         {
           name: 'ml-service'
@@ -308,6 +324,22 @@ resource containerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
           }
           env: [
             { name: 'PYTHONUNBUFFERED', value: '1' }
+          ]
+          probes: [
+            {
+              type: 'Liveness'
+              httpGet: { path: '/health', port: 8000 }
+              initialDelaySeconds: 15
+              periodSeconds: 15
+              failureThreshold: 3
+            }
+            {
+              type: 'Readiness'
+              httpGet: { path: '/health', port: 8000 }
+              initialDelaySeconds: 5
+              periodSeconds: 10
+              failureThreshold: 3
+            }
           ]
         }
         {
@@ -320,13 +352,40 @@ resource containerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
             'serve'
             '--port'
             '8080'
+            '--hostname'
+            '127.0.0.1'
           ]
           resources: {
-            cpu: json('0.25')
-            memory: '0.5Gi'
+            cpu: json('0.5')
+            memory: '1Gi'
           }
           env: [
-            { name: 'OPENCODE_SECRET', secretRef: 'opencode-secret' }
+            // opencode serve reads OPENCODE_SERVER_PASSWORD (fixed password);
+            // kiki-web reads OPENCODE_SECRET and sends it as Basic auth.
+            { name: 'OPENCODE_SERVER_PASSWORD', secretRef: 'opencode-secret' }
+          ]
+          probes: [
+            {
+              type: 'Startup'
+              tcpSocket: { port: 8080 }
+              initialDelaySeconds: 5
+              periodSeconds: 10
+              failureThreshold: 30
+            }
+            {
+              type: 'Liveness'
+              tcpSocket: { port: 8080 }
+              initialDelaySeconds: 15
+              periodSeconds: 15
+              failureThreshold: 5
+            }
+            {
+              type: 'Readiness'
+              tcpSocket: { port: 8080 }
+              initialDelaySeconds: 5
+              periodSeconds: 10
+              failureThreshold: 5
+            }
           ]
         }
         {
@@ -338,6 +397,29 @@ resource containerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
           }
           env: [
             { name: 'LT_LOAD_ONLY', value: 'en,es,fr,de,it,pt,zh,ja,ko,ar,ru,sv,da,nl,pl,tr,th,vi' }
+          ]
+          probes: [
+            {
+              type: 'Startup'
+              httpGet: { path: '/health', port: 5000 }
+              initialDelaySeconds: 10
+              periodSeconds: 10
+              failureThreshold: 60
+            }
+            {
+              type: 'Liveness'
+              httpGet: { path: '/health', port: 5000 }
+              initialDelaySeconds: 10
+              periodSeconds: 20
+              failureThreshold: 5
+            }
+            {
+              type: 'Readiness'
+              httpGet: { path: '/health', port: 5000 }
+              initialDelaySeconds: 5
+              periodSeconds: 10
+              failureThreshold: 5
+            }
           ]
         }
       ]
