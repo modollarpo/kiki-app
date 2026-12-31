@@ -8,13 +8,13 @@ import { ClientProviders } from "@/components/providers/ClientProviders";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 
 // Self-hosted via next/font: no runtime request to Google, so the app keeps
-// working under a strict CSP and offline/PWA contexts. Exposes --font-sans,
-// which globals.css and the KDLS tokens consume.
+// working under a strict CSP and offline/PWA contexts. Exposes --font-inter,
+// which globals.css maps to --font-sans for the app-wide type stack.
 const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-sans",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {

@@ -46,12 +46,10 @@
   --input-bg:var(--g850);--input-border:var(--g700);
   --scrollbar-track:var(--void);--scrollbar-thumb:var(--g700);
   --tooltip-bg:var(--g800);--tooltip-border:var(--g700);
-  /* Fonts â€” Inter is the primary family everywhere; JetBrains Mono is used
-     only for genuinely monospaced content (code, tabular numerals, IDs).
-     Both families are self-hosted via next/font in src/app/layout.tsx, which
-     exposes the --font-inter / --font-jetbrains variables consumed here. */
-  --font-mono:var(--font-sans),system-ui,sans-serif;
-  --font-sans:var(--font-sans,Inter),system-ui,-apple-system,sans-serif;
+  /* Typography — Inter is the single enterprise UI typeface.
+     Self-hosted via next/font in src/app/layout.tsx (--font-inter). */
+  --font-mono:var(--font-inter),Inter,system-ui,-apple-system,sans-serif;
+  --font-sans:var(--font-inter),Inter,system-ui,-apple-system,sans-serif;
   /* Layout */
   --page-px:clamp(16px,4vw,48px);
   --section-py:clamp(48px,8vw,100px);
