@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { Card, Badge, Button, StatCard, ProgressBar } from "@/components/ui";
+import { Card, Badge, Button, ProgressBar } from "@/components/ui";
 import { useAuth } from "@/hooks/useAuth";
 import { ai, transcribe, translate, type ChatMessage } from "@/lib/api";
 import { K } from "@/lib/kdls";
@@ -30,6 +30,23 @@ const formatCompactMoney = (n: number): string => {
   if (n >= 1_000) return `$${(n / 1_000).toFixed(1)}K`;
   return `$${n.toLocaleString()}`;
 };
+
+function SidebarStatRow({ label, value, sub, accent }: {
+  label: string;
+  value: string;
+  sub?: string;
+  accent?: string;
+}) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "10px 14px" }}>
+      <div>
+        <div style={{ fontFamily: K.mono, fontSize: "var(--fs-micro)", letterSpacing: "0.18em", color: K.t4, textTransform: "uppercase" }}>{label}</div>
+        {sub && <div style={{ fontFamily: K.mono, fontSize: "var(--fs-micro)", color: K.t4, marginTop: 2 }}>{sub}</div>}
+      </div>
+      <div style={{ fontFamily: K.mono, fontSize: "var(--fs-h2)", fontWeight: 700, color: accent || K.t1, flexShrink: 0 }}>{value}</div>
+    </div>
+  );
+}
 
 export default function SyncBrainPage() {
   const { token, user } = useAuth();
@@ -333,9 +350,9 @@ export default function SyncBrainPage() {
 
         {/* Sidebar Stats */}
         <div className="flex flex-col gap-3 overflow-y-auto">
-          <StatCard label="Agent Actions/hr" value={String(stats?.routingPerMin || 0)} accent={K.green} sub={`${stats?.activeCampaigns || 0} active campaigns`} />
-          <StatCard label="Total Tokens Today" value={`${((stats?.totalTokens || 0) / 1000).toFixed(1)}K`} accent={K.blue} sub="AI model usage" />
-          <StatCard label="Wallet Balance" value={formatCompactMoney(stats?.walletBalance || 0)} accent={K.teal} sub={`$${(stats?.totalSpend || 0).toLocaleString()} managed spend`} />
+          <SidebarStatRow label="Agent Actions/hr" value={String(stats?.routingPerMin || 0)} sub={`${stats?.activeCampaigns || 0} active campaigns`} accent={K.green} />
+          <SidebarStatRow label="Total Tokens Today" value={`${((stats?.totalTokens || 0) / 1000).toFixed(1)}K`} sub="AI model usage" accent={K.blue} />
+          <SidebarStatRow label="Wallet Balance" value={formatCompactMoney(stats?.walletBalance || 0)} sub={`$${(stats?.totalSpend || 0).toLocaleString()} managed spend`} accent={K.teal} />
 
           <Card accent={K.blue}>
             <h3 className="font-mono font-bold text-xs text-t1 mb-3">Agent Distribution</h3>
