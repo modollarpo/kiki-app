@@ -25,6 +25,12 @@ interface SyncBrainStats {
   agentTypes: Array<{ type: string; count: number }>;
 }
 
+const formatCompactMoney = (n: number): string => {
+  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1_000) return `$${(n / 1_000).toFixed(1)}K`;
+  return `$${n.toLocaleString()}`;
+};
+
 export default function SyncBrainPage() {
   const { token, user } = useAuth();
   const plan = user?.plan || "starter";
@@ -209,7 +215,7 @@ export default function SyncBrainPage() {
 
   return (
     <DashboardLayout>
-      <div className="flex flex-col lg:grid lg:grid-cols-[1fr_340px] gap-4 h-[calc(100dvh-56px)] max-w-[1400px] p-[clamp(14px,3vw,28px)]">
+      <div className="flex flex-col lg:grid lg:grid-cols-[1fr_380px] gap-4 h-[calc(100dvh-56px)] max-w-[1400px] p-[clamp(14px,3vw,28px)]">
         {/* Chat Panel */}
         <div className="flex flex-col overflow-hidden">
           <div className="mb-4">
@@ -329,7 +335,7 @@ export default function SyncBrainPage() {
         <div className="flex flex-col gap-3 overflow-y-auto">
           <StatCard label="Agent Actions/hr" value={String(stats?.routingPerMin || 0)} accent={K.green} sub={`${stats?.activeCampaigns || 0} active campaigns`} />
           <StatCard label="Total Tokens Today" value={`${((stats?.totalTokens || 0) / 1000).toFixed(1)}K`} accent={K.blue} sub="AI model usage" />
-          <StatCard label="Wallet Balance" value={`$${(stats?.walletBalance || 0).toLocaleString()}`} accent={K.teal} sub={`$${(stats?.totalSpend || 0).toLocaleString()} managed spend`} />
+          <StatCard label="Wallet Balance" value={formatCompactMoney(stats?.walletBalance || 0)} accent={K.teal} sub={`$${(stats?.totalSpend || 0).toLocaleString()} managed spend`} />
 
           <Card accent={K.blue}>
             <h3 className="font-mono font-bold text-xs text-t1 mb-3">Agent Distribution</h3>
