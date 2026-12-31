@@ -23,7 +23,29 @@ import {
   type PlatformApiResponse,
   type AccountInfo,
   type PlatformWebhook,
+  type AdCreative,
+  type AdCreativeParams,
+  type AdCreativeUpdate,
+  type CampaignCreateParams,
+  type AdSetCreateParams,
+  type AdCreateParams,
+  type MetaInsightsRequest,
+  type MetaInsightsResult,
+  type MetaInsightsTask,
+  type ProductCatalog,
+  type ProductSet,
+  type Product,
+  type ProductCatalogParams,
+  type ProductSetParams,
+  type ProductParams,
+  type Dataset,
+  type DatasetParams,
+  type DatasetUser,
 } from "./types";
+
+// ── Flexible Insights Report Tracking ─────────────────────
+
+let lastInsightsObjectId: string | null = null;
 
 interface MetaWebhookBody {
   id?: string | number;
@@ -608,6 +630,744 @@ export class MetaConnector extends BaseConnector {
       return result.data.data[0].id;
     }
     throw new Error("No ad account found for this token");
+  }
+
+  // ── Ad Creatives (Marketing API) ──────────────────────
+
+  async listAdCreatives(accessToken: string, accountId: string): Promise<PlatformApiResponse<AdCreative[]>> {
+    const result = await this.get<{ data: Array<Record<string, unknown>> }>(
+      `${accountId}/adcreatives`,
+      accessToken,
+      { fields: "id,name,object_type,object_id,status,created_time,updated_time", limit: "100" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const adCreatives: AdCreative[] = (result.data.data || []).map(row => this.mapRawAdCreative(row));
+
+    return { success: true, data: adCreatives, latencyMs: result.latencyMs };
+  }
+
+  async listAdSetAdCreatives(accessToken: string, adSetId: string): Promise<PlatformApiResponse<AdCreative[]>> {
+    const result = await this.get<{ data: Array<Record<string, unknown>> }>(
+      `${adSetId}/adcreatives`,
+      accessToken,
+      { fields: "id,name,object_type,object_id,status,created_time,updated_time", limit: "100" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const adCreatives: AdCreative[] = (result.data.data || []).map(row => this.mapRawAdCreative(row));
+
+    return { success: true, data: adCreatives, latencyMs: result.latencyMs };
+  }
+
+  async getAdCreative(accessToken: string, creativeId: string): Promise<PlatformApiResponse<AdCreative>> {
+    const result = await this.get<Record<string, unknown>>(
+      creativeId,
+      accessToken,
+      { fields: "id,name,object_type,object_id,status,created_time,updated_time" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapRawAdCreative(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async createAdCreative(accessToken: string, params: AdCreativeParams): Promise<PlatformApiResponse<AdCreative>> {
+    const body: Record<string, unknown> = { name: params.name };
+    if (params.status !== undefined) {
+      body.status = params.status;
+    }
+
+    const result = await this.post<Record<string, unknown>>(
+      `${params.objectId}/adcreatives`,
+      accessToken,
+      body
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapRawAdCreative(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async updateAdCreative(accessToken: string, creativeId: string, updates: AdCreativeUpdate): Promise<PlatformApiResponse<AdCreative>> {
+    const body: Record<string, unknown> = {};
+    if (updates.name !== undefined) {
+      body.name = updates.name;
+    }
+    if (updates.status !== undefined) {
+      body.status = updates.status;
+    }
+
+    const result = await this.patch<Record<string, unknown>>(
+      creativeId,
+      accessToken,
+      body
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapRawAdCreative(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async deleteAdCreative(accessToken: string, creativeId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(creativeId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  // ── Create / Delete Campaign, Ad Set, Ad ──────────────
+
+  async createCampaign(accessToken: string, params: CampaignCreateParams): Promise<PlatformApiResponse<PlatformCampaign>> {
+    const accountId = await this.getAdAccountId(accessToken);
+    const body: Record<string, unknown> = { name: params.name };
+    if (params.objective !== undefined) {
+      body.objective = params.objective;
+    }
+    if (params.dailyBudget !== undefined) {
+      body.daily_budget = this.dollarsToCents(params.dailyBudget);
+    }
+    if (params.lifetimeBudget !== undefined) {
+      body.lifetime_budget = this.dollarsToCents(params.lifetimeBudget);
+    }
+    if (params.bidStrategy !== undefined) {
+      body.bid_strategy = params.bidStrategy;
+    }
+    if (params.targeting !== undefined) {
+      body.targeting = params.targeting;
+    }
+
+    const result = await this.post<Record<string, unknown>>(
+      `${accountId}/campaigns`,
+      accessToken,
+      body
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapRawCampaign(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async deleteCampaign(accessToken: string, campaignId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(campaignId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  async createAdSet(accessToken: string, campaignId: string, params: AdSetCreateParams): Promise<PlatformApiResponse<AdSet>> {
+    const body: Record<string, unknown> = { name: params.name };
+    if (params.dailyBudget !== undefined) {
+      body.daily_budget = this.dollarsToCents(params.dailyBudget);
+    }
+    if (params.bidStrategy !== undefined) {
+      body.bid_strategy = params.bidStrategy;
+    }
+    if (params.targeting !== undefined) {
+      body.targeting = params.targeting;
+    }
+
+    const result = await this.post<Record<string, unknown>>(
+      `${campaignId}/adsets`,
+      accessToken,
+      body
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapRawAdSet(result.data, campaignId),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async deleteAdSet(accessToken: string, adSetId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(adSetId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  async createAd(accessToken: string, params: AdCreateParams & { adSetId: string }): Promise<PlatformApiResponse<unknown>> {
+    const body: Record<string, unknown> = {
+      name: params.name,
+      creative_id: params.creativeIds ? params.creativeIds.join(",") : undefined,
+    };
+
+    const result = await this.post<unknown>(
+      `${params.adSetId}/ads`,
+      accessToken,
+      body
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  async deleteAd(accessToken: string, adId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(adId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  async deleteCustomAudience(accessToken: string, audienceId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(audienceId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  // ── Internal Mappers ───────────────────────────────────
+
+  private mapRawAdCreative(row: Record<string, unknown>): AdCreative {
+    const status = typeof row.status === "string" ? row.status : "ACTIVE";
+    const objectType = typeof row.object_type === "string" && row.object_type === "AD" ? "AD" : "AD_SET";
+    return {
+      id: String(row.id ?? ""),
+      name: String(row.name ?? ""),
+      objectType,
+      objectId: String(row.object_id ?? ""),
+      status: status as AdCreative["status"],
+      createdTime: typeof row.created_time === "string" ? row.created_time : undefined,
+      updatedTime: typeof row.updated_time === "string" ? row.updated_time : undefined,
+    };
+  }
+
+  private mapRawCampaign(row: Record<string, unknown>): PlatformCampaign {
+    const status = typeof row.status === "string" ? row.status : "";
+    return {
+      id: String(row.id ?? ""),
+      platformId: "meta",
+      name: String(row.name ?? ""),
+      status: status === "ACTIVE" ? "active" : status === "PAUSED" ? "paused" : "archived",
+      objective: typeof row.objective === "string" ? row.objective : "",
+      dailyBudget: this.centsToDollars(row.daily_budget),
+      lifetimeBudget: row.lifetime_budget !== undefined ? this.centsToDollars(row.lifetime_budget) : undefined,
+      bidStrategy: typeof row.bid_strategy === "string" ? row.bid_strategy : undefined,
+      targeting: row.targeting !== undefined && typeof row.targeting === "object" ? row.targeting as Record<string, unknown> : undefined,
+      createdAt: typeof row.created_time === "string" ? row.created_time : "",
+      updatedAt: typeof row.updated_time === "string" ? row.updated_time : "",
+    };
+  }
+
+  private mapRawAdSet(row: Record<string, unknown>, campaignId: string): AdSet {
+    return {
+      id: String(row.id ?? ""),
+      campaignId,
+      name: String(row.name ?? ""),
+      status: typeof row.status === "string" ? row.status : "",
+      bidAmount: row.bid_amount !== undefined ? this.centsToDollars(row.bid_amount) : undefined,
+      dailyBudget: row.daily_budget !== undefined ? this.centsToDollars(row.daily_budget) : undefined,
+    };
+  }
+
+  private centsToDollars(cents: unknown): number {
+    if (cents === undefined || cents === null || cents === "") return 0;
+    const parsed = typeof cents === "string" ? parseFloat(cents) : Number(cents);
+    return Number.isFinite(parsed) ? parsed / 100 : 0;
+  }
+
+  private dollarsToCents(dollars: number): number {
+    return Math.round(dollars * 100);
+  }
+
+  // ── Flexible Insights (Marketing API) ───────────────────
+
+  async getFlexibleInsights(accessToken: string, request: MetaInsightsRequest): Promise<PlatformApiResponse<MetaInsightsResult>> {
+    this.assertValidInsightsObjectType(request.objectType);
+    const objectId = await this.resolveInsightsObjectId(accessToken, request.objectId);
+    const result = await this.get<{ data: Array<Record<string, unknown>>; paging?: Record<string, unknown> }>(
+      `${objectId}/insights`,
+      accessToken,
+      this.buildInsightsQueryParams(request)
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const data: MetaInsightsResult = {
+      data: result.data.data ?? [],
+      paging: result.data.paging,
+    };
+    return { ...result, data };
+  }
+
+  async requestInsightsReport(accessToken: string, request: MetaInsightsRequest): Promise<PlatformApiResponse<MetaInsightsTask>> {
+    this.assertValidInsightsObjectType(request.objectType);
+    const objectId = await this.resolveInsightsObjectId(accessToken, request.objectId);
+    lastInsightsObjectId = objectId;
+    const result = await this.post<{ tasks: Array<{ id: string; status: string }> }>(
+      `${objectId}/insights`,
+      accessToken,
+      this.buildInsightsRequestBody(request)
+    );
+
+    if (!result.success || !result.data || !result.data.tasks || result.data.tasks.length === 0) {
+      return { ...result, data: undefined };
+    }
+
+    const task = result.data.tasks[0];
+    const data: MetaInsightsTask = { task_id: task.id, status: task.status };
+    return { ...result, data };
+  }
+
+  async getInsightsReport(accessToken: string, taskId: string, objectId?: string): Promise<PlatformApiResponse<MetaInsightsResult>> {
+    const targetObjectId = objectId ?? lastInsightsObjectId ?? undefined;
+    const resolvedObjectId = targetObjectId ?? (await this.getAdAccountId(accessToken));
+    const result = await this.get<{ data: Array<Record<string, unknown>>; paging?: Record<string, unknown> }>(
+      `${resolvedObjectId}/insights`,
+      accessToken,
+      { task_id: taskId }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const data: MetaInsightsResult = {
+      data: result.data.data ?? [],
+      paging: result.data.paging,
+    };
+    return { ...result, data };
+  }
+
+  // ── Flexible Insights Helpers ───────────────────────────
+
+  private assertValidInsightsObjectType(objectType: string): void {
+    const validTypes = ["campaign", "adset", "ad", "adaccount", "product", "dataset"];
+    if (!validTypes.includes(objectType)) {
+      throw new Error(`Invalid insights objectType: ${objectType}`);
+    }
+  }
+
+  private async resolveInsightsObjectId(accessToken: string, objectId?: string): Promise<string> {
+    if (objectId) {
+      return objectId;
+    }
+    return this.getAdAccountId(accessToken);
+  }
+
+  private buildInsightsQueryParams(request: MetaInsightsRequest): Record<string, string> {
+    const params: Record<string, string> = {};
+    if (request.datePreset !== undefined) {
+      params.date_preset = request.datePreset;
+    } else if (request.since !== undefined || request.until !== undefined) {
+      params.time_range = JSON.stringify({ since: request.since, until: request.until });
+    }
+    if (request.fields !== undefined) {
+      params.fields = request.fields.join(",");
+    }
+    if (request.breakdowns !== undefined) {
+      params.breakdowns = request.breakdowns.join(",");
+    }
+    if (request.timeIncrement !== undefined) {
+      params.time_increment = String(request.timeIncrement);
+    }
+    if (request.level !== undefined) {
+      params.level = request.level;
+    }
+    return params;
+  }
+
+  private buildInsightsRequestBody(request: MetaInsightsRequest): Record<string, unknown> {
+    const body: Record<string, unknown> = {};
+    if (request.datePreset !== undefined) {
+      body.date_preset = request.datePreset;
+    } else if (request.since !== undefined || request.until !== undefined) {
+      body.time_range = JSON.stringify({ since: request.since, until: request.until });
+    }
+    if (request.fields !== undefined) {
+      body.fields = request.fields.join(",");
+    }
+    if (request.breakdowns !== undefined) {
+      body.breakdowns = request.breakdowns.join(",");
+    }
+    if (request.timeIncrement !== undefined) {
+      body.time_increment = request.timeIncrement;
+    }
+    if (request.level !== undefined) {
+      body.level = request.level;
+    }
+    return body;
+  }
+
+  // ── Product Catalogs (Marketing API) ──────────────────────
+
+  async listProductCatalogs(accessToken: string, accountId: string): Promise<PlatformApiResponse<ProductCatalog[]>> {
+    const result = await this.get<{ data: Array<Record<string, unknown>> }>(
+      `${accountId}/productcatalogs`,
+      accessToken,
+      { fields: "id,name,category", limit: "100" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const productCatalogs: ProductCatalog[] = (result.data.data || []).map(row => this.mapProductCatalogRow(row));
+
+    return { success: true, data: productCatalogs, latencyMs: result.latencyMs };
+  }
+
+  async createProductCatalog(accessToken: string, params: ProductCatalogParams): Promise<PlatformApiResponse<ProductCatalog>> {
+    const accountId = await this.getAdAccountId(accessToken);
+    const result = await this.post<Record<string, unknown>>(
+      `${accountId}/productcatalogs`,
+      accessToken,
+      { name: params.name }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapProductCatalogRow(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async getProductCatalog(accessToken: string, catalogId: string): Promise<PlatformApiResponse<ProductCatalog>> {
+    const result = await this.get<Record<string, unknown>>(
+      catalogId,
+      accessToken,
+      { fields: "id,name,category" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapProductCatalogRow(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async updateProductCatalog(accessToken: string, catalogId: string, updates: { name?: string }): Promise<PlatformApiResponse<ProductCatalog>> {
+    const body: Record<string, unknown> = {};
+    if (updates.name !== undefined) {
+      body.name = updates.name;
+    }
+
+    const result = await this.patch<Record<string, unknown>>(
+      catalogId,
+      accessToken,
+      body
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapProductCatalogRow(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async deleteProductCatalog(accessToken: string, catalogId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(catalogId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  // ── Product Sets (Marketing API) ──────────────────────────
+
+  async listProductSets(accessToken: string, catalogId: string): Promise<PlatformApiResponse<ProductSet[]>> {
+    const result = await this.get<{ data: Array<Record<string, unknown>> }>(
+      `${catalogId}/product_sets`,
+      accessToken,
+      { fields: "id,name" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const productSets: ProductSet[] = (result.data.data || []).map(row => this.mapProductSetRow(row));
+
+    return { success: true, data: productSets, latencyMs: result.latencyMs };
+  }
+
+  async createProductSet(accessToken: string, catalogId: string, params: ProductSetParams): Promise<PlatformApiResponse<ProductSet>> {
+    const result = await this.post<Record<string, unknown>>(
+      `${catalogId}/product_sets`,
+      accessToken,
+      { name: params.name }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapProductSetRow(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async deleteProductSet(accessToken: string, productSetId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(productSetId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  // ── Products (Marketing API) ────────────────────────────
+
+  async listProducts(accessToken: string, catalogId: string): Promise<PlatformApiResponse<Product[]>> {
+    const result = await this.get<{ data: Array<Record<string, unknown>> }>(
+      `${catalogId}/products`,
+      accessToken,
+      { fields: "id,name,sku" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const products: Product[] = (result.data.data || []).map(row => this.mapProductRow(row));
+
+    return { success: true, data: products, latencyMs: result.latencyMs };
+  }
+
+  async createProduct(accessToken: string, catalogId: string, params: ProductParams): Promise<PlatformApiResponse<Product>> {
+    const result = await this.post<Record<string, unknown>>(
+      `${catalogId}/products`,
+      accessToken,
+      { name: params.name }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapProductRow(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async deleteProduct(accessToken: string, productId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(productId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  // ── Datasets (Marketing API) ────────────────────────────
+
+  async listDatasets(accessToken: string, accountId: string): Promise<PlatformApiResponse<Dataset[]>> {
+    const result = await this.get<{ data: Array<Record<string, unknown>> }>(
+      `${accountId}/datasets`,
+      accessToken,
+      { fields: "id,name", limit: "100" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const datasets: Dataset[] = (result.data.data || []).map(row => this.mapDatasetRow(row));
+
+    return { success: true, data: datasets, latencyMs: result.latencyMs };
+  }
+
+  async createDataset(accessToken: string, params: DatasetParams): Promise<PlatformApiResponse<Dataset>> {
+    const accountId = await this.getAdAccountId(accessToken);
+    const result = await this.post<Record<string, unknown>>(
+      `${accountId}/datasets`,
+      accessToken,
+      { name: params.name }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapDatasetRow(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async getDataset(accessToken: string, datasetId: string): Promise<PlatformApiResponse<Dataset>> {
+    const result = await this.get<Record<string, unknown>>(
+      datasetId,
+      accessToken,
+      { fields: "id,name" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapDatasetRow(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async updateDataset(accessToken: string, datasetId: string, updates: { name?: string }): Promise<PlatformApiResponse<Dataset>> {
+    const body: Record<string, unknown> = {};
+    if (updates.name !== undefined) {
+      body.name = updates.name;
+    }
+
+    const result = await this.patch<Record<string, unknown>>(
+      datasetId,
+      accessToken,
+      body
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: this.mapDatasetRow(result.data),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async deleteDataset(accessToken: string, datasetId: string): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.delete<unknown>(datasetId, accessToken);
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  async setDatasetAccess(accessToken: string, accountId: string, datasetIds: string[]): Promise<PlatformApiResponse<unknown>> {
+    const result = await this.request<unknown>(
+      "PUT",
+      `/${accountId}/datasets`,
+      accessToken,
+      undefined,
+      { datasets: datasetIds.join(",") }
+    );
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  async assignUsersToDataset(accessToken: string, datasetId: string, users: DatasetUser[]): Promise<PlatformApiResponse<unknown>> {
+    const fileEntries: string[][] = [];
+    for (const user of users) {
+      if (user.email) {
+        fileEntries.push(["", "", this.hashEmail(user.email), "", ""]);
+      }
+      if (user.phone) {
+        fileEntries.push(["", "", "", this.hashPhone(user.phone), ""]);
+      }
+      if (user.external_id) {
+        fileEntries.push(["", "", "", "", user.external_id]);
+      }
+    }
+
+    const body: Record<string, unknown> = {
+      schema: ["EMAIL", "PHONE", "EXTERNAL_ID"],
+      file: { data: fileEntries, format: "ARRAY" },
+      operation: "Add",
+    };
+
+    const result = await this.post<unknown>(
+      `${datasetId}/users`,
+      accessToken,
+      body
+    );
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+    return { ...result };
+  }
+
+  // ── Product Catalog / Product Set / Product / Dataset Mappers ──
+
+  private mapProductCatalogRow(row: Record<string, unknown>): ProductCatalog {
+    return {
+      id: String(row.id ?? ""),
+      name: String(row.name ?? ""),
+      category: typeof row.category === "string" ? row.category : undefined,
+    };
+  }
+
+  private mapProductSetRow(row: Record<string, unknown>): ProductSet {
+    return {
+      id: String(row.id ?? ""),
+      name: String(row.name ?? ""),
+    };
+  }
+
+  private mapProductRow(row: Record<string, unknown>): Product {
+    return {
+      id: String(row.id ?? ""),
+      name: String(row.name ?? ""),
+      sku: typeof row.sku === "string" ? row.sku : undefined,
+    };
+  }
+
+  private mapDatasetRow(row: Record<string, unknown>): Dataset {
+    return {
+      id: String(row.id ?? ""),
+      name: String(row.name ?? ""),
+    };
   }
 
   // ── Webhook Signature Verification ─────────────────────

@@ -131,6 +131,131 @@ export interface PlatformCreative {
   linkUrl?: string;
 }
 
+// ── Ad Creatives (Marketing API) ────────────────────────────
+
+export type AdCreativeStatus = "ACTIVE" | "PAUSED" | "UNUSED" | "DELETED";
+
+export interface AdCreative {
+  id: string;
+  name: string;
+  objectType: "AD_SET" | "AD";
+  objectId: string;
+  status: AdCreativeStatus;
+  createdTime?: string;
+  updatedTime?: string;
+}
+
+export interface AdCreativeParams {
+  name: string;
+  objectType: "AD_SET" | "AD";
+  objectId: string;
+  status?: AdCreativeStatus;
+}
+
+export interface AdCreativeUpdate {
+  name?: string;
+  status?: AdCreativeStatus;
+}
+
+// ── Create / delete campaign, ad set, ad ───────────────────
+
+export interface CampaignCreateParams {
+  name: string;
+  objective?: string;
+  dailyBudget?: number;
+  lifetimeBudget?: number;
+  bidStrategy?: string;
+  targeting?: Record<string, unknown>;
+  startTime?: string;
+  endTime?: string;
+}
+
+export interface AdSetCreateParams {
+  name: string;
+  dailyBudget?: number;
+  bidStrategy?: string;
+  targeting?: Record<string, unknown>;
+}
+
+export interface AdCreateParams {
+  name?: string;
+  creativeIds?: string[];
+}
+
+// ── Flexible Insights (Marketing API) ───────────────────────
+
+export interface MetaInsightsRequest {
+  objectType: "campaign" | "adset" | "ad" | "adaccount" | "product" | "dataset";
+  objectId?: string;
+  datePreset?: string;
+  since?: string;
+  until?: string;
+  fields?: string[];
+  breakdowns?: string[];
+  timeIncrement?: number;
+  level?: string;
+}
+
+export interface MetaInsightsResult {
+  data: Array<Record<string, unknown>>;
+  paging?: Record<string, unknown>;
+  taskId?: string;
+}
+
+export interface MetaInsightsTask {
+  task_id: string;
+  status: string;
+}
+
+// ── Product catalog, product sets, products ─────────────────
+
+export interface ProductCatalog {
+  id: string;
+  name: string;
+  category?: string;
+}
+
+export interface ProductSet {
+  id: string;
+  name: string;
+  product_count?: number;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  sku?: string;
+}
+
+export interface ProductCatalogParams {
+  name: string;
+}
+
+export interface ProductSetParams {
+  name: string;
+}
+
+export interface ProductParams {
+  name: string;
+}
+
+// ── Datasets ────────────────────────────────────────────────
+
+export interface Dataset {
+  id: string;
+  name: string;
+}
+
+export interface DatasetParams {
+  name: string;
+}
+
+export interface DatasetUser {
+  email?: string;
+  phone?: string;
+  external_id?: string;
+}
+
 // ── Conversion Event (CAPI) ────────────────────────────────
 
 export interface ConversionEvent {
@@ -262,6 +387,50 @@ export interface IPlatformConnector {
   // Audience Operations
   createCustomAudience?(accessToken: string, params: { name: string; users?: unknown }): Promise<PlatformApiResponse<unknown>>;
   addToCustomAudience?(accessToken: string, audienceId: string, users: unknown): Promise<PlatformApiResponse<unknown>>;
+
+  // Ad Creatives (Marketing API)
+  listAdCreatives?(accessToken: string, accountId: string): Promise<PlatformApiResponse<AdCreative[]>>;
+  listAdSetAdCreatives?(accessToken: string, adSetId: string): Promise<PlatformApiResponse<AdCreative[]>>;
+  getAdCreative?(accessToken: string, creativeId: string): Promise<PlatformApiResponse<AdCreative>>;
+  createAdCreative?(accessToken: string, params: AdCreativeParams): Promise<PlatformApiResponse<AdCreative>>;
+  updateAdCreative?(accessToken: string, creativeId: string, updates: AdCreativeUpdate): Promise<PlatformApiResponse<AdCreative>>;
+  deleteAdCreative?(accessToken: string, creativeId: string): Promise<PlatformApiResponse<unknown>>;
+
+  // Create / delete campaign, ad set, ad
+  createCampaign?(accessToken: string, params: CampaignCreateParams): Promise<PlatformApiResponse<PlatformCampaign>>;
+  deleteCampaign?(accessToken: string, campaignId: string): Promise<PlatformApiResponse<unknown>>;
+  createAdSet?(accessToken: string, campaignId: string, params: AdSetCreateParams): Promise<PlatformApiResponse<AdSet>>;
+  deleteAdSet?(accessToken: string, adSetId: string): Promise<PlatformApiResponse<unknown>>;
+  createAd?(accessToken: string, params: AdCreateParams & { adSetId: string }): Promise<PlatformApiResponse<unknown>>;
+  deleteAd?(accessToken: string, adId: string): Promise<PlatformApiResponse<unknown>>;
+  deleteCustomAudience?(accessToken: string, audienceId: string): Promise<PlatformApiResponse<unknown>>;
+
+  // Flexible Insights (Marketing API)
+  getFlexibleInsights?(accessToken: string, request: MetaInsightsRequest): Promise<PlatformApiResponse<MetaInsightsResult>>;
+  requestInsightsReport?(accessToken: string, request: MetaInsightsRequest): Promise<PlatformApiResponse<MetaInsightsTask>>;
+  getInsightsReport?(accessToken: string, taskId: string, objectId?: string): Promise<PlatformApiResponse<MetaInsightsResult>>;
+
+  // Product catalog / products
+  listProductCatalogs?(accessToken: string, accountId: string): Promise<PlatformApiResponse<ProductCatalog[]>>;
+  createProductCatalog?(accessToken: string, params: ProductCatalogParams): Promise<PlatformApiResponse<ProductCatalog>>;
+  getProductCatalog?(accessToken: string, catalogId: string): Promise<PlatformApiResponse<ProductCatalog>>;
+  updateProductCatalog?(accessToken: string, catalogId: string, updates: { name?: string }): Promise<PlatformApiResponse<ProductCatalog>>;
+  deleteProductCatalog?(accessToken: string, catalogId: string): Promise<PlatformApiResponse<unknown>>;
+  listProductSets?(accessToken: string, catalogId: string): Promise<PlatformApiResponse<ProductSet[]>>;
+  createProductSet?(accessToken: string, catalogId: string, params: ProductSetParams): Promise<PlatformApiResponse<ProductSet>>;
+  deleteProductSet?(accessToken: string, productSetId: string): Promise<PlatformApiResponse<unknown>>;
+  listProducts?(accessToken: string, catalogId: string): Promise<PlatformApiResponse<Product[]>>;
+  createProduct?(accessToken: string, catalogId: string, params: ProductParams): Promise<PlatformApiResponse<Product>>;
+  deleteProduct?(accessToken: string, productId: string): Promise<PlatformApiResponse<unknown>>;
+
+  // Datasets
+  listDatasets?(accessToken: string, accountId: string): Promise<PlatformApiResponse<Dataset[]>>;
+  createDataset?(accessToken: string, params: DatasetParams): Promise<PlatformApiResponse<Dataset>>;
+  getDataset?(accessToken: string, datasetId: string): Promise<PlatformApiResponse<Dataset>>;
+  updateDataset?(accessToken: string, datasetId: string, updates: { name?: string }): Promise<PlatformApiResponse<Dataset>>;
+  deleteDataset?(accessToken: string, datasetId: string): Promise<PlatformApiResponse<unknown>>;
+  setDatasetAccess?(accessToken: string, accountId: string, datasetIds: string[]): Promise<PlatformApiResponse<unknown>>;
+  assignUsersToDataset?(accessToken: string, datasetId: string, users: DatasetUser[]): Promise<PlatformApiResponse<unknown>>;
 
   // Webhooks
   verifyWebhookSignature?(payload: string, signature: string, secret: string): boolean;
