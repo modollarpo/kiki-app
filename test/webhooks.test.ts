@@ -1,17 +1,17 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+﻿import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import crypto from "crypto";
 
-// ── Test the HMAC verification logic directly ──────────────
+// �"?�"? Test the HMAC verification logic directly �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 // We mirror the algorithm from src/lib/webhooks.ts to verify correctness
 // without needing to import private functions or mock the full request pipeline.
 
-const WEBHOOK_SECRETS: Record<string, { header: string; envKey: string }> = {
-  meta:      { header: "x-hub-signature-256",       envKey: "META_APP_SECRET" },
-  tiktok:    { header: "x-tt-signature",             envKey: "TIKTOK_WEBHOOK_SECRET" },
-  linkedin:  { header: "x-li-signature",             envKey: "LINKEDIN_WEBHOOK_SECRET" },
-  google:    { header: "x-goog-signature",           envKey: "GOOGLE_WEBHOOK_SECRET" },
-  snap:      { header: "x-snap-signature",           envKey: "SNAP_WEBHOOK_SECRET" },
-  pinterest: { header: "x-pinterest-signature",      envKey: "PINTEREST_WEBHOOK_SECRET" },
+const WEBHOOK_SECRETS: Record<string, { header: string; envKey: string; fallbackEnvKeys?: string[] }> = {
+  meta:      { header: "x-hub-signature-256",  envKey: "META_APP_SECRET" },
+  tiktok:    { header: "tiktok-signature",      envKey: "TIKTOK_WEBHOOK_SECRET", fallbackEnvKeys: ["TIKTOK_APP_SECRET"] },
+  linkedin:  { header: "x-li-signature",        envKey: "LINKEDIN_WEBHOOK_SECRET", fallbackEnvKeys: ["LINKEDIN_CLIENT_SECRET"] },
+  google:    { header: "x-goog-signature",      envKey: "GOOGLE_WEBHOOK_SECRET" },
+  snap:      { header: "x-snap-signature",      envKey: "SNAP_WEBHOOK_SECRET" },
+  pinterest: { header: "x-pinterest-signature", envKey: "PINTEREST_WEBHOOK_SECRET" },
 };
 
 function computeSignature(secret: string, body: string, prefix = ""): string {
@@ -20,7 +20,7 @@ function computeSignature(secret: string, body: string, prefix = ""): string {
 }
 
 function verifySignature(
-  headerName: string,
+  _headerName: string,
   headerValue: string | null,
   secret: string,
   rawBody: string
@@ -35,6 +35,15 @@ function verifySignature(
   );
 }
 
+function computeLinkedInSignature(secret: string, rawBody: string): string {
+  return crypto.createHmac("sha256", secret).update(`hmacsha256=${rawBody}`).digest("hex");
+}
+
+function computeTikTokSignature(secret: string, rawBody: string, ts = Math.floor(Date.now() / 1000)): string {
+  const s = crypto.createHmac("sha256", secret).update(`${ts}.${rawBody}`).digest("hex");
+  return `t=${ts},s=${s}`;
+}
+
 describe("webhook HMAC signature verification", () => {
   const SECRET = "test-webhook-secret-key-32chars!!";
   const BODY = '{"event":"Purchase","value":49.99}';
@@ -44,7 +53,7 @@ describe("webhook HMAC signature verification", () => {
     expect(verifySignature("x-hub-signature-256", sig, SECRET, BODY)).toBe(true);
   });
 
-  it("accepts a valid raw-hex signature (TikTok/LinkedIn format)", () => {
+  it("accepts a valid raw-hex signature (legacy generic format)", () => {
     const sig = computeSignature(SECRET, BODY);
     expect(verifySignature("x-tt-signature", sig, SECRET, BODY)).toBe(true);
   });
@@ -80,12 +89,12 @@ describe("webhook HMAC signature verification", () => {
   });
 });
 
-// ── Per-platform header mapping tests ──────────────────────
+// �"?�"? Per-platform header mapping tests �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 describe("webhook platform header mapping", () => {
   it("each platform uses the correct header name", () => {
     expect(WEBHOOK_SECRETS.meta.header).toBe("x-hub-signature-256");
-    expect(WEBHOOK_SECRETS.tiktok.header).toBe("x-tt-signature");
+    expect(WEBHOOK_SECRETS.tiktok.header).toBe("tiktok-signature");
     expect(WEBHOOK_SECRETS.linkedin.header).toBe("x-li-signature");
     expect(WEBHOOK_SECRETS.google.header).toBe("x-goog-signature");
     expect(WEBHOOK_SECRETS.snap.header).toBe("x-snap-signature");
@@ -100,9 +109,14 @@ describe("webhook platform header mapping", () => {
     expect(WEBHOOK_SECRETS.snap.envKey).toBe("SNAP_WEBHOOK_SECRET");
     expect(WEBHOOK_SECRETS.pinterest.envKey).toBe("PINTEREST_WEBHOOK_SECRET");
   });
+
+  it("linkedin/tiktok accept fallback secrets", () => {
+    expect(WEBHOOK_SECRETS.linkedin.fallbackEnvKeys).toContain("LINKEDIN_CLIENT_SECRET");
+    expect(WEBHOOK_SECRETS.tiktok.fallbackEnvKeys).toContain("TIKTOK_APP_SECRET");
+  });
 });
 
-// ── handleWebhook integration test (mocked DB) ─────────────
+// �"?�"? handleWebhook integration test (mocked DB) �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 describe("handleWebhook integration", () => {
   const originalEnv = { ...process.env };
@@ -148,5 +162,23 @@ describe("handleWebhook integration", () => {
   it("rejects unknown platform", async () => {
     const res = await callWebhook("unknown", '{"event":"test"}');
     expect(res.status).toBe(400);
+  });
+
+  it("accepts LinkedIn signature using official hmacsha256= prefix + client secret fallback", async () => {
+    delete process.env.LINKEDIN_WEBHOOK_SECRET;
+    process.env.LINKEDIN_CLIENT_SECRET = "real-secret-12345678901234567890";
+    const body = '{"eventType":"lead","timestamp":1710000000}';
+    const sig = computeLinkedInSignature(process.env.LINKEDIN_CLIENT_SECRET, body);
+    const res = await callWebhook("linkedin", body, { "x-li-signature": sig });
+    expect(res.status).not.toBe(401);
+  });
+
+  it("accepts TikTok signature format t=,s= with app secret fallback", async () => {
+    delete process.env.TIKTOK_WEBHOOK_SECRET;
+    process.env.TIKTOK_APP_SECRET = "real-secret-12345678901234567890";
+    const body = '{"event":"ViewContent","timestamp":1710000000}';
+    const sig = computeTikTokSignature(process.env.TIKTOK_APP_SECRET, body);
+    const res = await callWebhook("tiktok", body, { "tiktok-signature": sig });
+    expect(res.status).not.toBe(401);
   });
 });

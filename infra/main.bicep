@@ -1,4 +1,4 @@
-@description('Azure region for all resources')
+﻿@description('Azure region for all resources')
 param location string = 'swedencentral'
 
 @description('Base name for resources (lowercase, alphanumeric)')
@@ -44,6 +44,34 @@ param googleOAuthClientId string = ''
 @description('Google OAuth client secret for SSO (leave empty to disable Google SSO)')
 @secure()
 param googleOAuthClientSecret string = ''
+
+@description('LinkedIn OAuth client ID (SSO/connect; also used for LinkedIn webhook validation context)')
+@secure()
+param linkedinClientId string = ''
+
+@description('LinkedIn OAuth client secret (SSO/connect and LinkedIn webhook challenge/signature verification)')
+@secure()
+param linkedinClientSecret string = ''
+
+@description('Meta app secret (Meta webhook X-Hub-Signature-256 verification)')
+@secure()
+param metaAppSecret string = ''
+
+@description('TikTok app/webhook secret for TikTok webhook signature verification (fallback: TIKTOK_APP_SECRET)')
+@secure()
+param tiktokWebhookSecret string = ''
+
+@description('Google Ads lead-form webhook google_key (anti-spoofing key; optional)')
+@secure()
+param googleWebhookSecret string = ''
+
+@description('Snap webhook secret (only if your Snap inbound webhook provides HMAC signing)')
+@secure()
+param snapWebhookSecret string = ''
+
+@description('Pinterest webhook secret (only if your Pinterest inbound webhook provides HMAC signing)')
+@secure()
+param pinterestWebhookSecret string = ''
 
 @description('SMTP host for transactional email (leave empty to disable email)')
 param smtpHost string = ''
@@ -239,6 +267,13 @@ resource containerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
         empty(azureTranslatorKey) ? [] : [{ name: 'azure-translator-key', value: azureTranslatorKey }],
         empty(googleOAuthClientId) ? [] : [{ name: 'google-oauth-client-id', value: googleOAuthClientId }],
         empty(googleOAuthClientSecret) ? [] : [{ name: 'google-oauth-client-secret', value: googleOAuthClientSecret }],
+        empty(linkedinClientId) ? [] : [{ name: 'linkedin-client-id', value: linkedinClientId }],
+        empty(linkedinClientSecret) ? [] : [{ name: 'linkedin-client-secret', value: linkedinClientSecret }],
+        empty(metaAppSecret) ? [] : [{ name: 'meta-app-secret', value: metaAppSecret }],
+        empty(tiktokWebhookSecret) ? [] : [{ name: 'tiktok-webhook-secret', value: tiktokWebhookSecret }],
+        empty(googleWebhookSecret) ? [] : [{ name: 'google-webhook-secret', value: googleWebhookSecret }],
+        empty(snapWebhookSecret) ? [] : [{ name: 'snap-webhook-secret', value: snapWebhookSecret }],
+        empty(pinterestWebhookSecret) ? [] : [{ name: 'pinterest-webhook-secret', value: pinterestWebhookSecret }],
         empty(smtpUser) ? [] : [{ name: 'smtp-user', value: smtpUser }],
         empty(smtpPass) ? [] : [{ name: 'smtp-pass', value: smtpPass }]
       )
@@ -292,6 +327,13 @@ resource containerApp 'Microsoft.App/containerApps@2024-10-02-preview' = {
             empty(azureTranslatorKey) ? [] : [{ name: 'AZURE_TRANSLATOR_KEY', secretRef: 'azure-translator-key' }],
             empty(googleOAuthClientId) ? [] : [{ name: 'GOOGLE_OAUTH_CLIENT_ID', secretRef: 'google-oauth-client-id' }],
             empty(googleOAuthClientSecret) ? [] : [{ name: 'GOOGLE_OAUTH_CLIENT_SECRET', secretRef: 'google-oauth-client-secret' }],
+            empty(linkedinClientId) ? [] : [{ name: 'LINKEDIN_CLIENT_ID', secretRef: 'linkedin-client-id' }],
+            empty(linkedinClientSecret) ? [] : [{ name: 'LINKEDIN_CLIENT_SECRET', secretRef: 'linkedin-client-secret' }],
+            empty(metaAppSecret) ? [] : [{ name: 'META_APP_SECRET', secretRef: 'meta-app-secret' }],
+            empty(tiktokWebhookSecret) ? [] : [{ name: 'TIKTOK_WEBHOOK_SECRET', secretRef: 'tiktok-webhook-secret' }],
+            empty(googleWebhookSecret) ? [] : [{ name: 'GOOGLE_WEBHOOK_SECRET', secretRef: 'google-webhook-secret' }],
+            empty(snapWebhookSecret) ? [] : [{ name: 'SNAP_WEBHOOK_SECRET', secretRef: 'snap-webhook-secret' }],
+            empty(pinterestWebhookSecret) ? [] : [{ name: 'PINTEREST_WEBHOOK_SECRET', secretRef: 'pinterest-webhook-secret' }],
             empty(smtpUser) ? [] : [{ name: 'SMTP_USER', secretRef: 'smtp-user' }],
             empty(smtpPass) ? [] : [{ name: 'SMTP_PASS', secretRef: 'smtp-pass' }]
           )
@@ -442,3 +484,4 @@ output containerAppUrl string = 'https://${containerAppName}.${location}.azureco
 output acrLoginServer string = acr.properties.loginServer
 output openAiEndpoint string = openAi.properties.endpoint
 output resourceGroupName string = resourceGroupName
+

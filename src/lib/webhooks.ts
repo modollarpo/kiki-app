@@ -1,6 +1,6 @@
-import { logger } from "./logger";
+﻿import { logger } from "./logger";
 // ============================================================
-// Unified Webhook Handler — Routes platform webhooks to CAPI
+// Unified Webhook Handler �?" Routes platform webhooks to CAPI
 // ============================================================
 
 import crypto from "crypto";
@@ -78,6 +78,7 @@ interface GoogleWebhookBody {
       gclidInfo?: { gbraid?: string; wbraid?: string };
     }>;
   }>;
+  google_key?: string;
 }
 
 interface TikTokWebhookBody {
@@ -133,7 +134,7 @@ interface TenantIntegrationIdRow {
   tenant_id: string;
 }
 
-// ── Parse Meta Webhook ─────────────────────────────────────
+// �"?�"? Parse Meta Webhook �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 function parseMetaWebhook(body: MetaWebhookBody): WebhookPayload {
   return {
@@ -159,7 +160,7 @@ function parseMetaWebhook(body: MetaWebhookBody): WebhookPayload {
   };
 }
 
-// ── Parse Google Webhook ───────────────────────────────────
+// �"?�"? Parse Google Webhook �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 function parseGoogleWebhook(body: GoogleWebhookBody): WebhookPayload {
   return {
@@ -179,7 +180,7 @@ function parseGoogleWebhook(body: GoogleWebhookBody): WebhookPayload {
   };
 }
 
-// ── Parse TikTok Webhook ───────────────────────────────────
+// �"?�"? Parse TikTok Webhook �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 function parseTikTokWebhook(body: TikTokWebhookBody): WebhookPayload {
   return {
@@ -199,7 +200,7 @@ function parseTikTokWebhook(body: TikTokWebhookBody): WebhookPayload {
   };
 }
 
-// ── Parse LinkedIn Webhook ─────────────────────────────────
+// �"?�"? Parse LinkedIn Webhook �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 function parseLinkedInWebhook(body: LinkedInWebhookBody): WebhookPayload {
   return {
@@ -218,7 +219,7 @@ function parseLinkedInWebhook(body: LinkedInWebhookBody): WebhookPayload {
   };
 }
 
-// ── Parse Snapchat Webhook ─────────────────────────────────
+// �"?�"? Parse Snapchat Webhook �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 function parseSnapWebhook(body: SnapWebhookBody): WebhookPayload {
   return {
@@ -237,7 +238,7 @@ function parseSnapWebhook(body: SnapWebhookBody): WebhookPayload {
   };
 }
 
-// ── Parse Pinterest Webhook ─────────────────────────────────
+// �"?�"? Parse Pinterest Webhook �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 function parsePinterestWebhook(body: PinterestWebhookBody): WebhookPayload {
   return {
@@ -256,19 +257,100 @@ function parsePinterestWebhook(body: PinterestWebhookBody): WebhookPayload {
   };
 }
 
-// ── Webhook Signature Verification ─────────────────────────
+// �"?�"? Webhook Signature Verification �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 // Each platform signs POST bodies with a shared secret. Verification
 // MUST be enforced in production; in dev, a missing secret allows the
 // request through with a warning so local integrations still work.
 
-const WEBHOOK_SECRETS: Record<string, { header: string; envKey: string }> = {
-  meta:      { header: "x-hub-signature-256",       envKey: "META_APP_SECRET" },
-  tiktok:    { header: "x-tt-signature",             envKey: "TIKTOK_WEBHOOK_SECRET" },
-  linkedin:  { header: "x-li-signature",             envKey: "LINKEDIN_WEBHOOK_SECRET" },
-  google:    { header: "x-goog-signature",           envKey: "GOOGLE_WEBHOOK_SECRET" },
-  snap:      { header: "x-snap-signature",           envKey: "SNAP_WEBHOOK_SECRET" },
-  pinterest: { header: "x-pinterest-signature",      envKey: "PINTEREST_WEBHOOK_SECRET" },
+type WebhookSecretConfig = { header: string; envKey: string; fallbackEnvKeys?: string[]; requireInProduction?: boolean };
+
+const WEBHOOK_SECRETS: Record<string, WebhookSecretConfig> = {
+  // Meta signs X-Hub-Signature-256 with the app secret (sha256=<hex>). Official.
+  meta:      { header: "x-hub-signature-256",  envKey: "META_APP_SECRET", requireInProduction: true },
+  // TikTok signs TikTok-Signature: t=<ts>,s=<hex> where s = HMAC-SHA256(secret, `${t}.${rawBody}`).
+  tiktok:    { header: "tiktok-signature",      envKey: "TIKTOK_WEBHOOK_SECRET", fallbackEnvKeys: ["TIKTOK_APP_SECRET"], requireInProduction: true },
+  // LinkedIn signs X-LI-Signature as hex(HMAC-SHA256(clientSecret, "hmacsha256=" + rawBody)).
+  // No separate LinkedIn webhook secret; the app client secret is the key.
+  linkedin:  { header: "x-li-signature",        envKey: "LINKEDIN_WEBHOOK_SECRET", fallbackEnvKeys: ["LINKEDIN_CLIENT_SECRET"], requireInProduction: true },
+  // Google Ads lead-form webhooks use a google_key payload field (not a documented HMAC header).
+  // If a secret is configured, we verify google_key; otherwise do not block production.
+  google:    { header: "x-goog-signature",      envKey: "GOOGLE_WEBHOOK_SECRET", requireInProduction: false },
+  // Snap/Pinterest inbound webhook HMAC is not confirmed by official docs in this codebase's usage.
+  // Verify only when an explicit secret is configured.
+  snap:      { header: "x-snap-signature",      envKey: "SNAP_WEBHOOK_SECRET", requireInProduction: false },
+  pinterest: { header: "x-pinterest-signature", envKey: "PINTEREST_WEBHOOK_SECRET", requireInProduction: false },
 };
+
+function safeHexEqual(expectedHex: string, computedHex: string): boolean {
+  if (expectedHex.length !== computedHex.length) return false;
+  try {
+    return crypto.timingSafeEqual(Buffer.from(expectedHex, "hex"), Buffer.from(computedHex, "hex"));
+  } catch {
+    return false;
+  }
+}
+
+function hmacHex(secret: string, message: string): string {
+  return crypto.createHmac("sha256", secret).update(message).digest("hex");
+}
+
+function verifyMetaSignature(signature: string, rawBody: string, secret: string): boolean {
+  const expectedHex = signature.startsWith("sha256=") ? signature.slice(7) : signature;
+  return safeHexEqual(expectedHex, hmacHex(secret, rawBody));
+}
+
+function verifyLinkedInSignature(signature: string, rawBody: string, secret: string): boolean {
+  // Official: hex(HMACSHA256(clientSecret, "hmacsha256=" + rawBody))
+  const official = hmacHex(secret, `hmacsha256=${rawBody}`);
+  if (safeHexEqual(signature.trim(), official)) return true;
+  // Legacy fallback (older app behavior signed raw body only).
+  return safeHexEqual(signature.trim(), hmacHex(secret, rawBody));
+}
+
+function verifyTikTokSignature(signature: string, rawBody: string, secret: string): boolean {
+  // Official: TikTok-Signature: t=<ts>,s=<hex>, signed payload `${t}.${rawBody}`
+  const parts = Object.fromEntries(
+    signature.split(",").map((kv) => {
+      const idx = kv.indexOf("=");
+      return idx === -1 ? [kv.trim(), ""] : [kv.slice(0, idx).trim(), kv.slice(idx + 1).trim()];
+    }),
+  );
+  const ts = parts.t;
+  const sig = parts.s;
+  if (ts && sig) {
+    const computed = hmacHex(secret, `${ts}.${rawBody}`);
+    if (safeHexEqual(sig, computed)) {
+      const ageSeconds = Math.abs(Date.now() / 1000 - Number(ts));
+      // Reject stale deliveries when timestamp is parseable; tolerate missing/NaN in dev payloads.
+      return !Number.isFinite(ageSeconds) || ageSeconds <= 300;
+    }
+  }
+  // Legacy fallback: raw hex over raw body (older app behavior).
+  const legacy = signature.startsWith("sha256=") ? signature.slice(7) : signature;
+  return safeHexEqual(legacy.trim(), hmacHex(secret, rawBody));
+}
+
+function verifyGenericHmacSignature(signature: string, rawBody: string, secret: string): boolean {
+  const expectedHex = signature.startsWith("sha256=") ? signature.slice(7) : signature;
+  return safeHexEqual(expectedHex.trim(), hmacHex(secret, rawBody));
+}
+
+function getWebhookSecret(platform: string): string | undefined {
+  const cfg = WEBHOOK_SECRETS[platform];
+  if (!cfg) return undefined;
+  const candidates = [cfg.envKey, ...(cfg.fallbackEnvKeys ?? [])];
+  for (const key of candidates) {
+    const value = process.env[key];
+    if (value) return value;
+  }
+  return undefined;
+}
+
+function getWebhookSecretEnvLabel(platform: string): string {
+  const cfg = WEBHOOK_SECRETS[platform];
+  if (!cfg) return "WEBHOOK_SECRET";
+  return [cfg.envKey, ...(cfg.fallbackEnvKeys ?? [])].join(" or ");
+}
 
 function verifyPlatformSignature(
   req: NextRequest,
@@ -276,43 +358,60 @@ function verifyPlatformSignature(
   rawBody: string
 ): boolean {
   const cfg = WEBHOOK_SECRETS[platform];
-  if (!cfg) return true; // unknown platform — cannot verify
+  if (!cfg) return true; // unknown platform �?" cannot verify
 
-  const secret = process.env[cfg.envKey];
+  const secret = getWebhookSecret(platform);
   if (!secret) {
-    if (process.env.NODE_ENV === "production") {
-      logger.error(`webhook: ${cfg.envKey} not set in production — rejecting ${platform}`, { platform });
+    if (process.env.NODE_ENV === "production" && cfg.requireInProduction !== false) {
+      logger.error(`webhook: ${getWebhookSecretEnvLabel(platform)} not set in production �?" rejecting ${platform}`, { platform });
       return false;
     }
-    logger.warn(`webhook: ${cfg.envKey} not set — allowing in dev mode`, { platform });
+    logger.warn(`webhook: ${getWebhookSecretEnvLabel(platform)} not set �?" allowing ${platform} webhook (no configured secret)`, { platform });
     return true;
   }
 
-  const signature = req.headers.get(cfg.header);
-  if (!signature) return false;
+  const signature = req.headers.get(cfg.header)
+    || (platform === "tiktok" ? (req.headers.get("x-tt-signature") || req.headers.get("tiktok-signature")) : null);
 
-  // Meta sends "sha256=<hex>"; most others send raw hex.
-  const expectedHex = signature.startsWith("sha256=") ? signature.slice(7) : signature;
+  // Google Ads lead-form webhooks carry google_key in payload (anti-spoofing key), not an HMAC header.
+  if (!signature && platform === "google") {
+    try {
+      const body = JSON.parse(rawBody) as { google_key?: string; user_column_data?: Array<{ column_name?: string; string_value?: string }> };
+      const payloadKey = body.google_key || body.user_column_data?.find((c) => c.column_name === "google_key")?.string_value;
+      if (typeof payloadKey === "string" && payloadKey.length > 0) {
+        return crypto.timingSafeEqual(Buffer.from(payloadKey), Buffer.from(secret));
+      }
+    } catch {
+      // fall through
+    }
+  }
 
-  const computedHex = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+  if (!signature) {
+    if (process.env.NODE_ENV === "production" && cfg.requireInProduction !== false) return false;
+    logger.warn(`webhook: no signature header for ${platform} �?" allowing because signature is not required/confirmed`, { platform });
+    return true;
+  }
 
-  // Validate hex lengths match before timingSafeEqual (it throws on mismatch).
-  if (expectedHex.length !== computedHex.length) return false;
-
-  return crypto.timingSafeEqual(
-    Buffer.from(expectedHex, "hex"),
-    Buffer.from(computedHex, "hex")
-  );
+  switch (platform) {
+    case "meta":
+      return verifyMetaSignature(signature, rawBody, secret);
+    case "linkedin":
+      return verifyLinkedInSignature(signature, rawBody, secret);
+    case "tiktok":
+      return verifyTikTokSignature(signature, rawBody, secret);
+    default:
+      return verifyGenericHmacSignature(signature, rawBody, secret);
+  }
 }
 
-// ── Main Webhook Handler ───────────────────────────────────
+// �"?�"? Main Webhook Handler �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
 export async function handleWebhook(
   req: NextRequest,
   platform: string
 ): Promise<NextResponse> {
   try {
-    // Read raw body first — needed for HMAC signature verification.
+    // Read raw body first �?" needed for HMAC signature verification.
     const rawBody = await req.text();
 
     if (!verifyPlatformSignature(req, platform, rawBody)) {
