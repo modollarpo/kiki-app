@@ -14,7 +14,7 @@ export default function BlogPage() {
           <h1 className="font-semibold text-[clamp(28px,5vw,48px)] tracking-[-0.03em] text-t1">Ideas from the KIKI team.</h1>
         </div>
         {POSTS.filter(p=>p.featured).map(p=>(
-          <Link key={p.slug} href={`/blog/${p.slug}`} className="block p-8 bg-g900 border border-g800 rounded-sm mb-8 transition-all relative overflow-hidden"
+          <Link key={p.slug} href={`/blog/${p.slug}`} className="block p-8 bg-g900 border border-control rounded-sm mb-8 transition-all relative overflow-hidden"
             onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {(e.currentTarget.style.background = K.g850);(e.currentTarget.style.transform = "translateY(-2px)");}} onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {(e.currentTarget.style.background = K.g900);(e.currentTarget.style.transform = "none");}}>
             <Badge color={p.color} className="mb-[14px]">{p.tag.toUpperCase()}</Badge>
             <h2 className="font-semibold text-[clamp(16px,3vw,26px)] tracking-[-0.02em] text-t1 mb-3">{p.title}</h2>
@@ -30,7 +30,7 @@ export default function BlogPage() {
         ))}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {POSTS.filter(p=>!p.featured).map(p=>(
-            <Link key={p.slug} href={`/blog/${p.slug}`} className="block p-6 bg-g900 border border-g800 rounded-sm transition-all relative overflow-hidden"
+            <Link key={p.slug} href={`/blog/${p.slug}`} className="block p-6 bg-g900 border border-control rounded-sm transition-all relative overflow-hidden"
               onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {(e.currentTarget.style.background = K.g850);(e.currentTarget.style.transform = "translateY(-2px)");}} onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {(e.currentTarget.style.background = K.g900);(e.currentTarget.style.transform = "none");}}>
               <Badge color={p.color} className="mb-3">{p.tag.toUpperCase()}</Badge>
               <h3 className="font-semibold text-lead tracking-[-0.01em] text-t1 mb-2.5">{p.title}</h3>

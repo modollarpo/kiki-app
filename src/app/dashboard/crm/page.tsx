@@ -134,19 +134,19 @@ export default function CRMPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
               <div>
                 <label htmlFor="crm-name" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">NAME</label>
-                <input id="crm-name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Ada Lovelace" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="crm-name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Ada Lovelace" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
               <div>
                 <label htmlFor="crm-email" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">EMAIL</label>
-                <input id="crm-email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="ada@company.com" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="crm-email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="ada@company.com" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
               <div>
                 <label htmlFor="crm-company" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">COMPANY</label>
-                <input id="crm-company" value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} placeholder="Analytical Engines" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="crm-company" value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} placeholder="Analytical Engines" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
               <div>
                 <label htmlFor="crm-status" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">STATUS</label>
-                <select id="crm-status" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                <select id="crm-status" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                   {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
@@ -227,7 +227,7 @@ export default function CRMPage() {
                       disabled={busyId === c.id}
                       onChange={e => updateStatus(c.id, e.target.value)}
                       aria-label={`Status for ${c.name}`}
-                      className="bg-g850 border border-g700 rounded-kdls px-2 py-1 font-mono text-caption text-t1 outline-none focus:border-kblue"
+                      className="bg-g850 border border-control rounded-kdls px-2 py-1 font-mono text-caption text-t1 outline-none focus:border-kblue"
                     >
                       {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
                     </select>

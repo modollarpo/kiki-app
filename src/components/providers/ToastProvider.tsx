@@ -27,7 +27,7 @@ export default function ToastProvider() {
         <div
           key={t.id}
           className="animate-scale-in flex items-center gap-2.5 px-4 py-4 border-l-3 rounded-kdls cursor-pointer pointer-events-all"
-          style={{ background: K.g850, borderColor: K.g700, borderLeftColor: COLORS[t.type] || K.blue, boxShadow: "0 8px 32px rgba(0,0,0,0.5)", minWidth: 280, maxWidth: 380 }}
+          style={{ background: K.g850, borderColor: K.control, borderLeftColor: COLORS[t.type] || K.blue, boxShadow: "0 8px 32px rgba(0,0,0,0.5)", minWidth: 280, maxWidth: 380 }}
         >
           <div
             className="w-1.5 h-1.5 rounded-full flex-shrink-0"

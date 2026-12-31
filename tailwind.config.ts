@@ -18,6 +18,8 @@ const config: Config = {
         g750:    "var(--g750)",
         g700:    "var(--g700)",
         g600:    "var(--g600)",
+        // WCAG 1.4.11 control boundary (>=3:1 against adjacent surfaces)
+        control: "var(--control)",
         // KDLS Text
         t1:      "var(--t1)",
         t2:      "var(--t2)",

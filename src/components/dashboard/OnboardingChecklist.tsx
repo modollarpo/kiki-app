@@ -191,7 +191,7 @@ export function OnboardingChecklist() {
               >
                 <div style={{
                   width: 18, height: 18, borderRadius: 3,
-                  border: `1.5px solid ${isDone ? K.mint : K.g700}`,
+                  border: `1.5px solid ${isDone ? K.mint : K.control}`,
                   background: isDone ? K.mint : "transparent",
                   display: "flex", alignItems: "center", justifyContent: "center",
                   flexShrink: 0, transition: "all 0.15s",

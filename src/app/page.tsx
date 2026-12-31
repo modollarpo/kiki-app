@@ -414,7 +414,7 @@ export default function HomePage() {
             <h2 className="font-semibold text-[clamp(24px,3.4vw,36px)] text-t1 tracking-[-0.03em] mb-6 leading-[1.15]">
               Simple, transparent pricing.
             </h2>
-            <div className="inline-flex gap-1 rounded-lg p-1" style={{ background: K.g900, border: `1px solid ${K.g800}` }}>
+            <div className="inline-flex gap-1 rounded-lg p-1" style={{ background: K.g900, border: `1px solid ${K.control}` }}>
               {["Annual (save 20%)", "Monthly"].map((l, i) => {
                 const active = annual === (i === 0);
                 return (
@@ -426,8 +426,8 @@ export default function HomePage() {
                     style={{
                       padding: "8px 14px",
                       minHeight: 36,
-                      background: active ? K.g800 : "transparent",
-                      color: active ? K.t1 : K.t3,
+                      background: active ? K.blue : "transparent",
+                      color: active ? "#FFFFFF" : K.t3,
                       border: "none",
                       cursor: "pointer",
                     }}

@@ -80,7 +80,7 @@ export default function ContactPage() {
                     <p className="font-sans text-caption tracking-[0.06em] text-t3 uppercase mb-1.5">Message</p>
                     <textarea placeholder="Tell us about your use case..." value={msg} onChange={e => { setMsg(e.target.value); setErrors(er => ({...er, message: ""})); }}
                       className="w-full bg-g800 rounded-sm px-3.5 py-2.5 font-sans text-small text-t1 resize-none h-[100px] outline-none transition-colors duration-150"
-                      style={{ border:`1px solid ${errors.message ? K.danger : K.g700}` }} />
+                      style={{ border:`1px solid ${errors.message ? K.danger : K.control}` }} />
                     {errors.message && <p className="font-sans text-caption text-kdanger mt-1">{errors.message}</p>}
                   </div>
                   {errors.submit && <p className="font-sans text-caption text-kdanger mb-3">{errors.submit}</p>}

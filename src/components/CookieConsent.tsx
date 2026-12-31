@@ -183,7 +183,7 @@ function CookieConsentBannerInner({ showBanner }: { showBanner: boolean }) {
                     onClick={item.onChange}
                     style={{
                       width: 40, height: 22, borderRadius: 11, border: "none", cursor: "pointer",
-                      background: item.checked ? "var(--blue)" : "var(--g700)", position: "relative",
+                      background: item.checked ? "var(--blue)" : "var(--control)", position: "relative",
                       transition: "background 0.2s", padding: 0,
                     }}
                   >
@@ -224,7 +224,7 @@ function CookieConsentBannerInner({ showBanner }: { showBanner: boolean }) {
           <button
             onClick={rejectAll}
             style={{
-              padding: "10px 20px", borderRadius: 8, border: "1px solid var(--g700)",
+              padding: "10px 20px", borderRadius: 8, border: "1px solid var(--control)",
               cursor: "pointer", background: "transparent", color: "var(--t3)", fontSize: "var(--fs-small)",
             }}
           >

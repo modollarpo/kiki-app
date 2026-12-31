@@ -134,9 +134,9 @@ export default function FeatureDetailPage() {
                   key={f.id}
                   href={`/features/${f.id}`}
                   className="p-4 rounded-sm text-center no-underline transition-colors duration-150"
-                  style={{ background: K.g900, border: `1px solid ${K.g800}` }}
-                  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = K.g850 }}
-                  onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = K.g900 }}
+                  style={{ background: K.g900, border: `1px solid ${K.control}` }}
+                  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = K.g850; e.currentTarget.style.borderColor = K.blue4 }}
+                  onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = K.g900; e.currentTarget.style.borderColor = K.control }}
                 >
                   <div className="text-h3 mb-1.5" style={{ color: f.color }}>{f.icon}</div>
                   <p className="font-sans text-caption font-bold text-t2">{f.label}</p>

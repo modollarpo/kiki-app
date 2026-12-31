@@ -140,23 +140,23 @@ export default function CreativeLibraryPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
               <div className="lg:col-span-2">
                 <label htmlFor="creative-content" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">HEADLINE / CONTENT</label>
-                <input id="creative-content" value={newCreative.headline} onChange={e => setNewCreative({ ...newCreative, headline: e.target.value })} placeholder="Unlock 20% off your first order" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="creative-content" value={newCreative.headline} onChange={e => setNewCreative({ ...newCreative, headline: e.target.value })} placeholder="Unlock 20% off your first order" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
               <div>
                 <label htmlFor="creative-type" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">TYPE</label>
-                <select id="creative-type" value={newCreative.type} onChange={e => setNewCreative({ ...newCreative, type: e.target.value })} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                <select id="creative-type" value={newCreative.type} onChange={e => setNewCreative({ ...newCreative, type: e.target.value })} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                   {["headline", "cta", "description", "image", "video", "copy"].map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
               <div>
                 <label htmlFor="creative-platform" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">PLATFORM</label>
-                <select id="creative-platform" value={newCreative.platform} onChange={e => setNewCreative({ ...newCreative, platform: e.target.value })} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                <select id="creative-platform" value={newCreative.platform} onChange={e => setNewCreative({ ...newCreative, platform: e.target.value })} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                   {["multi", "meta", "google", "tiktok", "youtube", "linkedin", "pinterest"].map(p => <option key={p} value={p}>{p}</option>)}
                 </select>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <select aria-label="Creative status" value={newCreative.status} onChange={e => setNewCreative({ ...newCreative, status: e.target.value })} className="bg-g850 border border-g700 rounded-kdls px-3 py-2 font-mono text-caption text-t1 outline-none focus:border-kblue">
+              <select aria-label="Creative status" value={newCreative.status} onChange={e => setNewCreative({ ...newCreative, status: e.target.value })} className="bg-g850 border border-control rounded-kdls px-3 py-2 font-mono text-caption text-t1 outline-none focus:border-kblue">
                 {["draft", "approved", "rejected"].map(s => <option key={s} value={s}>{s}</option>)}
               </select>
               <Button size="sm" loading={saving} onClick={createCreative}>Save Creative</Button>
@@ -174,7 +174,7 @@ export default function CreativeLibraryPage() {
               {typeFilters.map((f) => (
                 <button key={f} onClick={() => setFilter(f)}
                   className="font-mono text-caption font-semibold px-4 py-1.5 rounded-sm cursor-pointer"
-                  style={{ border: `1px solid ${filter === f ? K.blue + "40" : K.g700}`, background: filter === f ? K.blue + "20" : K.g900, color: filter === f ? K.blue : K.t3 }}>
+                  style={{ border: `1px solid ${filter === f ? K.blue : K.control}`, background: filter === f ? K.blueT : K.g900, color: filter === f ? K.blue4 : K.t3 }}>
                   {f}
                 </button>
               ))}

@@ -66,11 +66,11 @@ export default function CreativeAttributionPage() {
           </div>
           <div className="flex gap-2 items-center shrink-0 flex-wrap">
             <select value={model} onChange={e => handleModelChange(e.target.value)}
-              className="px-[10px] py-[6px] font-mono text-caption bg-g850 border border-g700 rounded-kdls text-t1 min-h-[32px] outline-none">
+              className="px-[10px] py-[6px] font-mono text-caption bg-g850 border border-control rounded-kdls text-t1 min-h-[32px] outline-none">
               <option value="last_touch">Last Touch</option><option value="first_touch">First Touch</option><option value="linear">Linear</option><option value="position">Position (U-Shape)</option><option value="time_decay">Time Decay</option>
             </select>
             <button onClick={fetchBreakdown}
-              className="px-5 py-2 font-mono text-caption font-semibold rounded-kdls border border-kblue/40 bg-kblue/20 text-kblue cursor-pointer min-h-[32px]">
+              className="px-5 py-2 font-mono text-caption font-semibold rounded-kdls border border-kblue bg-kblue/20 text-kblue4 cursor-pointer min-h-[32px]">
               Load Breakdown
             </button>
           </div>

@@ -39,7 +39,7 @@ export default function Error({ error, reset }: ErrorProps) {
           <Link
             href="/"
             className="px-[22px] py-[10px] bg-g800 text-t2 font-mono text-caption font-semibold rounded-kdls no-underline"
-            style={{ border: `1px solid ${K.g700}` }}
+            style={{ border: `1px solid ${K.control}` }}
           >
             Go Home
           </Link>

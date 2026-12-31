@@ -211,17 +211,17 @@ export default function KycPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div>
                 <label htmlFor="kyc-new-name" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">LEGAL NAME</label>
-                <input id="kyc-new-name" value={entityName} onChange={e => setEntityName(e.target.value)} placeholder="Acme Inc." className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="kyc-new-name" value={entityName} onChange={e => setEntityName(e.target.value)} placeholder="Acme Inc." className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
               <div>
                 <label htmlFor="kyc-new-type" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">TYPE</label>
-                <select id="kyc-new-type" value={entityType} onChange={e => setEntityType(e.target.value)} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                <select id="kyc-new-type" value={entityType} onChange={e => setEntityType(e.target.value)} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                   {["Corporation", "LLC", "Partnership", "Sole Proprietorship", "Non-Profit"].map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
               <div>
                 <label htmlFor="kyc-new-jurisdiction" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">JURISDICTION</label>
-                <input id="kyc-new-jurisdiction" value={entityJurisdiction} onChange={e => setEntityJurisdiction(e.target.value)} placeholder="Delaware, US" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="kyc-new-jurisdiction" value={entityJurisdiction} onChange={e => setEntityJurisdiction(e.target.value)} placeholder="Delaware, US" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
             </div>
             <Button size="sm" loading={creatingEntity} onClick={handleCreateEntity}>Create Entity</Button>
@@ -240,17 +240,17 @@ export default function KycPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                 <div>
                   <label htmlFor="kyc-entity-name" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">LEGAL NAME</label>
-                  <input id="kyc-entity-name" value={entityName} onChange={e => setEntityName(e.target.value)} placeholder="Acme Inc." className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                  <input id="kyc-entity-name" value={entityName} onChange={e => setEntityName(e.target.value)} placeholder="Acme Inc." className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
                 </div>
                 <div>
                   <label htmlFor="kyc-entity-type" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">TYPE</label>
-                  <select id="kyc-entity-type" value={entityType} onChange={e => setEntityType(e.target.value)} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                  <select id="kyc-entity-type" value={entityType} onChange={e => setEntityType(e.target.value)} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                     {["Corporation", "LLC", "Partnership", "Sole Proprietorship", "Non-Profit"].map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
                 <div>
                   <label htmlFor="kyc-entity-jurisdiction" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">JURISDICTION</label>
-                  <input id="kyc-entity-jurisdiction" value={entityJurisdiction} onChange={e => setEntityJurisdiction(e.target.value)} placeholder="Delaware, US" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                  <input id="kyc-entity-jurisdiction" value={entityJurisdiction} onChange={e => setEntityJurisdiction(e.target.value)} placeholder="Delaware, US" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
                 </div>
               </div>
               <Button size="sm" loading={creatingEntity} onClick={handleCreateEntity}>Create Entity</Button>
@@ -308,13 +308,13 @@ export default function KycPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
                     <div>
                       <label htmlFor="kyc-doc-entity" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">ENTITY</label>
-                      <select id="kyc-doc-entity" value={uploadEntity} onChange={e => setUploadEntity(e.target.value)} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[9px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                      <select id="kyc-doc-entity" value={uploadEntity} onChange={e => setUploadEntity(e.target.value)} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[9px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                         {entities.map(e => <option key={e.id} value={e.id}>{e.name}</option>)}
                       </select>
                     </div>
                     <div>
                       <label htmlFor="kyc-doc-name" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">LABEL (OPTIONAL)</label>
-                      <input id="kyc-doc-name" value={uploadName} onChange={e => setUploadName(e.target.value)} placeholder="Certificate of Incorporation" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[9px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                      <input id="kyc-doc-name" value={uploadName} onChange={e => setUploadName(e.target.value)} placeholder="Certificate of Incorporation" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[9px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 mb-3">

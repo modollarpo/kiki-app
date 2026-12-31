@@ -57,8 +57,8 @@ export default function GuidesIndex() {
             <Link key={g.slug} href={`/dashboard/guides/${g.slug}`} className="no-underline">
               <div
                 onMouseEnter={(e: React.MouseEvent<HTMLDivElement>) => (e.currentTarget.style.borderColor = g.color)}
-                onMouseLeave={(e: React.MouseEvent<HTMLDivElement>) => (e.currentTarget.style.borderColor = K.g800)}
-                className="border border-g800 rounded-kdls transition-colors cursor-pointer"
+                onMouseLeave={(e: React.MouseEvent<HTMLDivElement>) => (e.currentTarget.style.borderColor = K.control)}
+                className="border border-control rounded-kdls transition-colors cursor-pointer"
               >
                 <Card padding={0}>
                   <div className="px-5 py-4 flex items-start gap-[14px]">

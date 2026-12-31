@@ -48,7 +48,7 @@ export function WelcomeOverlay() {
     >
       <div
         className="w-full max-w-[480px] rounded-sm p-6"
-        style={{ background: K.g900, border: `1px solid ${K.g700}` }}
+        style={{ background: K.g900, border: `1px solid ${K.control}` }}
       >
         <div className="text-center mb-6">
           <div className="text-display mb-2">🚀</div>
@@ -62,9 +62,9 @@ export function WelcomeOverlay() {
               key={s.href}
               onClick={() => { router.push(s.href); setVisible(false); }}
               className="w-full flex items-center gap-3 p-3 rounded-sm cursor-pointer text-left transition-all duration-150"
-              style={{ background: K.g850, border: `1px solid ${K.g700}` }}
-              onMouseEnter={e => { e.currentTarget.style.background = K.g800; e.currentTarget.style.borderColor = K.g600; }}
-              onMouseLeave={e => { e.currentTarget.style.background = K.g850; e.currentTarget.style.borderColor = K.g700; }}
+              style={{ background: K.g850, border: `1px solid ${K.control}` }}
+              onMouseEnter={e => { e.currentTarget.style.background = K.g800; e.currentTarget.style.borderColor = K.control; }}
+              onMouseLeave={e => { e.currentTarget.style.background = K.g850; e.currentTarget.style.borderColor = K.control; }}
             >
               <span className="text-h3 flex-shrink-0">{s.icon}</span>
               <div className="flex-1 min-w-0">

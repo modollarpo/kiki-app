@@ -20,7 +20,7 @@ const MBtn = ({ children, variant="primary", onClick, full, style }: {
   return (
     <button onClick={onClick} onMouseDown={()=>setP(true)} onMouseUp={()=>setP(false)}
       className="inline-flex items-center justify-center gap-1.5 px-4 py-[11px] rounded-[10px] font-mono text-small font-semibold cursor-pointer"
-      style={{ background:bg[variant], color:co[variant], border:`1px solid ${variant==="secondary"?K.g700:"transparent"}`, width:full?"100%":undefined, opacity:p?0.8:1, transition:"opacity 0.1s", ...style }}>
+      style={{ background:bg[variant], color:co[variant], border:`1px solid ${variant==="secondary"?K.control:"transparent"}`, width:full?"100%":undefined, opacity:p?0.8:1, transition:"opacity 0.1s", ...style }}>
       {children}
     </button>
   );
@@ -69,7 +69,7 @@ function HomeScreen({ onNav }: { onNav: (s: string) => void }) {
   return (
     <div className="flex-1 overflow-y-auto px-4 pb-4">
       {/* Hero */}
-      <div className="rounded-2xl p-[18px] mb-3.5" style={{ background:`linear-gradient(135deg,${K.g850},${K.g800})`, border:`1px solid ${K.g700}` }}>
+      <div className="rounded-2xl p-[18px] mb-3.5" style={{ background:`linear-gradient(135deg,${K.g850},${K.g800})`, border:`1px solid ${K.control}` }}>
         <div className="flex items-center justify-between mb-3">
           <div>
             <p className="font-mono text-micro tracking-[0.14em] text-t4 mb-1">LTV ENRICHMENT</p>
@@ -109,7 +109,7 @@ function HomeScreen({ onNav }: { onNav: (s: string) => void }) {
       </MCard>
 
       {/* Campaigns */}
-      <p className="font-mono font-bold text-caption text-t3 mb-2.5 flex items-center gap-1.5">CAMPAIGNS {!data && <span className="font-mono text-caption text-t4 rounded-[3px] px-1 py-[1px]" style={{ border:`1px solid ${K.g700}` }}>SAMPLE</span>}</p>
+      <p className="font-mono font-bold text-caption text-t3 mb-2.5 flex items-center gap-1.5">CAMPAIGNS {!data && <span className="font-mono text-caption text-t4 rounded-[3px] px-1 py-[1px]" style={{ border:`1px solid ${K.control}` }}>SAMPLE</span>}</p>
       {CAMPAIGNS.map(c => (
         <div key={c.name} className="bg-g900 rounded-xl p-3.5 mb-2" style={{ border:`1px solid ${K.g800}` }}>
           <div className="flex items-center justify-between mb-1.5">
@@ -121,7 +121,7 @@ function HomeScreen({ onNav }: { onNav: (s: string) => void }) {
       ))}
 
       {/* AI CTA */}
-      <div onClick={() => onNav("chat")} className="p-3.5 rounded-xl cursor-pointer flex items-center gap-3 mt-1" style={{ background:K.greenT, border:`1px solid ${K.green}30` }}>
+      <div onClick={() => onNav("chat")} className="p-3.5 rounded-xl cursor-pointer flex items-center gap-3 mt-1" style={{ background:K.greenT, border:`1px solid ${K.green}` }}>
         <span className="text-xl">⬡</span>
         <div>
           <p className="font-mono font-bold text-caption" style={{ color: K.tGreen }}>Ask SyncBrain</p>
@@ -175,7 +175,7 @@ function WalletScreen() {
         <p className="font-mono text-micro tracking-[0.14em] text-t4 mb-1.5">AVAILABLE BALANCE</p>
         <p className="font-mono font-bold text-display text-kgold">${(walletBalance/1000).toFixed(1)}K</p>
       </MCard>
-      <p className="font-mono font-bold text-caption text-t3 mb-2.5 flex items-center gap-1.5">VIRTUAL CARDS <span className="font-mono text-caption text-t4 rounded-[3px] px-1 py-[1px]" style={{ border:`1px solid ${K.g700}` }}>SAMPLE</span></p>
+      <p className="font-mono font-bold text-caption text-t3 mb-2.5 flex items-center gap-1.5">VIRTUAL CARDS <span className="font-mono text-caption text-t4 rounded-[3px] px-1 py-[1px]" style={{ border:`1px solid ${K.control}` }}>SAMPLE</span></p>
       <div className="flex gap-2.5 overflow-x-auto mb-3.5 pb-1">
         {CARDS.map(c=>(
           <div key={c.last4} className="min-w-[190px] shrink-0 rounded-xl p-3.5" style={{ background:`linear-gradient(135deg,${K.g850},${K.indigoD})`, border:`1px solid ${c.frozen?K.danger+"40":K.indigo+"40"}` }}>
@@ -190,7 +190,7 @@ function WalletScreen() {
       <p className="font-mono font-bold text-caption text-t3 mb-2.5">QUICK TOP-UP</p>
       <div className="flex gap-2 flex-wrap mb-3">
         {[500,1000,2500,5000].map(a=>(
-          <button key={a} onClick={()=>setAmt(a)} className="py-2.5 px-4 font-mono text-small font-bold rounded-[10px] cursor-pointer" style={{ background:a===amt?K.goldD:K.g850, border:`1px solid ${a===amt?K.gold:K.g700}`, color:a===amt?K.gold:K.t3 }}>${a.toLocaleString()}</button>
+          <button key={a} onClick={()=>setAmt(a)} className="py-2.5 px-4 font-mono text-small font-bold rounded-[10px] cursor-pointer" style={{ background:a===amt?K.goldD:K.g850, border:`1px solid ${a===amt?K.gold:K.control}`, color:a===amt?K.gold:K.t3 }}>${a.toLocaleString()}</button>
         ))}
       </div>
       <MBtn full variant="mint" onClick={()=>{topUpWallet(amt);addToast("success",`Wallet topped up by $${amt.toLocaleString()}`)}}>↑ Top Up $${amt.toLocaleString()}</MBtn>
@@ -240,7 +240,7 @@ function ChatScreen() {
       <div className="flex-1 overflow-y-auto px-4 pt-4 pb-2">
         {messages.map((m,i)=>(
           <div key={i} className="flex mb-2.5" style={{ justifyContent:m.role==="user"?"flex-end":"flex-start" }}>
-            <div style={{ background:m.role==="user"?K.blueD:K.g850, border:`1px solid ${m.role==="user"?K.blue+"40":K.g700}`, color:m.role==="user"?K.blue4:K.t2 }} className="max-w-[82%] py-[11px] px-3.5 rounded-xl font-sans text-small leading-[1.6]">{m.text}</div>
+            <div style={{ background:m.role==="user"?K.blueD:K.g850, border:`1px solid ${m.role==="user"?K.blue4:K.control}`, color:m.role==="user"?K.blue4:K.t2 }} className="max-w-[82%] py-[11px] px-3.5 rounded-xl font-sans text-small leading-[1.6]">{m.text}</div>
           </div>
         ))}
         {thinking && (
@@ -252,12 +252,12 @@ function ChatScreen() {
       </div>
       <div className="py-2 px-4 flex gap-1.5 overflow-x-auto" style={{ borderTop:`1px solid ${K.g800}` }}>
         {["Best ROAS?","Budget left?","Fraud today?","Agents running?"].map(s=>(
-          <button key={s} onClick={()=>setInput(s)} className="py-[5px] px-3 font-mono text-caption bg-g850 rounded-[20px] text-t3 cursor-pointer shrink-0 whitespace-nowrap" style={{ border:`1px solid ${K.g700}` }}>{s}</button>
+          <button key={s} onClick={()=>setInput(s)} className="py-[5px] px-3 font-mono text-caption bg-g850 rounded-[20px] text-t3 cursor-pointer shrink-0 whitespace-nowrap" style={{ border:`1px solid ${K.control}` }}>{s}</button>
         ))}
       </div>
       <div className="py-2.5 px-4 flex gap-2" style={{ borderTop:`1px solid ${K.g800}` }}>
         <input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()} placeholder="Ask SyncBrain anything..."
-          className="flex-1 bg-g800 rounded-[20px] py-[11px] px-4 font-sans text-small text-t1 outline-none" style={{ border:`1px solid ${K.g700}` }}/>
+          className="flex-1 bg-g800 rounded-[20px] py-[11px] px-4 font-sans text-small text-t1 outline-none" style={{ border:`1px solid ${K.control}` }}/>
         <MBtn variant="primary" onClick={send} style={{ borderRadius:"50%", padding:"11px", width:44, height:44, flexShrink:0 }}>→</MBtn>
       </div>
     </div>
@@ -350,7 +350,7 @@ export default function MobileAppPage() {
         {/* Status bar */}
         <div className="h-12 flex items-end justify-between px-6 pb-2.5 shrink-0" style={{ background:K.void }}>
           <span className="font-mono font-bold text-small text-t1">9:41</span>
-          <div className="w-[120px] h-[22px] rounded-[11px]" style={{ background:K.void, border:`1px solid ${K.g700}` }}/>
+          <div className="w-[120px] h-[22px] rounded-[11px]" style={{ background:K.void, border:`1px solid ${K.control}` }}/>
           <span className="font-mono text-caption text-t2">100%</span>
         </div>
 
@@ -364,7 +364,7 @@ export default function MobileAppPage() {
             {chatOpen ? (
               <button onClick={() => setChatOpen(false)} className="font-mono text-caption text-t3 bg-none border-none cursor-pointer">✕ Close</button>
             ) : (
-              <button onClick={() => setChatOpen(true)} className="py-[5px] px-3 rounded-2xl font-mono text-caption cursor-pointer" style={{ background:K.greenD, border:`1px solid ${K.green}40`, color: K.tGreen }}>⬡ Ask AI</button>
+              <button onClick={() => setChatOpen(true)} className="py-[5px] px-3 rounded-2xl font-mono text-caption cursor-pointer" style={{ background:K.greenD, border:`1px solid ${K.green}`, color: K.tGreen }}>⬡ Ask AI</button>
             )}
           </div>
         </div>

@@ -147,7 +147,7 @@ export default function DemoPage() {
                   value={orderValue}
                   onChange={e => setOrderValue(Math.max(1, Math.min(50000, Number(e.target.value) || 1)))}
                   className="w-[140px] px-3 py-2 rounded-sm text-sm outline-none"
-                  style={{ background: K.g900, border: `1px solid ${K.g700}`, color: K.t1, fontFamily: "var(--font-sans)" }}
+                  style={{ background: K.g900, border: `1px solid ${K.control}`, color: K.t1, fontFamily: "var(--font-sans)" }}
                 />
               </div>
               <Button variant="mint" size="md" onClick={run} disabled={running}>

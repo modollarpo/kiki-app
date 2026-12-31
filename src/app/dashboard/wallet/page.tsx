@@ -286,7 +286,7 @@ export default function WalletPage() {
               {[500, 1000, 2500, 5000, 10000].map(a => (
                 <button key={a} onClick={() => setTopUpAmt(a)}
                   className={`px-3 py-2 font-mono text-caption font-bold rounded-kdls cursor-pointer transition-colors ${
-                    a === topUpAmt ? "bg-kgold/10 border border-kgold text-kgold" : "bg-g850 border border-g700 text-t3"
+                    a === topUpAmt ? "bg-kgold/10 border border-kgold text-kgold" : "bg-g850 border border-control text-t3"
                   }`}>
                   ${a.toLocaleString()}
                 </button>
@@ -309,7 +309,7 @@ export default function WalletPage() {
                   max={1000000}
                   value={withdrawAmt}
                   onChange={e => setWithdrawAmt(Number(e.target.value))}
-                  className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kgold mb-2"
+                  className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kgold mb-2"
                 />
                 <label className="block font-mono text-caption tracking-widest text-t4 mb-1.5" htmlFor="withdraw-destination">DESTINATION (OPTIONAL)</label>
                 <input
@@ -317,7 +317,7 @@ export default function WalletPage() {
                   placeholder="Stripe connected account"
                   value={withdrawDest}
                   onChange={e => setWithdrawDest(e.target.value)}
-                  className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kgold mb-3"
+                  className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kgold mb-3"
                 />
                 <Button variant="secondary" size="md" full loading={withdrawing} onClick={handleWithdraw}>Submit Withdrawal</Button>
                 <p className="font-mono text-caption text-t4 mt-2">Withdrawals settle to your connected payout account.</p>

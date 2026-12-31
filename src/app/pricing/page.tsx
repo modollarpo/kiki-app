@@ -31,9 +31,9 @@ export default function PricingPage() {
           <p className="font-sans text-micro tracking-[0.06em] text-t4 mb-3.5">PRICING</p>
           <h1 className="font-semibold text-[clamp(28px,5vw,52px)] tracking-[-0.03em] text-t1 mb-3.5">Simple, transparent pricing.</h1>
           <p className="font-sans text-lead text-t3 max-w-[480px] mx-auto mb-7">Start free, scale as you grow. Every plan includes the full signal enrichment engine.</p>
-          <div className="inline-flex gap-1 rounded-lg p-1" style={{ background: K.g900, border: `1px solid ${K.g800}` }}>
+          <div className="inline-flex gap-1 rounded-lg p-1" style={{ background: K.g900, border: `1px solid ${K.control}` }}>
             {(["monthly", "annual"] as const).map(b => (
-              <button key={b} onClick={() => setBilling(b)} className="px-4 py-2 font-sans text-caption font-medium rounded-md border-none cursor-pointer" style={{ background: billing === b ? K.g800 : "transparent", color: billing === b ? K.t1 : K.t3 }}>
+              <button key={b} onClick={() => setBilling(b)} className="px-4 py-2 font-sans text-caption font-medium rounded-md border-none cursor-pointer" style={{ background: billing === b ? K.blue : "transparent", color: billing === b ? "#FFFFFF" : K.t3 }}>
                 {b.charAt(0).toUpperCase() + b.slice(1)}{b === "annual" && <span className="text-kmint ml-1.5 text-caption">SAVE 20%</span>}
               </button>
             ))}

@@ -123,7 +123,7 @@ export default function LoginPage() {
         {tabList.map(s => (
           <button key={s} onClick={() => { setScreen(s); setErrors({}); }}
             className="px-3.5 py-[5px] font-sans text-caption font-semibold tracking-[0.06em] rounded-sm border-none uppercase cursor-pointer"
-            style={{ background:screen===s?K.g700:"transparent", color:screen===s?K.t1:K.t3 }}>
+            style={{ background:screen===s?K.blue:"transparent", color:screen===s?"#FFFFFF":K.t3 }}>
             {s === "sso" ? "SSO" : s}
           </button>
         ))}
@@ -162,7 +162,7 @@ export default function LoginPage() {
               </div>
             )}
             <div className="flex items-center gap-2 mb-5 mt-2 cursor-pointer" onClick={() => setKeepSignedIn(!keepSignedIn)}>
-              <div className="flex-shrink-0 flex items-center justify-center w-[14px] h-[14px] rounded-sm transition-all duration-150" style={{ border:`2px solid ${keepSignedIn ? K.blue : K.g700}`, background: keepSignedIn ? K.blue : "transparent" }}>
+              <div className="flex-shrink-0 flex items-center justify-center w-[14px] h-[14px] rounded-sm transition-all duration-150" style={{ border:`2px solid ${keepSignedIn ? K.blue : K.control}`, background: keepSignedIn ? K.blue : "transparent" }}>
                 {keepSignedIn && <span className="text-white text-caption font-bold">✓</span>}
               </div>
               <span className="font-sans text-caption text-t3">Keep me signed in for 30 days</span>
@@ -171,7 +171,7 @@ export default function LoginPage() {
             {DEMO_MODE && demoEmail && demoPassword && (
               <Button full variant="ghost" size="sm" onClick={() => { setEmail(demoEmail); setPassword(demoPassword); setTimeout(() => handleLogin(), 100); }} className="mt-3">🚀 Demo Login ({demoEmail})</Button>
             )}
-            <div className="my-3 h-px" style={{ background:`linear-gradient(90deg,transparent,${K.g700},transparent)` }} />
+            <div className="my-3 h-px" style={{ background:`linear-gradient(90deg,transparent,${K.control},transparent)` }} />
             {ssoTab && (
               <Button full variant="secondary" size="md" onClick={() => setScreen("sso")} icon={<span>⬡</span>}>Sign in with SSO</Button>
             )}
@@ -217,9 +217,9 @@ export default function LoginPage() {
               {ssoProviders.map(p => (
                 <button key={p.id} onClick={() => handleProviderLogin(p.label)}
                   className="flex-1 px-2 py-2 rounded-sm font-sans text-caption text-t2 cursor-pointer text-center transition-all duration-150"
-                  style={{ background:K.g850, border:`1px solid ${K.g700}` }}
-                  onMouseEnter={e => { e.currentTarget.style.background = K.g800; e.currentTarget.style.borderColor = K.g600; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = K.g850; e.currentTarget.style.borderColor = K.g700; }}>
+                  style={{ background:K.g850, border:`1px solid ${K.control}` }}
+                  onMouseEnter={e => { e.currentTarget.style.background = K.g800; e.currentTarget.style.borderColor = K.blue4; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = K.g850; e.currentTarget.style.borderColor = K.control; }}>
                   <div className="w-6 h-6 rounded-full mx-auto mb-[5px] flex items-center justify-center font-semibold text-caption" style={{ background:`${p.color}18`, color:p.color }}>{p.label[0]}</div>
                   {p.label}
                 </button>

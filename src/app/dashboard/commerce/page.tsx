@@ -220,7 +220,7 @@ export default function CommercePage() {
                 onChange={(e) => setPlatform(e.target.value)}
                 style={{
                   width: "100%", padding: "10px 14px", background: K.g800,
-                  border: `1px solid ${K.g700}`, borderRadius: 2, color: K.t1,
+                  border: `1px solid ${K.control}`, borderRadius: 2, color: K.t1,
                   fontFamily: K.mono, fontSize: "var(--fs-small)", outline: "none",
                 }}
               >

@@ -132,6 +132,7 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
                   padding: "8px 12px",
                   borderRadius: "var(--r-md)",
                   background: active ? K.g850 : "transparent",
+                  boxShadow: active ? "inset 0 -2px 0 0 var(--blue)" : undefined,
                   transition: "color 0.15s, background 0.15s",
                 }}
                 onMouseEnter={(e) => {
@@ -305,9 +306,9 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
                 <a
                   key={a.l}
                   href={a.h}
-                  style={{ fontSize: "var(--fs-caption)", color: K.t2, textDecoration: "none", background: K.g900, border: `1px solid ${K.g800}`, padding: "6px 12px", borderRadius: "var(--r-sm)", transition: "border-color 0.15s, color 0.15s" }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = K.g600; e.currentTarget.style.color = K.t1; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = K.g800; e.currentTarget.style.color = K.t2; }}
+                  style={{ fontSize: "var(--fs-caption)", color: K.t2, textDecoration: "none", background: K.g900, border: `1px solid ${K.control}`, padding: "6px 12px", borderRadius: "var(--r-sm)", transition: "border-color 0.15s, color 0.15s" }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = K.blue4; e.currentTarget.style.color = K.t1; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = K.control; e.currentTarget.style.color = K.t2; }}
                 >
                   {a.l}
                 </a>

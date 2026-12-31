@@ -192,7 +192,7 @@ export default function DeveloperPage() {
               <div className="px-5 py-3 border-b border-g800 flex flex-wrap items-end gap-2">
                 <div className="flex-1 min-w-[160px]">
                   <label htmlFor="api-key-name" className="block font-mono text-caption tracking-widest text-t4 mb-1">KEY NAME</label>
-                  <input id="api-key-name" value={keyName} onChange={e => setKeyName(e.target.value)} placeholder="Production server" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-2 font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                  <input id="api-key-name" value={keyName} onChange={e => setKeyName(e.target.value)} placeholder="Production server" className="w-full bg-g850 border border-control rounded-kdls px-3 py-2 font-mono text-caption text-t1 outline-none focus:border-kblue" />
                 </div>
                 <Button size="sm" loading={creatingKey} onClick={handleCreateKey}>Create</Button>
               </div>
@@ -251,7 +251,7 @@ export default function DeveloperPage() {
             {showCreateHook && (
               <div className="px-5 py-3 border-b border-g800">
                 <label htmlFor="webhook-url" className="block font-mono text-caption tracking-widest text-t4 mb-1">ENDPOINT URL</label>
-                <input id="webhook-url" value={hookUrl} onChange={e => setHookUrl(e.target.value)} placeholder="https://example.com/webhooks/kiki" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-2 font-mono text-caption text-t1 outline-none focus:border-kblue mb-2" />
+                <input id="webhook-url" value={hookUrl} onChange={e => setHookUrl(e.target.value)} placeholder="https://example.com/webhooks/kiki" className="w-full bg-g850 border border-control rounded-kdls px-3 py-2 font-mono text-caption text-t1 outline-none focus:border-kblue mb-2" />
                 <p className="font-mono text-caption tracking-widest text-t4 mb-1">EVENTS</p>
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {WEBHOOK_EVENTS.map(ev => {
@@ -260,7 +260,7 @@ export default function DeveloperPage() {
                       <button key={ev} type="button"
                         onClick={() => setHookEvents(prev => prev.includes(ev) ? prev.filter(e => e !== ev) : [...prev.filter(e => e !== "*"), ev])}
                         className="font-mono text-caption px-2 py-1 rounded-sm border cursor-pointer"
-                        style={{ borderColor: active ? K.blue : K.g700, color: active ? K.t1 : K.t3, background: active ? `${K.blue}20` : "transparent" }}>
+                        style={{ borderColor: active ? K.blue : K.control, color: active ? K.t1 : K.t3, background: active ? K.blueT : "transparent" }}>
                         {ev}
                       </button>
                     );

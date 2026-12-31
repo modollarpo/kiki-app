@@ -7,6 +7,8 @@ export const K = {
   // Substrate (surface colors)
   void: "var(--void)", g950: "var(--g950)", g900: "var(--g900)", g850: "var(--g850)",
   g800: "var(--g800)", g750: "var(--g750)", g700: "var(--g700)", g600: "var(--g600)",
+  // Control boundary (WCAG 2.1 SC 1.4.11 non-text contrast, >=3:1 on all surfaces)
+  control: "var(--control)", controlMuted: "var(--control-muted)",
   // Text (WCAG AA compliant in both themes)
   t1: "var(--t1)", t2: "var(--t2)", t3: "var(--t3)", t4: "var(--t4)",
   // Brand

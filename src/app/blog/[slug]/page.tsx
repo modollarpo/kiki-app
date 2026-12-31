@@ -43,7 +43,7 @@ export default function BlogPostPage() {
           <p className="font-sans text-micro tracking-[0.06em] text-t4 mb-5">RELATED READS</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {related.map((r) => (
-              <Link key={r.slug} href={`/blog/${r.slug}`} className="p-5 bg-g900 border border-g800 rounded-sm transition-all relative overflow-hidden"
+              <Link key={r.slug} href={`/blog/${r.slug}`} className="p-5 bg-g900 border border-control rounded-sm transition-all relative overflow-hidden"
                 onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {(e.currentTarget.style.background = K.g850);(e.currentTarget.style.transform = "translateY(-2px)");}} onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {(e.currentTarget.style.background = K.g900);(e.currentTarget.style.transform = "none");}}>
                 <p className="font-sans text-caption mb-2" style={{ color: r.color }}>{r.tag.toUpperCase()}</p>
                 <h3 className="font-semibold text-lead tracking-[-0.01em] text-t1 mb-2">{r.title}</h3>

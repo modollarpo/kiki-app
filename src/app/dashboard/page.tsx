@@ -372,7 +372,7 @@ export default function DashboardPage() {
                   onClick={handleSeedDemo}
                   disabled={seeding}
                   className="flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-3 text-left transition-colors hover:bg-black/[0.02] disabled:opacity-60"
-                  style={{ borderColor: K.g700, background: K.g950 }}
+                  style={{ borderColor: K.control, background: K.g950 }}
                 >
                   <div>
                     <p className="text-sm font-medium" style={{ color: K.t1 }}>{seeding ? "Loading demo data..." : "Load demo data"}</p>
@@ -390,7 +390,7 @@ export default function DashboardPage() {
                     type="button"
                     onClick={() => router.push(g.href)}
                     className="flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-3 text-left transition-colors hover:bg-black/[0.02]"
-                    style={{ borderColor: K.g700, background: "transparent" }}
+                    style={{ borderColor: K.control, background: "transparent" }}
                   >
                     <div>
                       <p className="text-sm font-medium" style={{ color: K.t1 }}>{g.label}</p>

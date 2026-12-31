@@ -105,7 +105,7 @@ export default function SignalsPage() {
           <div className="flex gap-2 items-center">
             <button onClick={() => setAutoRefresh(!autoRefresh)}
               className={`px-3 py-[6px] font-mono text-caption font-semibold rounded-kdls cursor-pointer transition-colors ${
-                autoRefresh ? "bg-kgreen/20 border border-kgreen/40 text-kgreen" : "bg-g900 border border-g800 text-t3"
+                autoRefresh ? "bg-kgreen/20 border border-kgreen text-kgreen" : "bg-g900 border border-control text-t3"
               }`}>
               {autoRefresh ? "● LIVE" : "○ PAUSED"}
             </button>

@@ -111,7 +111,7 @@ export default function CreativeAIPage() {
             <Button
               onClick={handleGenerate}
               disabled={generating}
-              style={{ background: K.mint, color: "#000", border: "none", opacity: generating ? 0.6 : 1 }}
+              style={{ background: K.mint, color: "var(--on-mint)", border: "none", opacity: generating ? 0.6 : 1 }}
             >
               {generating ? "⚡ Generating..." : "✦ Run Creative AI"}
             </Button>
@@ -211,7 +211,7 @@ export default function CreativeAIPage() {
                   <div
                     key={c.id}
                     className="grid gap-3 px-5 py-3 border-b cursor-pointer"
-                    style={{ gridTemplateColumns: "1fr 80px 120px 80px", borderColor: K.g900, background: selectedCreative?.id === c.id ? K.cardHover : "transparent" }}
+                    style={{ gridTemplateColumns: "1fr 80px 120px 80px", borderColor: K.g900, background: selectedCreative?.id === c.id ? K.cardHover : "transparent", boxShadow: selectedCreative?.id === c.id ? `inset 3px 0 0 0 ${K.blue}` : undefined }}
                     onClick={() => setSelectedCreative(selectedCreative?.id === c.id ? null : c)}
                   >
                     <span className="font-mono text-caption" style={{ color: K.t1 }}>{c.campaignId}</span>

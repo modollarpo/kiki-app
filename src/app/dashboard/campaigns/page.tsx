@@ -114,13 +114,13 @@ export default function CampaignsPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-[1fr_120px_120px] gap-[10px] mb-[10px]">
               <input placeholder="Campaign name" value={newName} onChange={e => setNewName(e.target.value)}
-                className="bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-sans text-small text-t1 outline-none focus:border-kblue" />
+                className="bg-g850 border border-control rounded-kdls px-3 py-[10px] font-sans text-small text-t1 outline-none focus:border-kblue" />
               <select value={newPlatform} onChange={e => setNewPlatform(e.target.value)}
-                className="bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none">
+                className="bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none">
                 {["meta","google","tiktok","linkedin","youtube","pinterest"].map(p => <option key={p} value={p}>{p}</option>)}
               </select>
               <input type="number" placeholder="Budget" value={newBudget} onChange={e => setNewBudget(Number(e.target.value))}
-                className="bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none" />
+                className="bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none" />
             </div>
             <div className="page-header-actions">
               <Button variant="violet" size="md" onClick={handleCreate}>Create Campaign →</Button>

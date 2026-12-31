@@ -84,7 +84,7 @@ export function KikiTooltip({ term, children }: { term: string; children?: React
             transform: "translateX(-50%)",
             width: expanded ? 360 : 280,
             background: K.g850,
-            border: `1px solid ${K.g700}`,
+            border: `1px solid ${K.control}`,
             borderRadius: 4,
             padding: expanded ? "12px 14px" : "8px 12px",
             zIndex: 1000,

@@ -45,7 +45,7 @@ export default function OaaSAgreementPage() {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3 mb-8">
           {TIERS.map(t => (
             <div key={t.name} onClick={() => setSelected(t.name)}
-              style={{ padding:20, background:selected===t.name?`${t.color}10`:K.g900, border:`${selected===t.name?2:1}px solid ${selected===t.name?t.color:K.g800}`, borderRadius:2, cursor:"pointer", transition:"all 0.15s" }}>
+              style={{ padding:20, background:selected===t.name?`${t.color}10`:K.g900, border:`${selected===t.name?2:1}px solid ${selected===t.name?t.color:K.control}`, borderRadius:2, cursor:"pointer", transition:"all 0.15s" }}>
               <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background:`linear-gradient(90deg,transparent,${t.color}60,transparent)` }}/>
               <p className="font-mono font-bold text-body text-t1 mb-1">{t.name}</p>
               <p className="font-mono font-bold mb-1.5" style={{ fontSize:t.price?22:18, color:t.color }}>{t.price?`$${t.price.toLocaleString()}/mo`:"Custom"}</p>
@@ -59,7 +59,7 @@ export default function OaaSAgreementPage() {
         <div className="flex gap-0 mb-7">
           {(["scope","sign","done"] as const).map((s,i) => (
             <div key={s} className="flex items-center">
-              <div className="py-2 px-5 font-mono font-bold text-caption tracking-[0.08em] cursor-pointer" style={{ background:step===s?K.blueD:"transparent", border:`1px solid ${step===s?K.blue:K.g700}`, color:step===s?K.blue4:K.t3, borderRadius:i===0?"2px 0 0 2px":i===2?"0 2px 2px 0":"0", borderLeft:i>0?"none":undefined }} onClick={() => step!=="done"&&setStep(s)}>
+              <div className="py-2 px-5 font-mono font-bold text-caption tracking-[0.08em] cursor-pointer" style={{ background:step===s?K.blueD:"transparent", border:`1px solid ${step===s?K.blue:K.control}`, color:step===s?K.blue4:K.t3, borderRadius:i===0?"2px 0 0 2px":i===2?"0 2px 2px 0":"0", borderLeft:i>0?"none":undefined }} onClick={() => step!=="done"&&setStep(s)}>
                 {i+1}. {s.charAt(0).toUpperCase()+s.slice(1)}
               </div>
             </div>
@@ -101,11 +101,11 @@ export default function OaaSAgreementPage() {
             </div>
             <div className="mb-3.5">
               <p className="font-mono text-caption tracking-[0.08em] text-t3 mb-1.5">AUTHORISED SIGNATORY NAME</p>
-              <input value={name} onChange={e=>setName(e.target.value)} placeholder="Full legal name" style={{ width:"100%", maxWidth:400, background:K.g800, border:`1px solid ${K.g700}`, borderRadius:2, padding:"11px 14px", fontFamily:"Inter,sans-serif", fontSize: "var(--fs-body)", color:K.t1, outline:"none" }}/>
+              <input value={name} onChange={e=>setName(e.target.value)} placeholder="Full legal name" style={{ width:"100%", maxWidth:400, background:K.g800, border:`1px solid ${K.control}`, borderRadius:2, padding:"11px 14px", fontFamily:"Inter,sans-serif", fontSize: "var(--fs-body)", color:K.t1, outline:"none" }}/>
             </div>
             <div className="mb-5">
               <p className="font-mono text-caption tracking-[0.08em] text-t3 mb-1.5">TITLE</p>
-              <input value={role} onChange={e=>setRole(e.target.value)} placeholder="e.g. VP Marketing" style={{ width:"100%", maxWidth:400, background:K.g800, border:`1px solid ${K.g700}`, borderRadius:2, padding:"11px 14px", fontFamily:"Inter,sans-serif", fontSize: "var(--fs-body)", color:K.t1, outline:"none" }}/>
+              <input value={role} onChange={e=>setRole(e.target.value)} placeholder="e.g. VP Marketing" style={{ width:"100%", maxWidth:400, background:K.g800, border:`1px solid ${K.control}`, borderRadius:2, padding:"11px 14px", fontFamily:"Inter,sans-serif", fontSize: "var(--fs-body)", color:K.t1, outline:"none" }}/>
             </div>
             {name && <div className="px-4 py-3 bg-g850 rounded-sm mb-5 font-[Georgia,serif] text-h3 text-t2" style={{ borderLeft:`3px solid ${K.oaas}` }}>{name}</div>}
             <div className="flex gap-2.5">

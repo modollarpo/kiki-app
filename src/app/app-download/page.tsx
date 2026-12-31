@@ -35,7 +35,7 @@ export default function AppDownloadPage() {
             <div className="flex gap-1.5 mb-6 flex-wrap">
               {(["ios","android","pwa"] as const).map(p => (
                 <button key={p} onClick={() => setPlatform(p)}
-                  style={{ padding:"10px 20px", fontFamily:K.mono, fontSize: "var(--fs-micro)", fontWeight:700, letterSpacing:"0.06em", background:platform===p?K.blueD:"transparent", border:`1px solid ${platform===p?K.blue:K.g700}`, borderRadius:2, color:platform===p?K.blue4:K.t3, cursor:"pointer", transition:"all 0.15s" }}>
+                  style={{ padding:"10px 20px", fontFamily:K.mono, fontSize: "var(--fs-micro)", fontWeight:700, letterSpacing:"0.06em", background:platform===p?K.blueD:"transparent", border:`1px solid ${platform===p?K.blue:K.control}`, borderRadius:2, color:platform===p?K.blue4:K.t3, cursor:"pointer", transition:"all 0.15s" }}>
                   {p==="ios"?"iOS":""}
                   {p==="android"?"Android":""}
                   {p==="pwa"?"Install PWA":""}

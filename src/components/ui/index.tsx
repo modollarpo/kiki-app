@@ -29,12 +29,12 @@ export function Button({
   };
   const colorMap: Record<BtnVariant, string> = {
     primary: "white", secondary: K.t1, ghost: K.t2,
-    danger: "white", mint: "#04140E", violet: "white", gold: K.tGold, teal: K.tTeal,
+    danger: "white", mint: "var(--on-mint)", violet: "white", gold: K.tGold, teal: K.tTeal,
   };
   const borderMap: Record<BtnVariant, string> = {
-    primary: "transparent", secondary: K.g700, ghost: "transparent",
+    primary: "transparent", secondary: K.control, ghost: "transparent",
     danger: "transparent", mint: "transparent", violet: "transparent",
-    gold: `${K.gold}40`, teal: `${K.teal}40`,
+    gold: K.gold, teal: K.teal,
   };
   const padMap: Record<BtnSize, string> = {
     xs: "6px 10px", sm: "8px 14px", md: "9px 16px", lg: "10px 20px", xl: "11px 24px",
@@ -131,7 +131,7 @@ export function Card({ children, accent, glow, padding = 20, hover, onClick, sty
       className={className}
       style={{
         background: h ? K.g850 : K.g900,
-        border: `1px solid ${h ? K.g700 : K.g800}`,
+        border: `1px solid ${onClick ? (h ? K.blue : K.control) : (h ? K.g700 : K.g800)}`,
         borderRadius: "var(--r-lg)", padding,
         position: "relative", overflow: "hidden",
         transition: "background 0.15s, border-color 0.15s",
@@ -164,8 +164,8 @@ export function Input({ placeholder, prefix, suffix, value, onChange, type = "te
       <div style={{
         display: "flex", alignItems: "center",
         background: K.g850, borderRadius: "var(--r-md)",
-        border: `1px solid ${error ? K.danger : focused ? K.blue : K.g700}`,
-        boxShadow: focused && !error ? `0 0 0 3px ${K.blue}26` : undefined,
+        border: `1px solid ${error ? K.danger : focused ? K.blue : K.control}`,
+        boxShadow: focused && !error ? `0 0 0 1px ${K.blue}` : undefined,
         transition: "border-color 0.15s, box-shadow 0.15s",
       }}>
         {prefix && <span style={{ paddingLeft: 12, fontFamily: K.sans, fontSize: "var(--fs-small)", color: K.t3, flexShrink: 0 }}>{prefix}</span>}
@@ -202,10 +202,9 @@ export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boo
         onClick={() => onChange(!on)}
         style={{
           width: 38, height: 20, borderRadius: 10,
-          background: on ? K.blue : K.g700,
+          background: on ? K.blue : K.control,
           position: "relative", border: "none", cursor: "pointer",
           transition: "background 0.2s",
-          boxShadow: on ? `0 0 12px ${K.blue}40` : undefined,
           flexShrink: 0,
         }}
       >
@@ -242,12 +241,11 @@ export function ProgressBar({ value, max = 100, color = K.blue, height = 4, glow
       aria-valuemin={0}
       aria-valuemax={max}
       aria-label={label}
-      style={{ background: K.g800, borderRadius: height, overflow: "hidden", height }}
+      style={{ background: K.g850, borderRadius: height, overflow: "hidden", height }}
     >
       <div style={{
-        width: `${pct}%`, height: "100%", background: color,
+        width: `${pct}%`, height: "100%", background: textSafe(color),
         borderRadius: height, transition: "width 0.5s",
-        boxShadow: glow ? `0 0 8px ${color}60` : undefined,
       }} />
     </div>
   );
@@ -264,7 +262,7 @@ export function Sparkline({ data, color = K.blue, width = 80, height = 28 }: {
   ).join(" ");
   return (
     <svg width={width} height={height} style={{ flexShrink: 0, overflow: "visible" }}>
-      <polyline points={pts} fill="none" stroke={color} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={pts} fill="none" stroke={textSafe(color)} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
@@ -428,7 +426,7 @@ export function ScrollableTable({ children, className = "", ariaLabel = "Scrolla
         aria-label={ariaLabel}
         tabIndex={0}
         className="overflow-x-auto"
-        style={{ scrollbarWidth: "thin", scrollbarColor: `${K.g700} transparent` }}
+        style={{ scrollbarWidth: "thin", scrollbarColor: `${K.control} transparent` }}
       >
         {children}
       </div>

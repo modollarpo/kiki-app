@@ -136,21 +136,21 @@ export default function ScenariosPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div>
                 <label htmlFor="scn-name" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">NAME</label>
-                <input id="scn-name" value={newName} onChange={e => setNewName(e.target.value)} placeholder="Aggressive Q4 scale" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="scn-name" value={newName} onChange={e => setNewName(e.target.value)} placeholder="Aggressive Q4 scale" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
               <div>
                 <label htmlFor="scn-budget" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">BUDGET CHANGE (%)</label>
-                <input id="scn-budget" type="number" min={-100} max={500} value={newBudget} onChange={e => setNewBudget(Number(e.target.value))} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="scn-budget" type="number" min={-100} max={500} value={newBudget} onChange={e => setNewBudget(Number(e.target.value))} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
               <div>
                 <label htmlFor="scn-risk" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">RISK</label>
-                <select id="scn-risk" value={newRisk} onChange={e => setNewRisk(e.target.value)} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                <select id="scn-risk" value={newRisk} onChange={e => setNewRisk(e.target.value)} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                   {["low", "medium", "high"].map(r => <option key={r} value={r}>{r}</option>)}
                 </select>
               </div>
             </div>
             <label htmlFor="scn-desc" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">DESCRIPTION (OPTIONAL)</label>
-            <input id="scn-desc" value={newDesc} onChange={e => setNewDesc(e.target.value)} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue mb-3" />
+            <input id="scn-desc" value={newDesc} onChange={e => setNewDesc(e.target.value)} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue mb-3" />
             <Button size="sm" loading={creating} onClick={handleCreate}>Save Scenario</Button>
           </Card>
         )}
@@ -176,7 +176,7 @@ export default function ScenariosPage() {
               glow={selected === sc.id ? K.blue : undefined}
               hover
               onClick={() => setSelected(sc.id)}
-              style={{ border: selected === sc.id ? `1px solid ${K.blue}60` : undefined }}
+              style={{ borderColor: selected === sc.id ? K.blue : undefined, boxShadow: selected === sc.id ? `inset 3px 0 0 0 ${K.blue}` : undefined }}
             >
               <div className="flex items-start gap-4">
                 <div className="flex-1">

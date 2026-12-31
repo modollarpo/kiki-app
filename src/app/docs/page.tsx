@@ -72,7 +72,7 @@ export default function DocsPage() {
           {SECTIONS.map(s => (
             <div key={s.title} onClick={() => router.push(s.href)}
               className="p-[22px] bg-g900 rounded-sm cursor-pointer transition-all duration-200 relative overflow-hidden"
-              style={{ border:`1px solid ${K.g800}` }}
+              style={{ border:`1px solid ${K.control}` }}
               onMouseEnter={e => { (e.currentTarget.style.background=K.g850); (e.currentTarget.style.transform="translateY(-2px)"); }}
               onMouseLeave={e => { (e.currentTarget.style.background=K.g900); (e.currentTarget.style.transform="none"); }}>
               <div className="flex items-start justify-between mb-3">
@@ -88,7 +88,7 @@ export default function DocsPage() {
           ))}
         </div>
 
-        <div className="mt-10 p-5 bg-g900 rounded-sm flex items-center justify-between flex-wrap gap-4" style={{ border:`1px solid ${K.g800}` }}>
+        <div className="mt-10 p-5 bg-g900 rounded-sm flex items-center justify-between flex-wrap gap-4" style={{ border:`1px solid ${K.control}` }}>
           <div>
             <p className="font-semibold text-small text-t1 mb-1">Need help integrating?</p>
             <p className="font-sans text-small text-t3">Email <span style={{color: K.tBlue}}>developers@keekii.net</span></p>

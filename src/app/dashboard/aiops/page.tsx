@@ -112,7 +112,7 @@ export default function AIOpsPage() {
           <Card accent={K.mint}>
             <h3 className="flex items-center gap-2 font-mono text-small font-bold text-t1 mb-[14px]">Agent Registry <Badge color={K.mint} className="text-caption">REGISTRY</Badge></h3>
             {models.map((m, i) => (
-              <div key={i} className="px-3 py-[10px] mb-2 bg-g850 rounded-kdls" style={{ border:`1px solid ${m.status === "running" ? K.mint + "30" : m.status === "error" ? K.danger + "30" : K.g700}` }}>
+              <div key={i} className="px-3 py-[10px] mb-2 bg-g850 rounded-kdls" style={{ border:`1px solid ${m.status === "running" ? K.mint + "30" : m.status === "error" ? K.danger + "30" : K.control}` }}>
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-mono text-caption font-bold text-t1">{m.name}</span>
                   <Badge color={statusColor(m.status)}>{m.status.toUpperCase()}</Badge>
@@ -131,7 +131,7 @@ export default function AIOpsPage() {
           <Card accent={K.blue}>
             <h3 className="flex items-center gap-2 font-mono text-small font-bold text-t1 mb-[14px]">Recent Agent Actions <Badge color={connected ? K.blue : K.warn} className="text-caption">{connected ? "LIVE" : "OFFLINE"}</Badge></h3>
             {recentActions.map((a, i) => (
-              <div key={i} className="px-3 py-[10px] mb-2 bg-g850 rounded-kdls" style={{ border: `1px solid ${K.g700}` }}>
+              <div key={i} className="px-3 py-[10px] mb-2 bg-g850 rounded-kdls" style={{ border: `1px solid ${K.control}` }}>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                   <span className="font-mono text-caption font-bold text-t1">{a.actionType}</span>
                   <Badge color={a.status === "success" ? K.mint : a.status === "error" ? K.danger : K.warn}>{a.status}</Badge>

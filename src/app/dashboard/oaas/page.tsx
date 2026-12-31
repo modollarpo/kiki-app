@@ -126,17 +126,17 @@ export default function OaasPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div className="sm:col-span-2">
                 <label htmlFor="oaas-title" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">TITLE</label>
-                <input id="oaas-title" value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="Refresh creative for Q4 campaign" className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
+                <input id="oaas-title" value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder="Refresh creative for Q4 campaign" className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue" />
               </div>
               <div>
                 <label htmlFor="oaas-type" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">TYPE</label>
-                <select id="oaas-type" value={newType} onChange={e => setNewType(e.target.value)} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                <select id="oaas-type" value={newType} onChange={e => setNewType(e.target.value)} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                   {["budget", "creative", "scheduling", "audience", "bidding"].map(t => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
             </div>
             <label htmlFor="oaas-details" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">DETAILS (OPTIONAL)</label>
-            <textarea id="oaas-details" value={newDetails} onChange={e => setNewDetails(e.target.value)} rows={2} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-2 font-mono text-caption text-t1 outline-none focus:border-kblue mb-3" />
+            <textarea id="oaas-details" value={newDetails} onChange={e => setNewDetails(e.target.value)} rows={2} className="w-full bg-g850 border border-control rounded-kdls px-3 py-2 font-mono text-caption text-t1 outline-none focus:border-kblue mb-3" />
             <Button size="sm" loading={creating} onClick={handleCreate}>Create Task</Button>
           </Card>
         )}

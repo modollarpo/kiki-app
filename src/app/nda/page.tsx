@@ -84,16 +84,16 @@ export default function NDAPage() {
               <div className="grid grid-cols-2 gap-3 mb-3">
                 <div>
                   <p className="font-mono text-caption tracking-[0.08em] text-t3 mb-1.5">FULL LEGAL NAME</p>
-                  <input value={name} onChange={e=>setName(e.target.value)} placeholder="Sarah Chen" className="w-full bg-g800 rounded-sm px-3.5 py-2.5 font-sans text-small text-t1 outline-none" style={{ border:`1px solid ${K.g700}` }}/>
+                  <input value={name} onChange={e=>setName(e.target.value)} placeholder="Sarah Chen" className="w-full bg-g800 rounded-sm px-3.5 py-2.5 font-sans text-small text-t1 outline-none" style={{ border:`1px solid ${K.control}` }}/>
                 </div>
                 <div>
                   <p className="font-mono text-caption tracking-[0.08em] text-t3 mb-1.5">TITLE / ROLE</p>
-                  <input value={role} onChange={e=>setRole(e.target.value)} placeholder="CMO" className="w-full bg-g800 rounded-sm px-3.5 py-2.5 font-sans text-small text-t1 outline-none" style={{ border:`1px solid ${K.g700}` }}/>
+                  <input value={role} onChange={e=>setRole(e.target.value)} placeholder="CMO" className="w-full bg-g800 rounded-sm px-3.5 py-2.5 font-sans text-small text-t1 outline-none" style={{ border:`1px solid ${K.control}` }}/>
                 </div>
               </div>
               <div className="mb-4">
                 <p className="font-mono text-caption tracking-[0.08em] text-t3 mb-1.5">COMPANY / ORGANIZATION</p>
-                <input value={company} onChange={e=>setCompany(e.target.value)} placeholder="Acme Corp" className="w-full bg-g800 rounded-sm px-3.5 py-2.5 font-sans text-small text-t1 outline-none" style={{ border:`1px solid ${K.g700}` }}/>
+                <input value={company} onChange={e=>setCompany(e.target.value)} placeholder="Acme Corp" className="w-full bg-g800 rounded-sm px-3.5 py-2.5 font-sans text-small text-t1 outline-none" style={{ border:`1px solid ${K.control}` }}/>
               </div>
               {name && <div className="px-4 py-3 bg-g850 rounded-sm mb-4 font-[Georgia,serif] text-h3 text-t2" style={{ borderLeft:`3px solid ${K.teal}` }}>{name}</div>}
               <Button size="lg" disabled={!name.trim()||!company.trim()||!role.trim()} onClick={() => setSigned(true)}>

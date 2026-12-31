@@ -136,7 +136,7 @@ export default function OAuthCallbackPage() {
               style={{
                 width: 32,
                 height: 32,
-                border: `3px solid ${K.g700}`,
+                border: `3px solid ${K.control}`,
                 borderTopColor: K.blue,
                 borderRadius: "50%",
                 animation: "spin 0.8s linear infinite",
@@ -211,7 +211,7 @@ export default function OAuthCallbackPage() {
                 fontWeight: 600,
                 color: K.t1,
                 background: K.g850,
-                border: `1px solid ${K.g700}`,
+                border: `1px solid ${K.control}`,
                 borderRadius: 4,
                 textDecoration: "none",
                 transition: "background 0.15s",

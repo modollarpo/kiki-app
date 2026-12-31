@@ -85,7 +85,7 @@ export default function SignupPage() {
                     type="button"
                     onClick={() => { window.location.href = p.href; }}
                     className="flex-1 px-2 py-2 rounded-sm font-sans text-caption text-t2 cursor-pointer text-center transition-all duration-150"
-                    style={{ background: K.g850, border: `1px solid ${K.g700}` }}
+                    style={{ background: K.g850, border: `1px solid ${K.control}` }}
                   >
                     Continue with <span style={{ color: p.c }}>{p.l}</span>
                   </button>

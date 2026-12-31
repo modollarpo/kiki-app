@@ -98,11 +98,11 @@ export default function ContractsPage() {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 mb-7 bg-g850 rounded-kdls p-1 w-fit">
+        <div className="flex gap-1 mb-7 bg-g850 rounded-kdls p-1 w-fit border border-control">
           {(["docs","processors"] as const).map(t => (
             <button key={t} onClick={() => setTab(t)}
               className="px-[18px] py-[7px] font-mono text-caption font-semibold tracking-[0.08em] rounded-kdls border-none uppercase cursor-pointer"
-              style={{ background: tab === t ? K.g700 : "transparent", color: tab === t ? K.t1 : K.t3 }}>
+              style={{ background: tab === t ? K.blue : "transparent", color: tab === t ? "#FFFFFF" : K.t3 }}>
               {t === "docs" ? "Documents" : "Sub-Processors"}
             </button>
           ))}

@@ -129,7 +129,7 @@ export default function ConsentPage() {
           <h2 className="font-mono font-bold text-lead text-t1 mb-4">Cookie Categories</h2>
           <div className="flex flex-col gap-3">
             {COOKIE_CATEGORIES.map((cat) => (
-              <div key={cat.id} className="p-5 bg-g900 rounded-sm cursor-pointer transition-colors duration-200" style={{ border: `1px solid ${activeCategory === cat.id ? cat.color + "60" : K.g800}` }}
+              <div key={cat.id} className="p-5 bg-g900 rounded-sm cursor-pointer transition-colors duration-200" style={{ border: `1px solid ${activeCategory === cat.id ? cat.color : K.control}` }}
                 onClick={() => setActiveCategory(activeCategory === cat.id ? null : cat.id)}>
                 <div className="flex items-center justify-between" style={{ marginBottom: activeCategory === cat.id ? 12 : 0 }}>
                   <div className="flex items-center gap-2.5">
@@ -147,7 +147,7 @@ export default function ConsentPage() {
                         onClick={() => handleToggle(cat.id)}
                         className="w-[44px] h-6 rounded-xl border-none cursor-pointer relative transition-colors duration-200 p-0"
                         style={{
-                          background: consent?.[cat.id] ? K.blue : K.g700,
+                          background: consent?.[cat.id] ? K.blue : K.control,
                         }}
                       >
                         <div className="w-5 h-5 rounded-full bg-white absolute top-0.5 transition-[left] duration-200" style={{

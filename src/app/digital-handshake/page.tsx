@@ -55,11 +55,11 @@ export default function DigitalHandshakePage() {
                 </div>
                 <div className="mb-3">
                   <p className="font-mono text-caption tracking-[0.08em] text-t3 mb-1.5">YOUR FULL LEGAL NAME</p>
-                  <input value={signature} onChange={e => setSignature(e.target.value)} placeholder="e.g. Sarah Chen" style={{ width:"100%", background:K.g800, border:`1px solid ${K.g700}`, borderRadius:2, padding:"11px 14px", fontFamily:"Inter,sans-serif", fontSize: "var(--fs-body)", color:K.t1, outline:"none" }}/>
+                  <input value={signature} onChange={e => setSignature(e.target.value)} placeholder="e.g. Sarah Chen" style={{ width:"100%", background:K.g800, border:`1px solid ${K.control}`, borderRadius:2, padding:"11px 14px", fontFamily:"Inter,sans-serif", fontSize: "var(--fs-body)", color:K.t1, outline:"none" }}/>
                 </div>
                 <div className="mb-4.5">
                   <p className="font-mono text-caption tracking-[0.08em] text-t3 mb-1.5">YOUR TITLE / ROLE</p>
-                  <input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Chief Marketing Officer" style={{ width:"100%", background:K.g800, border:`1px solid ${K.g700}`, borderRadius:2, padding:"11px 14px", fontFamily:"Inter,sans-serif", fontSize: "var(--fs-body)", color:K.t1, outline:"none" }}/>
+                  <input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Chief Marketing Officer" style={{ width:"100%", background:K.g800, border:`1px solid ${K.control}`, borderRadius:2, padding:"11px 14px", fontFamily:"Inter,sans-serif", fontSize: "var(--fs-body)", color:K.t1, outline:"none" }}/>
                 </div>
                 {signature.trim() && (
                   <div className="p-3.5 bg-g850 rounded-sm mb-4 font-[Georgia,serif] text-h3 text-t2 tracking-[0.02em]" style={{ borderLeft:`3px solid ${K.blue}` }}>{signature}</div>
@@ -99,7 +99,7 @@ export default function DigitalHandshakePage() {
         {/* Documents */}
         <div className="flex flex-col gap-2.5">
           {docs.map(doc => (
-            <div key={doc.id} className="px-5 py-4 bg-g900 rounded-sm flex items-center justify-between flex-wrap gap-4" style={{ border:`1px solid ${doc.signed?K.mint+"30":doc.required?K.warn+"20":K.g800}`, borderLeft:`3px solid ${doc.signed?K.mint:doc.required?K.warn:K.g700}` }}>
+            <div key={doc.id} className="px-5 py-4 bg-g900 rounded-sm flex items-center justify-between flex-wrap gap-4" style={{ border:`1px solid ${doc.signed?K.mint+"30":doc.required?K.warn+"20":K.g800}`, borderLeft:`3px solid ${doc.signed?K.mint:doc.required?K.warn:K.control}` }}>
               <div className="flex-1 min-w-[200px]">
                 <div className="flex items-center gap-2 mb-[5px] flex-wrap">
                   <p className="font-mono font-bold text-small text-t1">{doc.title}</p>

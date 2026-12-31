@@ -12,7 +12,7 @@ export default function NotFound() {
         <p className="font-sans text-lead text-t3 leading-[1.7] mb-8">The page you&apos;re looking for doesn&apos;t exist or you don&apos;t have permission to view it.</p>
         <div className="flex gap-3 justify-center flex-wrap">
           <Link href="/" className="inline-flex items-center gap-1.5 px-[22px] py-[10px] bg-kblue text-white font-sans text-caption font-semibold tracking-[0.04em] rounded-kdls no-underline transition-colors">← Home</Link>
-          <Link href="/dashboard" className="inline-flex items-center gap-1.5 px-[22px] py-[10px] bg-g800 text-t2 font-sans text-caption font-semibold tracking-[0.04em] rounded-kdls no-underline" style={{ border: `1px solid ${K.g700}` }}>Dashboard →</Link>
+          <Link href="/dashboard" className="inline-flex items-center gap-1.5 px-[22px] py-[10px] bg-g800 text-t2 font-sans text-caption font-semibold tracking-[0.04em] rounded-kdls no-underline" style={{ border: `1px solid ${K.control}` }}>Dashboard →</Link>
         </div>
       </div>
     </div>

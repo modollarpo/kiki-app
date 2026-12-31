@@ -226,7 +226,7 @@ export default function SyncBrainPage() {
                     className="max-w-[80%] p-3 px-4 rounded-sm"
                     style={{
                       background: m.role === "user" ? K.blueD : K.g850,
-                      border: `1px solid ${m.role === "user" ? K.blue + "40" : K.g700}`,
+                      border: `1px solid ${m.role === "user" ? K.blue + "40" : K.control}`,
                     }}
                   >
                     <p className="font-sans text-small leading-relaxed whitespace-pre-wrap" style={{ color: m.role === "user" ? K.blue4 : K.t2 }}>{m.content}</p>
@@ -242,7 +242,7 @@ export default function SyncBrainPage() {
                           <button
                             onClick={() => { setTargetLang("es"); setLangOpen(prev => !prev); }}
                             className="font-mono text-caption px-2 py-0.5 rounded-sm cursor-pointer whitespace-nowrap"
-                            style={{ background: K.g800, border: `1px solid ${K.g700}`, color: K.t3 }}
+                            style={{ background: K.g800, border: `1px solid ${K.control}`, color: K.t3 }}
                             title="Translate"
                           >
                             {translatingIndex === i ? "..." : "🌐"}
@@ -250,7 +250,7 @@ export default function SyncBrainPage() {
                           {langOpen && (
                             <div
                               className="absolute bottom-full left-0 mb-1 z-50 rounded-sm overflow-hidden"
-                              style={{ background: K.g850, border: `1px solid ${K.g700}` }}
+                              style={{ background: K.g850, border: `1px solid ${K.control}` }}
                             >
                               {LANGUAGES.map(l => (
                                 <button
@@ -270,7 +270,7 @@ export default function SyncBrainPage() {
                       )}
                     </div>
                     {translations[i] && (
-                      <div className="mt-1.5 pt-1.5" style={{ borderTop: `1px solid ${K.g700}40` }}>
+                      <div className="mt-1.5 pt-1.5" style={{ borderTop: `1px solid ${K.control}40` }}>
                         <p className="font-sans text-caption italic" style={{ color: K.t3 }}>{translations[i]}</p>
                       </div>
                     )}
@@ -291,7 +291,7 @@ export default function SyncBrainPage() {
               {quickPrompts.map(s => (
                 <button key={s} onClick={() => setInput(s)}
                   className="font-mono text-caption px-3 py-[5px] rounded-full flex-shrink-0 whitespace-nowrap cursor-pointer"
-                  style={{ background: K.g850, border: `1px solid ${K.g700}`, color: K.t3 }}>
+                  style={{ background: K.g850, border: `1px solid ${K.control}`, color: K.t3 }}>
                   {s}
                 </button>
               ))}
@@ -305,7 +305,7 @@ export default function SyncBrainPage() {
                 onKeyDown={e => e.key === "Enter" && send()}
                 placeholder="Ask SyncBrain anything..."
                 className="flex-1 font-sans text-small px-4 py-[11px] rounded-sm outline-none"
-                style={{ background: K.g800, border: `1px solid ${K.g700}`, color: K.t1 }}
+                style={{ background: K.g800, border: `1px solid ${K.control}`, color: K.t1 }}
               />
               <button
                 onClick={toggleRecording}
@@ -313,7 +313,7 @@ export default function SyncBrainPage() {
                 className="font-mono text-caption px-3 py-[11px] rounded-sm cursor-pointer whitespace-nowrap"
                 style={{
                   background: recording ? K.danger : K.g850,
-                  border: recording ? `1px solid ${K.danger}80` : `1px solid ${K.g700}`,
+                  border: recording ? `1px solid ${K.danger}` : `1px solid ${K.control}`,
                   color: recording ? "white" : K.t3,
                   minWidth: 44,
                 }}

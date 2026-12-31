@@ -128,11 +128,11 @@ export default function BillingPage() {
             <h1 className="font-mono font-bold text-lg text-t1 tracking-tight mb-1">Billing & Plans</h1>
             <p className="font-mono text-caption text-t3">Current plan · Usage meters · Invoice history</p>
           </div>
-          <div className="flex gap-1 p-[3px] rounded-sm bg-g900 border border-g800">
+          <div className="flex gap-1 p-[3px] rounded-sm bg-g900 border border-control">
             {(["overview", "invoices"] as const).map(t => (
               <button key={t} onClick={() => setTab(t)}
                 className="font-mono text-caption font-semibold tracking-widest px-3.5 py-[5px] rounded-sm cursor-pointer"
-                style={{ color: tab === t ? K.t1 : K.t4, background: tab === t ? K.g800 : "transparent", border: "none" }}>
+                style={{ color: tab === t ? "#FFFFFF" : K.t4, background: tab === t ? K.blue : "transparent", border: "none" }}>
                 {t.toUpperCase()}
               </button>
             ))}

@@ -214,7 +214,7 @@ export default function AgentsPage() {
             )}
             <p className="font-mono text-caption text-t4 mt-4">{guardrails.length} guardrail{guardrails.length === 1 ? "" : "s"} active · {running.length}/{visibleAgents.length} agents running</p>
 
-            <div className="mt-4 p-[14px] bg-g850 rounded-kdls border border-g700">
+            <div className="mt-4 p-[14px] bg-g850 rounded-kdls border border-control">
               <h4 className="font-mono text-caption font-bold text-t1 mb-2">Agent Config (Azure OpenAI)</h4>
               {[
                 { k: "Primary Model", v: "GPT-4o-mini" },

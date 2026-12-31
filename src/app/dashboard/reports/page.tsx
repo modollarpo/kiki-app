@@ -133,11 +133,11 @@ export default function ReportsPage() {
             <p className="font-mono text-caption text-t3">Recent exports · Report builder</p>
           </div>
           <div className="flex gap-2">
-            <div className="flex gap-1 p-[3px] rounded-sm" style={{ background: K.g900, border: `1px solid ${K.g800}` }}>
+            <div className="flex gap-1 p-[3px] rounded-sm" style={{ background: K.g900, border: `1px solid ${K.control}` }}>
               {(["exports", "templates"] as const).map(t => (
                 <button key={t} onClick={() => setTab(t)}
                   className="font-mono text-caption font-semibold tracking-widest px-3.5 py-[5px] rounded-sm cursor-pointer uppercase"
-                  style={{ color: tab === t ? K.t1 : K.t4, background: tab === t ? K.g800 : "transparent", border: "none" }}>
+                  style={{ color: tab === t ? "#FFFFFF" : K.t4, background: tab === t ? K.blue : "transparent", border: "none" }}>
                   {t}
                 </button>
               ))}
@@ -158,7 +158,7 @@ export default function ReportsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div>
                 <label htmlFor="report-type" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">REPORT</label>
-                <select id="report-type" value={builderType} onChange={e => setBuilderType(e.target.value as ReportType)} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                <select id="report-type" value={builderType} onChange={e => setBuilderType(e.target.value as ReportType)} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                   {templates.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
                   <option value="usage_summary">Usage Summary</option>
                   <option value="custom">Custom (all campaigns)</option>
@@ -166,7 +166,7 @@ export default function ReportsPage() {
               </div>
               <div>
                 <label htmlFor="report-format" className="block font-mono text-caption tracking-widest text-t4 mb-1.5">FORMAT</label>
-                <select id="report-format" value={builderFormat} onChange={e => setBuilderFormat(e.target.value === "json" ? "json" : "csv")} className="w-full bg-g850 border border-g700 rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
+                <select id="report-format" value={builderFormat} onChange={e => setBuilderFormat(e.target.value === "json" ? "json" : "csv")} className="w-full bg-g850 border border-control rounded-kdls px-3 py-[10px] font-mono text-caption text-t1 outline-none focus:border-kblue">
                   <option value="csv">CSV</option>
                   <option value="json">JSON</option>
                 </select>
