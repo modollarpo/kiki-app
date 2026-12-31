@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { MarketingLayout } from "@/components/layout/MarketingLayout";
-import { K } from "@/lib/kdls";
+import { K, textSafe } from "@/lib/kdls";
 import { Badge, Button } from "@/components/ui";
 import { FEATURES } from "@/lib/feature-data";
 
@@ -38,11 +38,11 @@ export default function FeaturesPage() {
                         <Badge color={f.color}>{f.label.toUpperCase()}</Badge>
                         {i === 1 && <span className="font-sans text-caption tracking-[0.05em] px-2 py-0.5 rounded-sm" style={{ background: `${K.mint}15`, color: K.tMint }}>HOT</span>}
                       </div>
-                      <h3 className="font-semibold text-lead text-t1 mb-2 leading-snug">{f.tagline}</h3>
+                      <h2 className="font-semibold text-lead text-t1 mb-2 leading-snug">{f.tagline}</h2>
                       <p className="font-sans text-small text-t3 leading-[1.7] mb-4">{f.desc}</p>
                       <div className="flex items-center gap-4 mb-4">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-sans text-h4 font-bold" style={{ color: f.color }}>{f.stat}</span>
+                          <span className="font-sans text-h4 font-bold" style={{ color: textSafe(f.color) }}>{f.stat}</span>
                           <span className="font-sans text-caption text-t4 max-w-[80px]">{f.statLabel}</span>
                         </div>
                         <div className="w-px h-6" style={{ background: K.g700 }} />

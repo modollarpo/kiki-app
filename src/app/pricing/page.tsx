@@ -34,7 +34,7 @@ export default function PricingPage() {
           <div className="inline-flex gap-1 rounded-lg p-1" style={{ background: K.g900, border: `1px solid ${K.control}` }}>
             {(["monthly", "annual"] as const).map(b => (
               <button key={b} onClick={() => setBilling(b)} className="px-4 py-2 font-sans text-caption font-medium rounded-md border-none cursor-pointer" style={{ background: billing === b ? K.blue : "transparent", color: billing === b ? "#FFFFFF" : K.t3 }}>
-                {b.charAt(0).toUpperCase() + b.slice(1)}{b === "annual" && <span className="text-kmint ml-1.5 text-caption">SAVE 20%</span>}
+                {b.charAt(0).toUpperCase() + b.slice(1)}{b === "annual" && <span className="ml-1.5 text-caption">SAVE 20%</span>}
               </button>
             ))}
           </div>

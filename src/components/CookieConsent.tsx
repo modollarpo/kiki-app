@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, createContext, useContext, useCallback, type ReactNode } from "react";
+import { K } from "@/lib/kdls";
 
 interface CookieConsent {
   necessary: true;
@@ -135,22 +136,22 @@ function CookieConsentBannerInner({ showBanner }: { showBanner: boolean }) {
   if (!showBanner) return null;
 
   return (
-    <div className="cookie-consent-overlay" style={{
+    <div className="cookie-consent-overlay" role="region" aria-label="Cookie consent" style={{
       position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 9999, padding: "16px",
     }}>
       <div style={{
-        maxWidth: 640, margin: "0 auto", background: "#1A1A2E",
-        border: "1px solid #2A2A4A", borderRadius: 12,
+        maxWidth: 640, margin: "0 auto", background: K.g900,
+        border: `1px solid ${K.control}`, borderRadius: 12,
         boxShadow: "0 -4px 30px rgba(0,0,0,0.5)", padding: "20px 24px",
       }}>
-        <h3 style={{ color: "#F0F0FF", fontSize: "var(--fs-body)", fontWeight: 600, marginBottom: 8, marginTop: 0 }}>
+        <h3 style={{ color: K.t1, fontSize: "var(--fs-body)", fontWeight: 600, marginBottom: 8, marginTop: 0 }}>
           We value your privacy
         </h3>
-        <p style={{ color: "#8888AA", fontSize: "var(--fs-small)", lineHeight: 1.6, margin: 0 }}>
+        <p style={{ color: K.t3, fontSize: "var(--fs-small)", lineHeight: 1.6, margin: 0 }}>
           We use cookies to enhance your experience, analyze site traffic, and personalize content.
           You can manage your preferences or accept all cookies.{" "}
-          <a href="/privacy" style={{ color: "#5C9EFF", textDecoration: "underline" }}>Privacy Policy</a>
-          {" "}<a href="/privacy/consent" style={{ color: "#5C9EFF", textDecoration: "underline" }}>Cookie Settings</a>
+          <a href="/privacy" style={{ color: K.tBlue, textDecoration: "underline" }}>Privacy Policy</a>
+          {" "}<a href="/privacy/consent" style={{ color: K.tBlue, textDecoration: "underline" }}>Cookie Settings</a>
         </p>
 
         <button
