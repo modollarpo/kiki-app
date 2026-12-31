@@ -360,7 +360,7 @@ export default function SyncBrainPage() {
               const types = stats?.agentTypes ?? [];
               const total = types.reduce((s, a) => s + a.count, 0);
               if (total === 0) {
-                return <p className="font-mono text-caption text-t3">No agents configured</p>;
+                return <p className="font-mono text-caption text-t3 text-center">No agents configured</p>;
               }
               return types.map(a => {
                 const pct = Math.round((a.count / total) * 100);
@@ -403,7 +403,7 @@ export default function SyncBrainPage() {
               "Anomaly detection and alerting",
               "Creative performance scoring",
             ].map((cap, i) => (
-              <div key={i} className="flex items-center gap-2 py-1.5">
+              <div key={i} className="flex items-center justify-center gap-2 py-1.5">
                 <span className="text-t4 text-caption">•</span>
                 <span className="font-mono text-caption text-t2">{cap}</span>
               </div>
