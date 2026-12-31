@@ -115,14 +115,14 @@ export default function LoginPage() {
         <div className="inline-block cursor-pointer" onClick={() => router.push("/")}>
           <Image src="/images/kiki.png" alt="KIKI" width={44} height={44} className="block rounded-sm mx-auto mb-3" style={{ margin:3 }} />
         </div>
-        <p className="font-mono font-bold text-h4 text-t1">KIKI<span className="text-kblue">.</span>Agent</p>
-        <p className="font-mono text-caption tracking-[0.14em] text-t3 mt-1">AUTONOMOUS LTV CAMPAIGN PLATFORM</p>
+        <p className="font-semibold text-h4 text-t1">KIKI<span className="text-kblue">.</span>Agent</p>
+        <p className="font-sans text-caption tracking-[0.05em] text-t3 mt-1">AUTONOMOUS LTV CAMPAIGN PLATFORM</p>
       </div>
 
       <div className="relative flex gap-1 mb-6 p-1 rounded-sm bg-g850">
         {tabList.map(s => (
           <button key={s} onClick={() => { setScreen(s); setErrors({}); }}
-            className="px-3.5 py-[5px] font-mono text-caption font-semibold tracking-[0.06em] rounded-sm border-none uppercase cursor-pointer"
+            className="px-3.5 py-[5px] font-sans text-caption font-semibold tracking-[0.06em] rounded-sm border-none uppercase cursor-pointer"
             style={{ background:screen===s?K.g700:"transparent", color:screen===s?K.t1:K.t3 }}>
             {s === "sso" ? "SSO" : s}
           </button>
@@ -137,15 +137,15 @@ export default function LoginPage() {
 
             {authError && (
               <div className="px-3.5 py-2.5 rounded-sm mb-4" style={{ background:K.dangerT, border:`1px solid ${K.danger}40` }}>
-                <p className="font-mono text-caption text-kdanger">{authError}</p>
+                <p className="font-sans text-caption text-kdanger">{authError}</p>
               </div>
             )}
 
             <Input label="Work Email" type="email" placeholder="you@company.com" value={email} onChange={v => { setEmail(v); setErrors(e => ({...e, email: undefined})); }} error={errors.email} style={{ marginBottom:12 }} />
             <div className="mb-1.5">
               <div className="flex items-center justify-between mb-1.5">
-                <p className="font-mono text-caption tracking-widest text-t3 uppercase">Password</p>
-                <button onClick={() => setScreen("forgot")} className="font-mono text-caption bg-transparent border-none cursor-pointer" style={{ color: K.tBlue }}>Forgot?</button>
+                <p className="font-sans text-caption tracking-[0.06em] text-t3 uppercase">Password</p>
+                <button onClick={() => setScreen("forgot")} className="font-sans text-caption bg-transparent border-none cursor-pointer" style={{ color: K.tBlue }}>Forgot?</button>
               </div>
               <Input type="password" placeholder="••••••••" value={password} onChange={v => { setPassword(v); setErrors(e => ({...e, password: undefined})); }} error={errors.password} suffix="👁" />
             </div>
@@ -158,7 +158,7 @@ export default function LoginPage() {
                   onChange={v => { setMfaCode(v); setErrors(e => ({ ...e, mfaCode: undefined })); }}
                   error={errors.mfaCode}
                 />
-                <p className="font-mono text-caption text-t3 mt-1">Open your authenticator app and enter the 6-digit code.</p>
+                <p className="font-sans text-caption text-t3 mt-1">Open your authenticator app and enter the 6-digit code.</p>
               </div>
             )}
             <div className="flex items-center gap-2 mb-5 mt-2 cursor-pointer" onClick={() => setKeepSignedIn(!keepSignedIn)}>
@@ -175,7 +175,7 @@ export default function LoginPage() {
             {ssoTab && (
               <Button full variant="secondary" size="md" onClick={() => setScreen("sso")} icon={<span>⬡</span>}>Sign in with SSO</Button>
             )}
-            <p className="font-mono text-caption text-t4 text-center mt-4">
+            <p className="font-sans text-caption text-t4 text-center mt-4">
               No account?{" "}
               <span style={{ color: K.tBlue, cursor:"pointer" }} onClick={() => router.push("/auth/signup")}>Create account →</span>
             </p>
@@ -199,7 +199,7 @@ export default function LoginPage() {
                 <p className="font-sans text-small text-t3 mb-[22px] leading-[1.5]">Enter your work email and we&apos;ll send a secure reset link.</p>
                 <Input label="Work Email" type="email" placeholder="you@company.com" value={email} onChange={v => { setEmail(v); setErrors({}); }} error={errors.email} style={{ marginBottom:16 }} />
                 <Button full size="lg" onClick={handleForgotPassword}>Send Reset Link →</Button>
-                <p className="font-mono text-caption text-t4 text-center mt-3.5">
+                <p className="font-sans text-caption text-t4 text-center mt-3.5">
                   <span style={{ color: K.tBlue, cursor:"pointer" }} onClick={() => setScreen("login")}>← Back to sign in</span>
                 </p>
               </>
@@ -216,23 +216,23 @@ export default function LoginPage() {
             <div className="flex gap-2.5">
               {ssoProviders.map(p => (
                 <button key={p.id} onClick={() => handleProviderLogin(p.label)}
-                  className="flex-1 px-2 py-2 rounded-sm font-mono text-caption text-t2 cursor-pointer text-center transition-all duration-150"
+                  className="flex-1 px-2 py-2 rounded-sm font-sans text-caption text-t2 cursor-pointer text-center transition-all duration-150"
                   style={{ background:K.g850, border:`1px solid ${K.g700}` }}
                   onMouseEnter={e => { e.currentTarget.style.background = K.g800; e.currentTarget.style.borderColor = K.g600; }}
                   onMouseLeave={e => { e.currentTarget.style.background = K.g850; e.currentTarget.style.borderColor = K.g700; }}>
-                  <div className="w-6 h-6 rounded-full mx-auto mb-[5px] flex items-center justify-center font-mono font-bold text-caption" style={{ background:`${p.color}18`, color:p.color }}>{p.label[0]}</div>
+                  <div className="w-6 h-6 rounded-full mx-auto mb-[5px] flex items-center justify-center font-semibold text-caption" style={{ background:`${p.color}18`, color:p.color }}>{p.label[0]}</div>
                   {p.label}
                 </button>
               ))}
             </div>
-            <p className="font-mono text-caption text-t4 text-center mt-3.5">
+            <p className="font-sans text-caption text-t4 text-center mt-3.5">
               <span style={{ color: K.tBlue, cursor:"pointer" }} onClick={() => setScreen("login")}>← Use email instead</span>
             </p>
           </Card>
         </div>
       )}
 
-      <p className="relative mt-8 font-mono text-caption tracking-widest text-t3">
+      <p className="relative mt-8 font-sans text-caption tracking-[0.06em] text-t3">
         BY SIGNING IN YOU AGREE TO OUR{" "}
         <span style={{ color:K.t3, cursor:"pointer" }} onClick={() => router.push("/terms")}>TERMS OF SERVICE</span>
         {" & "}

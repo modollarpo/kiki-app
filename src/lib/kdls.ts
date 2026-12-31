@@ -59,10 +59,10 @@ export const textSafe = (c: string): string =>
 
 // Static brand colors (don't change with theme — used for badges, charts)
 export const BRAND_COLORS = {
-  blue: "#005CFF", blue4: "#3380FF", mint: "#31F3C3", mint4: "#5AF5D0",
-  gold: "#F0A500", oaas: "#7B2FFF", teal: "#00B8CC", green: "#00CC66",
-  danger: "#FF3B3B", warn: "#F5A623", pos: "#00D084", pink: "#FF4D9D",
-  crm: "#FF6A1A", indigo: "#4040CF",
+  blue: "#2563EB", blue4: "#3B82F6", mint: "#10B981", mint4: "#34D399",
+  gold: "#F59E0B", oaas: "#8B5CF6", teal: "#14B8A6", green: "#22C55E",
+  danger: "#EF4444", warn: "#F59E0B", pos: "#22C55E", pink: "#EC4899",
+  crm: "#F97316", indigo: "#6366F1",
 } as const;
 
 // Service accent colors map
@@ -81,11 +81,11 @@ export const PLATFORM_COLORS: Record<string, string> = {
 
 // Glow shadows (theme-aware)
 export const GLOWS = {
-  blue:   "0 0 20px rgba(0,92,255,0.35)",
-  mint:   "0 0 20px rgba(49,243,195,0.30)",
-  gold:   "0 0 20px rgba(240,165,0,0.30)",
-  oaas:   "0 0 20px rgba(123,47,255,0.30)",
-  danger: "0 0 20px rgba(255,59,59,0.35)",
+  blue:   "0 8px 24px rgba(0,0,0,0.35)",
+  mint:   "0 8px 24px rgba(0,0,0,0.35)",
+  gold:   "0 8px 24px rgba(0,0,0,0.35)",
+  oaas:   "0 8px 24px rgba(0,0,0,0.35)",
+  danger: "0 8px 24px rgba(0,0,0,0.35)",
 } as const;
 
 // cn utility (className merger)

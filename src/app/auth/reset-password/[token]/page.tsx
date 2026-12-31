@@ -41,7 +41,7 @@ export default function ResetPasswordPage() {
         <div className="inline-block cursor-pointer" onClick={() => router.push("/")}>
           <Image src="/images/kiki.png" alt="KIKI" width={44} height={44} className="block mx-auto mb-3" style={{ margin: 3 }} />
         </div>
-        <p className="font-mono font-bold text-h4 text-t1">KIKI<span className="text-kblue">.</span>Agent</p>
+        <p className="font-semibold text-h4 text-t1">KIKI<span className="text-kblue">.</span>Agent</p>
       </div>
       <div className="relative w-full max-w-[380px]">
         <Card accent={K.blue}>
@@ -58,13 +58,13 @@ export default function ResetPasswordPage() {
               <p className="font-sans text-small text-t3 mb-[22px]">Must be at least 8 characters.</p>
               {error && (
                 <div className="px-3.5 py-2.5 rounded-sm mb-4" style={{ background: `${K.danger}20`, border: `1px solid ${K.danger}40` }}>
-                  <p className="font-mono text-caption" style={{ color: K.tDanger }}>{error}</p>
+                  <p className="font-sans text-caption" style={{ color: K.tDanger }}>{error}</p>
                 </div>
               )}
               <Input label="New Password" type="password" placeholder="••••••••" value={password} onChange={setPassword} style={{ marginBottom: 12 }} />
               <Input label="Confirm Password" type="password" placeholder="••••••••" value={confirmPassword} onChange={setConfirmPassword} style={{ marginBottom: 16 }} />
               <Button full size="lg" loading={loading} onClick={handleReset}>Reset Password →</Button>
-              <p className="font-mono text-caption text-t4 text-center mt-3.5">
+              <p className="font-sans text-caption text-t4 text-center mt-3.5">
                 <span style={{ color: K.tBlue, cursor: "pointer" }} onClick={() => router.push("/auth/login")}>← Back to sign in</span>
               </p>
             </>

@@ -18,17 +18,17 @@ export function Button({
 }) {
   const [hov, setHov] = useState(false);
   const bgMap: Record<BtnVariant, string> = {
-    primary:   hov ? K.blue : K.blue,
-    secondary: hov ? K.g800 : K.g750,
-    ghost:     "transparent",
-    danger:    hov ? K.danger : K.danger,
+    primary:   hov ? K.blue4 : K.blue,
+    secondary: hov ? K.g800 : K.g850,
+    ghost:     hov ? K.g800 : "transparent",
+    danger:    hov ? "#DC2626" : K.danger,
     mint:      hov ? K.mint4 : K.mint,
     violet:    hov ? K.oaas : K.oaas,
-    gold:      K.goldD,
-    teal:      K.tealD,
+    gold:      hov ? `${K.gold}22` : `${K.gold}14`,
+    teal:      hov ? `${K.teal}22` : `${K.teal}14`,
   };
   const colorMap: Record<BtnVariant, string> = {
-    primary: "white", secondary: K.t2, ghost: hov ? K.t2 : K.t3,
+    primary: "white", secondary: K.t1, ghost: K.t2,
     danger: "white", mint: "#04140E", violet: "white", gold: K.tGold, teal: K.tTeal,
   };
   const borderMap: Record<BtnVariant, string> = {
@@ -36,15 +36,13 @@ export function Button({
     danger: "transparent", mint: "transparent", violet: "transparent",
     gold: `${K.gold}40`, teal: `${K.teal}40`,
   };
-  const glowMap: Record<BtnVariant, string | undefined> = {
-    primary: K.blue, secondary: undefined, ghost: undefined,
-    danger: K.danger, mint: K.mint, violet: K.oaas, gold: undefined, teal: undefined,
-  };
   const padMap: Record<BtnSize, string> = {
-    xs: "8px 12px", sm: "7px 14px", md: "10px 18px", lg: "12px 24px", xl: "14px 32px",
+    xs: "6px 10px", sm: "8px 14px", md: "9px 16px", lg: "10px 20px", xl: "11px 24px",
   };
-  const fsMap: Record<BtnSize, number> = { xs: 10, sm: 11, md: 12, lg: 13, xl: 14 };
-  const glow = glowMap[variant];
+  const fsMap: Record<BtnSize, string> = {
+    xs: "var(--fs-caption)", sm: "var(--fs-caption)", md: "var(--fs-small)",
+    lg: "var(--fs-body)", xl: "var(--fs-body)",
+  };
 
   return (
     <button
@@ -57,25 +55,21 @@ export function Button({
       aria-busy={loading || undefined}
       aria-disabled={disabled || loading || undefined}
       style={{
-        display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44,
+        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 44,
         padding: padMap[size], background: bgMap[variant], color: colorMap[variant],
-        border: `1px solid ${borderMap[variant]}`, borderRadius: 2,
-        fontFamily: K.mono, fontSize: fsMap[size], fontWeight: 600,
-        letterSpacing: "0.04em", transition: "all 0.15s",
-        opacity: disabled || loading ? 0.38 : 1,
-        width: full ? "100%" : undefined, justifyContent: full ? "center" : undefined,
-        boxShadow: hov && glow ? `0 0 20px ${glow}30` : undefined,
+        border: `1px solid ${borderMap[variant]}`, borderRadius: "var(--r-md)",
+        fontFamily: K.sans, fontSize: fsMap[size], fontWeight: 600,
+        letterSpacing: "-0.005em", lineHeight: 1.2, transition: "background 0.15s, border-color 0.15s, color 0.15s",
+        opacity: disabled || loading ? 0.45 : 1,
+        width: full ? "100%" : undefined,
         cursor: disabled || loading ? "not-allowed" : "pointer",
-        position: "relative", overflow: "hidden", ...style,
+        whiteSpace: "nowrap", ...style,
       }}
     >
       {loading ? (
         <span style={{ width: 12, height: 12, border: `2px solid ${colorMap[variant]}30`, borderTopColor: colorMap[variant], borderRadius: "50%", display: "inline-block", animation: "kdls-spin 1s linear infinite" }} />
       ) : icon}
       {children}
-      {hov && !disabled && (
-        <span style={{ position: "absolute", top: 0, left: "-100%", width: "60%", height: "100%", background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent)", animation: "kdls-beam 0.5s ease-out" }} />
-      )}
     </button>
   );
 }
@@ -86,10 +80,12 @@ export function Badge({ children, color = K.blue, dot, pulse, style, className =
 } & React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span className={className} {...rest} style={{
-      display: "inline-flex", alignItems: "center", gap: 4,
-      padding: "2px 7px", background: `${color}14`, color: textSafe(color),
-      fontFamily: K.mono, fontSize: "var(--fs-micro)", fontWeight: 700,
-      letterSpacing: "0.08em", borderRadius: 2, flexShrink: 0,
+      display: "inline-flex", alignItems: "center", gap: 5,
+      padding: "2px 8px", background: `${color}18`, color: textSafe(color),
+      border: `1px solid ${color}2E`,
+      fontFamily: K.sans, fontSize: "var(--fs-micro)", fontWeight: 600,
+      letterSpacing: "0.02em", borderRadius: "var(--r-sm)", flexShrink: 0,
+      lineHeight: 1.5,
       ...style,
     }}>
       {dot && <span className={pulse ? "animate-kdls-pulse" : ""} style={{ width: 5, height: 5, borderRadius: "50%", background: color, display: "inline-block" }} />}
@@ -136,15 +132,15 @@ export function Card({ children, accent, glow, padding = 20, hover, onClick, sty
       style={{
         background: h ? K.g850 : K.g900,
         border: `1px solid ${h ? K.g700 : K.g800}`,
-        borderRadius: 2, padding,
+        borderRadius: "var(--r-lg)", padding,
         position: "relative", overflow: "hidden",
-        transition: "all 0.15s",
+        transition: "background 0.15s, border-color 0.15s",
         cursor: onClick ? "pointer" : undefined,
-        boxShadow: glow ? `0 0 20px ${glow}25` : undefined,
+        boxShadow: glow ? "0 8px 24px rgba(0,0,0,0.25)" : undefined,
         ...style,
       }}
     >
-      {accent && <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 1, background: `linear-gradient(90deg,transparent,${accent}80,transparent)` }} />}
+      {accent && <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 1, background: `linear-gradient(90deg,transparent,${accent}66,transparent)` }} />}
       {children}
     </div>
   );
@@ -164,15 +160,15 @@ export function Input({ placeholder, prefix, suffix, value, onChange, type = "te
   const hintId = hint && !error ? `${inputId}-hint` : undefined;
   return (
     <div className={className} {...rest} style={style}>
-      {label && <label htmlFor={inputId} style={{ display: "block", fontFamily: K.mono, fontSize: "var(--fs-micro)", letterSpacing: "0.1em", color: K.t3, marginBottom: 6, textTransform: "uppercase" }}>{label}</label>}
+      {label && <label htmlFor={inputId} style={{ display: "block", fontFamily: K.sans, fontSize: "var(--fs-caption)", fontWeight: 500, color: K.t2, marginBottom: 6 }}>{label}</label>}
       <div style={{
         display: "flex", alignItems: "center",
-        background: K.g800, borderRadius: 2,
+        background: K.g850, borderRadius: "var(--r-md)",
         border: `1px solid ${error ? K.danger : focused ? K.blue : K.g700}`,
-        boxShadow: focused && !error ? `0 0 0 2px ${K.blueD}` : undefined,
-        transition: "all 0.15s",
+        boxShadow: focused && !error ? `0 0 0 3px ${K.blue}26` : undefined,
+        transition: "border-color 0.15s, box-shadow 0.15s",
       }}>
-        {prefix && <span style={{ paddingLeft: 12, fontFamily: K.mono, fontSize: "var(--fs-caption)", color: K.t3, flexShrink: 0 }}>{prefix}</span>}
+        {prefix && <span style={{ paddingLeft: 12, fontFamily: K.sans, fontSize: "var(--fs-small)", color: K.t3, flexShrink: 0 }}>{prefix}</span>}
         <input
           id={inputId}
           type={type} placeholder={placeholder} value={value}
@@ -181,15 +177,15 @@ export function Input({ placeholder, prefix, suffix, value, onChange, type = "te
           aria-invalid={error ? true : undefined}
           aria-describedby={errorId ?? hintId}
           style={{
-            flex: 1, padding: "10px 14px", background: "transparent", border: "none", outline: "none",
+            flex: 1, padding: "10px 12px", background: "transparent", border: "none", outline: "none",
             fontFamily: mono ? K.mono : K.sans, fontSize: "var(--fs-small)", color: K.t1,
             letterSpacing: mono ? "-0.01em" : undefined,
           }}
         />
-        {suffix && <span style={{ paddingRight: 12, fontFamily: K.mono, fontSize: "var(--fs-caption)", color: error ? K.danger : focused ? K.blue4 : K.t3, flexShrink: 0 }}>{suffix}</span>}
+        {suffix && <span style={{ paddingRight: 12, fontFamily: K.sans, fontSize: "var(--fs-small)", color: error ? K.danger : focused ? K.blue4 : K.t3, flexShrink: 0 }}>{suffix}</span>}
       </div>
-      {error && <p id={errorId} role="alert" style={{ fontFamily: K.mono, fontSize: "var(--fs-micro)", color: K.tDanger, marginTop: 4 }}>{error}</p>}
-      {hint && !error && <p id={hintId} style={{ fontFamily: K.mono, fontSize: "var(--fs-micro)", color: K.t3, marginTop: 4 }}>{hint}</p>}
+      {error && <p id={errorId} role="alert" style={{ fontFamily: K.sans, fontSize: "var(--fs-caption)", color: K.tDanger, marginTop: 5 }}>{error}</p>}
+      {hint && !error && <p id={hintId} style={{ fontFamily: K.sans, fontSize: "var(--fs-caption)", color: K.t3, marginTop: 5 }}>{hint}</p>}
     </div>
   );
 }

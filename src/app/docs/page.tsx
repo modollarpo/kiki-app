@@ -47,8 +47,8 @@ export default function DocsPage() {
     <MarketingLayout>
       <div className="max-w-[1060px] mx-auto" style={{ background:K.void, padding:"clamp(40px,6vw,80px) clamp(16px,4vw,48px)" }}>
         <div className="text-center mb-14">
-          <p className="font-mono text-micro tracking-[0.18em] text-t4 mb-3.5">DEVELOPER DOCUMENTATION</p>
-          <h1 className="font-mono font-bold text-[clamp(24px,4vw,40px)] text-t1 tracking-[-0.03em] mb-3">KIKI Agent API Reference</h1>
+          <p className="font-sans text-micro tracking-[0.06em] text-t4 mb-3.5">DEVELOPER DOCUMENTATION</p>
+          <h1 className="font-semibold text-[clamp(24px,4vw,40px)] text-t1 tracking-[-0.03em] mb-3">KIKI Agent API Reference</h1>
           <p className="font-sans text-lead text-t3 max-w-[520px] mx-auto mb-7">Everything you need to integrate, extend, and automate the KIKI Agent platform.</p>
           <div className="flex gap-2.5 justify-center flex-wrap">
             <Button size="lg" onClick={() => router.push("/auth/login")}>Get API Key →</Button>
@@ -59,11 +59,11 @@ export default function DocsPage() {
         <div className="rounded-sm mb-10 overflow-hidden" style={{ background:K.g900, border:`1px solid ${K.g800}` }}>
           <div className="px-4 py-2.5 flex items-center gap-2" style={{ background:K.g950, borderBottom:`1px solid ${K.g800}` }}>
             <div className="flex gap-[5px]">
-              {["#FF3B3B","#F5A623","#31F3C3"].map((c,i) => <div key={i} className="w-2.5 h-2.5 rounded-full opacity-70" style={{ background:c }}/>)}
+              {[K.g600, K.g600, K.g600].map((c,i) => <div key={i} className="w-2.5 h-2.5 rounded-full opacity-70" style={{ background:c }}/>)}
             </div>
-            <span className="font-mono text-caption text-t4">Terminal</span>
+            <span className="font-sans text-caption text-t4">Terminal</span>
           </div>
-          <pre className="px-6 py-5 font-mono text-caption text-t2 leading-[1.9] overflow-auto">
+          <pre className="px-6 py-5 font-sans text-caption text-t2 leading-[1.9] overflow-auto">
             <code>{CODE_EXAMPLE}</code>
           </pre>
         </div>
@@ -75,15 +75,14 @@ export default function DocsPage() {
               style={{ border:`1px solid ${K.g800}` }}
               onMouseEnter={e => { (e.currentTarget.style.background=K.g850); (e.currentTarget.style.transform="translateY(-2px)"); }}
               onMouseLeave={e => { (e.currentTarget.style.background=K.g900); (e.currentTarget.style.transform="none"); }}>
-              <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${s.bc}60,transparent)` }}/>
               <div className="flex items-start justify-between mb-3">
                 <span className="text-h3" style={{ color:s.bc }}>{s.icon}</span>
                 <div className="flex gap-1.5 flex-wrap">
                   {s.badge && <Badge color={s.bc}>{s.badge}</Badge>}
-                  <span className="font-mono text-caption text-t4">{s.time}</span>
+                  <span className="font-sans text-caption text-t4">{s.time}</span>
                 </div>
               </div>
-              <p className="font-mono font-bold text-small text-t1 mb-1.5">{s.title}</p>
+              <p className="font-semibold text-small text-t1 mb-1.5">{s.title}</p>
               <p className="font-sans text-caption text-t3 leading-[1.6]">{s.desc}</p>
             </div>
           ))}
@@ -91,7 +90,7 @@ export default function DocsPage() {
 
         <div className="mt-10 p-5 bg-g900 rounded-sm flex items-center justify-between flex-wrap gap-4" style={{ border:`1px solid ${K.g800}` }}>
           <div>
-            <p className="font-mono font-bold text-small text-t1 mb-1">Need help integrating?</p>
+            <p className="font-semibold text-small text-t1 mb-1">Need help integrating?</p>
             <p className="font-sans text-small text-t3">Email <span style={{color: K.tBlue}}>developers@keekii.net</span></p>
           </div>
           <div className="flex gap-2.5">

@@ -69,14 +69,19 @@ const config: Config = {
         display: ["2.5rem", { lineHeight: "1.1", letterSpacing: "-0.025em" }],  // 40px
       },
       borderRadius: {
-        kdls: "2px",
+        kdls: "10px",
+        sm: "6px",
+        DEFAULT: "6px",
+        md: "8px",
+        lg: "10px",
+        xl: "14px",
       },
       boxShadow: {
-        "glow-blue":   "0 0 20px rgba(0,92,255,0.35)",
-        "glow-mint":   "0 0 20px rgba(49,243,195,0.30)",
-        "glow-gold":   "0 0 20px rgba(240,165,0,0.30)",
-        "glow-oaas":   "0 0 20px rgba(123,47,255,0.30)",
-        "glow-danger": "0 0 20px rgba(255,59,59,0.35)",
+        "glow-blue":   "0 0 0 1px rgba(37,99,235,0.35), 0 8px 24px rgba(0,0,0,0.35)",
+        "glow-mint":   "0 0 0 1px rgba(16,185,129,0.35), 0 8px 24px rgba(0,0,0,0.35)",
+        "glow-gold":   "0 0 0 1px rgba(245,158,11,0.35), 0 8px 24px rgba(0,0,0,0.35)",
+        "glow-oaas":   "0 0 0 1px rgba(139,92,246,0.35), 0 8px 24px rgba(0,0,0,0.35)",
+        "glow-danger": "0 0 0 1px rgba(239,68,68,0.35), 0 8px 24px rgba(0,0,0,0.35)",
       },
       animation: {
         "pulse-dot": "pulse-dot 1.8s ease-in-out infinite",

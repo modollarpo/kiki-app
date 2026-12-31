@@ -10,37 +10,37 @@
 
 :root {
   /* Substrate (dark) */
-  --void:#0A0A0B;--g950:#0F0F0F;--g900:#131316;--g850:#181820;
-  --g800:#1E1E28;--g750:#222232;--g700:#252535;--g600:#32324A;
+  --void:#09090B;--g950:#0E0E10;--g900:#111113;--g850:#18181B;
+  --g800:#27272A;--g750:#27272A;--g700:#3F3F46;--g600:#52525B;
   /* Text â€” WCAG AA on #0A0A0B (all >= 4.5:1) */
-  --t1:#F0F0FA;--t2:#B0B0CC;--t3:#9494B0;--t4:#9090AA;
+  --t1:#FAFAFA;--t2:#D4D4D8;--t3:#A1A1AA;--t4:#8B8B94;
   /* Brand (unchanged across themes) */
-  --blue:#005CFF;--blue4:#3380FF;--blue-d:#060E28;--blueT:rgba(0,92,255,0.08);
-  --mint:#31F3C3;--mint4:#5AF5D0;--mint-d:#061A14;--mintT:rgba(49,243,195,0.08);
-  --gold:#F0A500;--gold-d:#1A1000;--goldT:rgba(240,165,0,0.08);
-  --oaas:#7B2FFF;--oaas-d:#100820;--oaasT:rgba(123,47,255,0.08);
-  --teal:#00B8CC;--teal-d:#001418;--tealT:rgba(0,184,204,0.08);
-  --green:#00CC66;--green-d:#001A0E;--greenT:rgba(0,204,102,0.08);
-  --danger:#FF3B3B;--danger-d:#1A0606;--dangerT:rgba(255,59,59,0.08);
-  --warn:#F5A623;--warn-d:#1A1000;--warnT:rgba(245,166,35,0.08);
-  --pos:#00D084;--posD:#001A0E;
-  --pink:#FF4D9D;--pink-d:#1A0810;--pinkT:rgba(255,77,157,0.08);
-  --crm:#FF6A1A;--crm-d:#1A0800;--crmT:rgba(255,106,26,0.08);
-  --indigo:#4040CF;--indigo-d:#0A0A28;
+  --blue:#2563EB;--blue4:#3B82F6;--blue-d:#0B1220;--blueT:rgba(37,99,235,0.12);
+  --mint:#10B981;--mint4:#34D399;--mint-d:#052E22;--mintT:rgba(16,185,129,0.12);
+  --gold:#F59E0B;--gold-d:#1C1404;--goldT:rgba(245,158,11,0.12);
+  --oaas:#8B5CF6;--oaas-d:#160D2B;--oaasT:rgba(139,92,246,0.12);
+  --teal:#14B8A6;--teal-d:#06201D;--tealT:rgba(20,184,166,0.12);
+  --green:#22C55E;--green-d:#06210F;--greenT:rgba(34,197,94,0.12);
+  --danger:#EF4444;--danger-d:#250A0A;--dangerT:rgba(239,68,68,0.12);
+  --warn:#F59E0B;--warn-d:#1C1404;--warnT:rgba(245,158,11,0.12);
+  --pos:#22C55E;--posD:#06210F;
+  --pink:#EC4899;--pink-d:#240A17;--pinkT:rgba(236,72,153,0.12);
+  --crm:#F97316;--crm-d:#250F03;--crmT:rgba(249,115,22,0.12);
+  --indigo:#6366F1;--indigo-d:#111132;
   /* â”€â”€ Accent-as-TEXT tokens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
      The brand accents above are tuned for FILLS (buttons, chips,
      chart series) and do not guarantee text contrast. These variants
      are the ones to use for accent-coloured TEXT; each is verified
      >= 4.5:1 against every surface in its theme. Values in :root
      target dark surfaces; [data-theme="light"] overrides them. */
-  --t-blue:#5C9EFF;--t-mint:#31F3C3;--t-gold:#FFC24D;--t-oaas:#AE86FF;
-  --t-teal:#2ED3E6;--t-green:#33E08A;--t-danger:#FF6B6B;--t-warn:#FFC24D;
-  --t-pink:#FF7EB8;--t-crm:#FF9A5C;--t-indigo:#818CF8;--t-pos:#33E08A;
+  --t-blue:#60A5FA;--t-mint:#34D399;--t-gold:#FBBF24;--t-oaas:#A78BFA;
+  --t-teal:#2DD4BF;--t-green:#4ADE80;--t-danger:#F87171;--t-warn:#FBBF24;
+  --t-pink:#F472B6;--t-crm:#FB923C;--t-indigo:#818CF8;--t-pos:#4ADE80;
   /* Fixed text tokens for ALWAYS-DARK surfaces (marketing terminal,
      stats bars, footer). These deliberately do NOT change in light
      theme, because the surfaces they sit on are hardcoded dark.
      Verified >= 4.5:1 on #04040D / #050510 / #030308. */
-  --t-dark-1:#F0F0FA;--t-dark-2:#B0B0CC;--t-dark-3:#9494B0;--t-dark-4:#8A8AA6;
+  --t-dark-1:#FAFAFA;--t-dark-2:#D4D4D8;--t-dark-3:#A1A1AA;--t-dark-4:#8B8B94;
   /* Card / surface tokens */
   --card-bg:var(--g900);--card-border:var(--g750);--card-hover:var(--g850);
   --input-bg:var(--g850);--input-border:var(--g700);
@@ -74,20 +74,20 @@
 
 /* â”€â”€ Light Theme â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 [data-theme="light"] {
-  --void:#F8F9FC;--g950:#F0F2F5;--g900:#E8EAF0;--g850:#D8DAE2;
-  --g800:#C8CAD2;--g750:#B8BAC2;--g700:#A8AAB2;--g600:#888AA2;
-  --t1:#1A1A2E;--t2:#414160;--t3:#55556C;--t4:#63637E;
-  --t-blue:#0B4FC0;--t-mint:#076B4B;--t-gold:#7A5604;--t-oaas:#5E18C0;
-  --t-teal:#085660;--t-green:#056030;--t-danger:#A81818;--t-warn:#7A5604;
-  --t-pink:#A8195C;--t-crm:#A83800;--t-indigo:#3333B3;--t-pos:#056030;
-  --blue-d:#E8F0FF;--mint-d:#E6FFF5;--gold-d:#FFF8E6;
-  --oaas-d:#F3E8FF;--teal-d:#E6FBFF;--green-d:#E6FFF0;
-  --danger-d:#FFE8E8;--warn-d:#FFF4E0;--posD:#E6FFF0;
-  --pink-d:#FFE8F2;--crm-d:#FFF0E6;--indigo-d:#EEEEFF;
-  --card-bg:#FFFFFF;--card-border:#E0E2EA;--card-hover:#F4F5F8;
-  --input-bg:#F0F2F5;--input-border:#D0D2DA;
-  --scrollbar-track:#F0F2F5;--scrollbar-thumb:#C0C2CC;
-  --tooltip-bg:#FFFFFF;--tooltip-border:#E0E2EA;
+  --void:#FAFAFA;--g950:#F4F4F5;--g900:#FFFFFF;--g850:#F4F4F5;
+  --g800:#E4E4E7;--g750:#E4E4E7;--g700:#D4D4D8;--g600:#A1A1AA;
+  --t1:#09090B;--t2:#3F3F46;--t3:#52525B;--t4:#71717A;
+  --t-blue:#1D4ED8;--t-mint:#047857;--t-gold:#B45309;--t-oaas:#6D28D9;
+  --t-teal:#0F766E;--t-green:#15803D;--t-danger:#B91C1C;--t-warn:#B45309;
+  --t-pink:#BE185D;--t-crm:#C2410C;--t-indigo:#4338CA;--t-pos:#15803D;
+  --blue-d:#EFF6FF;--mint-d:#ECFDF5;--gold-d:#FFFBEB;
+  --oaas-d:#F5F3FF;--teal-d:#F0FDFA;--green-d:#F0FDF4;
+  --danger-d:#FEF2F2;--warn-d:#FFFBEB;--posD:#F0FDF4;
+  --pink-d:#FDF2F8;--crm-d:#FFF7ED;--indigo-d:#EEF2FF;
+  --card-bg:#FFFFFF;--card-border:#E4E4E7;--card-hover:#F4F4F5;
+  --input-bg:#FFFFFF;--input-border:#D4D4D8;
+  --scrollbar-track:#F4F4F5;--scrollbar-thumb:#D4D4D8;
+  --tooltip-bg:#FFFFFF;--tooltip-border:#E4E4E7;
 }
 
 /* â”€â”€ Base Reset â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -105,8 +105,8 @@ input,select,textarea{font-family:inherit;outline:none}
 ::-webkit-scrollbar-thumb:hover{background:var(--g600)}
 
 /* â”€â”€ Selection / Focus â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-::selection{background:rgba(0,92,255,0.2);color:var(--t1)}
-[data-theme="light"] ::selection{background:rgba(0,92,255,0.15);color:var(--t1)}
+::selection{background:rgba(37,99,235,0.28);color:var(--t1)}
+[data-theme="light"] ::selection{background:rgba(37,99,235,0.18);color:var(--t1)}
 *:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:var(--r-sm)}
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -168,31 +168,31 @@ input,select,textarea{font-family:inherit;outline:none}
    the page-level theme is light. Used by intentionally dark
    marketing surfaces (terminal, stats, hero) that never flip. */
 .force-dark {
-  --void:#0A0A0B;--g950:#0F0F0F;--g900:#131316;--g850:#181820;
-  --g800:#1E1E28;--g750:#222232;--g700:#252535;--g600:#32324A;
-  --t1:#F0F0FA;--t2:#B0B0CC;--t3:#9494B0;--t4:#9090AA;
+  --void:#09090B;--g950:#0E0E10;--g900:#111113;--g850:#18181B;
+  --g800:#27272A;--g750:#27272A;--g700:#3F3F46;--g600:#52525B;
+  --t1:#FAFAFA;--t2:#D4D4D8;--t3:#A1A1AA;--t4:#8B8B94;
   /* Brand fills + their tinted surfaces, pinned to dark values so an
      always-dark subtree never inherits light-theme tints from the page. */
-  --blue:#005CFF;--blue4:#3380FF;--blue-d:#060E28;
-  --mint:#31F3C3;--mint4:#5AF5D0;--mint-d:#061A14;
-  --gold:#F0A500;--gold-d:#1A1000;
-  --oaas:#7B2FFF;--oaas-d:#100820;
-  --teal:#00B8CC;--teal-d:#001418;
-  --green:#00CC66;--green-d:#001A0E;
-  --danger:#FF3B3B;--danger-d:#1A0606;
-  --warn:#F5A623;--warn-d:#1A1000;
-  --pos:#00D084;--posD:#001A0E;
-  --pink:#FF4D9D;--pink-d:#1A0810;
-  --crm:#FF6A1A;--crm-d:#1A0800;
-  --indigo:#4040CF;--indigo-d:#0A0A28;
+  --blue:#2563EB;--blue4:#3B82F6;--blue-d:#0B1220;
+  --mint:#10B981;--mint4:#34D399;--mint-d:#052E22;
+  --gold:#F59E0B;--gold-d:#1C1404;
+  --oaas:#8B5CF6;--oaas-d:#160D2B;
+  --teal:#14B8A6;--teal-d:#06201D;
+  --green:#22C55E;--green-d:#06210F;
+  --danger:#EF4444;--danger-d:#250A0A;
+  --warn:#F59E0B;--warn-d:#1C1404;
+  --pos:#22C55E;--posD:#06210F;
+  --pink:#EC4899;--pink-d:#240A17;
+  --crm:#F97316;--crm-d:#250F03;
+  --indigo:#6366F1;--indigo-d:#111132;
   /* Text-safe accent variants â€” the DARK-theme values. */
-  --t-blue:#5C9EFF;--t-mint:#31F3C3;--t-gold:#FFC24D;--t-oaas:#AE86FF;
-  --t-teal:#2ED3E6;--t-green:#33E08A;--t-danger:#FF6B6B;--t-warn:#FFC24D;
-  --t-pink:#FF7EB8;--t-crm:#FF9A5C;--t-indigo:#818CF8;--t-pos:#33E08A;
-  --card-bg:#131316;--card-border:#222232;--card-hover:#181820;
-  --input-bg:#181820;--input-border:#252535;
-  --tooltip-bg:#1E1E28;--tooltip-border:#252535;
-  --scrollbar-track:#0A0A0B;--scrollbar-thumb:#252535;
+  --t-blue:#60A5FA;--t-mint:#34D399;--t-gold:#FBBF24;--t-oaas:#A78BFA;
+  --t-teal:#2DD4BF;--t-green:#4ADE80;--t-danger:#F87171;--t-warn:#FBBF24;
+  --t-pink:#F472B6;--t-crm:#FB923C;--t-indigo:#818CF8;--t-pos:#4ADE80;
+  --card-bg:#111113;--card-border:#27272A;--card-hover:#18181B;
+  --input-bg:#18181B;--input-border:#3F3F46;
+  --tooltip-bg:#111113;--tooltip-border:#27272A;
+  --scrollbar-track:#09090B;--scrollbar-thumb:#27272A;
   background:var(--void);color:var(--t1);
 }
 

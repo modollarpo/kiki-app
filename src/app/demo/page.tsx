@@ -105,7 +105,7 @@ export default function DemoPage() {
         <div className="text-center mb-10">
           <h1
             className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
-            style={{ color: K.t1, fontFamily: "var(--font-mono)" }}
+            style={{ color: K.t1, fontFamily: "var(--font-sans)" }}
           >
             KIKI Agent<span style={{ color: K.tBlue }}>™</span>
           </h1>
@@ -126,10 +126,10 @@ export default function DemoPage() {
             className="flex items-center justify-between gap-3 px-5 py-3 flex-wrap"
             style={{ background: K.g900, borderBottom: `1px solid ${K.g800}` }}
           >
-            <span className="text-xs font-bold" style={{ color: K.tMint, fontFamily: "var(--font-mono)" }}>
+            <span className="text-xs font-bold" style={{ color: K.tMint, fontFamily: "var(--font-sans)" }}>
               LIVE ENRICHMENT
             </span>
-            <span className="text-caption" style={{ color: K.t4, fontFamily: "var(--font-mono)" }}>
+            <span className="text-caption" style={{ color: K.t4, fontFamily: "var(--font-sans)" }}>
               real /api/capi/enrich pipeline · sample event · no account needed
             </span>
           </div>
@@ -137,7 +137,7 @@ export default function DemoPage() {
           <div className="p-5 md:p-7" style={{ background: K.g950 }}>
             <div className="flex items-end gap-4 flex-wrap mb-6">
               <div>
-                <label className="block text-caption mb-1.5" style={{ color: K.t4, fontFamily: "var(--font-mono)", letterSpacing: "0.1em" }}>
+                <label className="block text-caption mb-1.5" style={{ color: K.t4, fontFamily: "var(--font-sans)", letterSpacing: "0.1em" }}>
                   ORDER VALUE (USD)
                 </label>
                 <input
@@ -147,14 +147,14 @@ export default function DemoPage() {
                   value={orderValue}
                   onChange={e => setOrderValue(Math.max(1, Math.min(50000, Number(e.target.value) || 1)))}
                   className="w-[140px] px-3 py-2 rounded-sm text-sm outline-none"
-                  style={{ background: K.g900, border: `1px solid ${K.g700}`, color: K.t1, fontFamily: "var(--font-mono)" }}
+                  style={{ background: K.g900, border: `1px solid ${K.g700}`, color: K.t1, fontFamily: "var(--font-sans)" }}
                 />
               </div>
               <Button variant="mint" size="md" onClick={run} disabled={running}>
                 {running ? "Running…" : "Run enrichment →"}
               </Button>
               {clientLatency !== null && (
-                <span className="text-caption pb-2" style={{ color: K.t3, fontFamily: "var(--font-mono)" }}>
+                <span className="text-caption pb-2" style={{ color: K.t3, fontFamily: "var(--font-sans)" }}>
                   end-to-end {clientLatency}ms
                   {r ? ` · pipeline ${r.latencyMs}ms (server)` : ""}
                 </span>
@@ -172,7 +172,7 @@ export default function DemoPage() {
                       className={state === "running" ? "animate-kdls-pulse" : ""}
                       style={{ width: 7, height: 7, borderRadius: "50%", background: color, display: "inline-block", flexShrink: 0 }}
                     />
-                    <span className="text-caption" style={{ color: state === "pending" ? K.t4 : K.t2, fontFamily: "var(--font-mono)" }}>
+                    <span className="text-caption" style={{ color: state === "pending" ? K.t4 : K.t2, fontFamily: "var(--font-sans)" }}>
                       {s.label}
                     </span>
                   </div>
@@ -181,7 +181,7 @@ export default function DemoPage() {
             </div>
 
             {error && (
-              <div className="p-4 rounded-sm text-caption" style={{ background: `${K.danger}14`, border: `1px solid ${K.danger}40`, color: K.t2, fontFamily: "var(--font-mono)" }}>
+              <div className="p-4 rounded-sm text-caption" style={{ background: `${K.danger}14`, border: `1px solid ${K.danger}40`, color: K.t2, fontFamily: "var(--font-sans)" }}>
                 Enrichment failed: {error}
               </div>
             )}
@@ -199,13 +199,13 @@ export default function DemoPage() {
                     { l: "SEGMENT", v: r.enriched.ltvSegment.toUpperCase(), c: seg },
                   ].map(x => (
                     <div key={x.l}>
-                      <p className="text-caption mb-1" style={{ color: K.t4, fontFamily: "var(--font-mono)", letterSpacing: "0.1em" }}>{x.l}</p>
-                      <p className="text-lead font-bold" style={{ color: x.c, fontFamily: "var(--font-mono)" }}>{x.v}</p>
+                      <p className="text-caption mb-1" style={{ color: K.t4, fontFamily: "var(--font-sans)", letterSpacing: "0.1em" }}>{x.l}</p>
+                      <p className="text-lead font-bold" style={{ color: x.c, fontFamily: "var(--font-sans)" }}>{x.v}</p>
                     </div>
                   ))}
                 </div>
 
-                <div className="text-caption leading-[1.9]" style={{ color: K.t3, fontFamily: "var(--font-mono)" }}>
+                <div className="text-caption leading-[1.9]" style={{ color: K.t3, fontFamily: "var(--font-sans)" }}>
                   <div>value sent to platforms&nbsp; → &nbsp;<span style={{ color: K.tMint, fontWeight: 700 }}>${r.enriched.valueToSend.toFixed(2)}</span></div>
                   <div>enrichment method&nbsp;&nbsp;&nbsp;&nbsp; → &nbsp;<span style={{ color: K.t2 }}>{r.enriched.enrichmentMethod}</span></div>
                   <div>fraud score&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; → &nbsp;<span style={{ color: K.t2 }}>{r.fraudScore}</span> {r.fraudBlocked ? "(blocked)" : "(passed)"}</div>
@@ -214,14 +214,14 @@ export default function DemoPage() {
                   <div>bid multiplier&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; → &nbsp;<span style={{ color: K.tGold }}>{r.enriched.recommendedBidMultiplier.toFixed(2)}×</span></div>
                 </div>
 
-                <p className="mt-4 text-caption" style={{ color: K.t4, fontFamily: "var(--font-mono)" }}>
+                <p className="mt-4 text-caption" style={{ color: K.t4, fontFamily: "var(--font-sans)" }}>
                   Demo tenant · platform delivery simulated — no live ad accounts are connected. Sign up to deliver enriched signals to Meta, Google, TikTok, and more.
                 </p>
               </div>
             )}
 
             {!r && !error && !running && (
-              <p className="text-caption" style={{ color: K.t4, fontFamily: "var(--font-mono)" }}>
+              <p className="text-caption" style={{ color: K.t4, fontFamily: "var(--font-sans)" }}>
                 Run a sample $149 order through the pipeline to see it become an LTV signal.
               </p>
             )}
@@ -246,7 +246,7 @@ export default function DemoPage() {
                 <div key={i} style={{ width: 11, height: 11, borderRadius: "50%", background: c, opacity: 0.75 }} />
               ))}
             </div>
-            <span className="flex-1 text-center text-xs" style={{ color: K.t3, fontFamily: "var(--font-mono)" }}>
+            <span className="flex-1 text-center text-xs" style={{ color: K.t3, fontFamily: "var(--font-sans)" }}>
               keekii.net &nbsp;·&nbsp; product demo
             </span>
           </div>

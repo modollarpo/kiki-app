@@ -55,8 +55,8 @@ export default function SignupPage() {
         <div className="inline-block cursor-pointer" onClick={() => router.push("/")}>
           <Image src="/images/kiki.png" alt="KIKI" width={44} height={44} className="block rounded-sm mx-auto mb-3" style={{ margin:3 }} />
         </div>
-        <p className="font-mono font-bold text-h4 text-t1">KIKI<span className="text-kblue">.</span>Agent</p>
-        <p className="font-mono text-caption tracking-[0.14em] text-t3 mt-1">AUTONOMOUS LTV CAMPAIGN PLATFORM</p>
+        <p className="font-semibold text-h4 text-t1">KIKI<span className="text-kblue">.</span>Agent</p>
+        <p className="font-sans text-caption tracking-[0.05em] text-t3 mt-1">AUTONOMOUS LTV CAMPAIGN PLATFORM</p>
       </div>
 
       <div className="relative w-full max-w-[380px]">
@@ -66,7 +66,7 @@ export default function SignupPage() {
 
           {errors.form && (
                 <div className="px-3.5 py-2.5 rounded-sm mb-4" style={{ background:K.dangerT, border:`1px solid ${K.danger}40` }}>
-                  <p className="font-mono text-caption text-kdanger">{errors.form}</p>
+                  <p className="font-sans text-caption text-kdanger">{errors.form}</p>
                 </div>
               )}
 
@@ -84,21 +84,21 @@ export default function SignupPage() {
                     key={p.l}
                     type="button"
                     onClick={() => { window.location.href = p.href; }}
-                    className="flex-1 px-2 py-2 rounded-sm font-mono text-caption text-t2 cursor-pointer text-center transition-all duration-150"
+                    className="flex-1 px-2 py-2 rounded-sm font-sans text-caption text-t2 cursor-pointer text-center transition-all duration-150"
                     style={{ background: K.g850, border: `1px solid ${K.g700}` }}
                   >
                     Continue with <span style={{ color: p.c }}>{p.l}</span>
                   </button>
                 ))}
               </div>
-              <p className="font-mono text-caption text-t4 text-center mt-4">
+              <p className="font-sans text-caption text-t4 text-center mt-4">
                 Already have an account?{" "}
                 <span style={{ color: K.tBlue, cursor:"pointer" }} onClick={() => router.push("/auth/login")}>Sign in →</span>
               </p>
             </Card>
       </div>
 
-      <p className="relative mt-8 font-mono text-caption tracking-widest text-t3">
+      <p className="relative mt-8 font-sans text-caption tracking-[0.06em] text-t3">
         BY SIGNING UP YOU AGREE TO OUR{" "}
         <span style={{ color:K.t3, cursor:"pointer" }} onClick={() => router.push("/terms")}>TERMS OF SERVICE</span>
         {" & "}

@@ -17,7 +17,7 @@ export default function FeatureDetailPage() {
       <MarketingLayout>
         <div className="py-[clamp(60px,8vw,120px)] text-center max-w-[600px] mx-auto px-4">
           <div className="text-display mb-4">?</div>
-          <h1 className="font-mono font-bold text-[clamp(24px,4vw,36px)] text-t1 mb-3">Feature not found</h1>
+          <h1 className="font-semibold text-[clamp(24px,4vw,36px)] text-t1 mb-3">Feature not found</h1>
           <p className="font-sans text-lead text-t3 mb-6">The feature page you're looking for doesn't exist.</p>
           <Button onClick={() => router.push("/features")}>View all features →</Button>
         </div>
@@ -32,7 +32,7 @@ export default function FeatureDetailPage() {
         <section className="px-4 sm:px-6 md:px-12 pt-[clamp(48px,6vw,80px)] pb-[clamp(32px,4vw,60px)]" style={{ borderBottom: `1px solid ${K.g800}` }}>
           <div className="max-w-[1060px] mx-auto">
             <Badge color={feat.color} className="mb-4">{feat.label.toUpperCase()}</Badge>
-            <h1 className="font-mono font-bold text-[clamp(32px,5.5vw,58px)] text-t1 tracking-[-0.04em] leading-[1.05] mb-4">{feat.tagline}</h1>
+            <h1 className="font-semibold text-[clamp(32px,5.5vw,58px)] text-t1 tracking-[-0.04em] leading-[1.05] mb-4">{feat.tagline}</h1>
             <p className="font-sans text-lead text-t3 leading-[1.75] max-w-[620px] mb-6">{feat.desc}</p>
             <div className="flex flex-wrap gap-3 items-center">
               <Button size="lg" onClick={() => router.push("/auth/login")}>Start Free Trial →</Button>
@@ -45,14 +45,14 @@ export default function FeatureDetailPage() {
         <section className="px-4 sm:px-6 md:px-12 py-[clamp(20px,3vw,32px)]" style={{ borderBottom: `1px solid ${K.g800}` }}>
           <div className="max-w-[1060px] mx-auto flex flex-wrap items-center gap-x-10 gap-y-3">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-display font-bold" style={{ color: feat.color }}>{feat.stat}</span>
-              <span className="font-mono text-caption text-t3 max-w-[120px]">{feat.statLabel}</span>
+              <span className="font-sans text-display font-bold" style={{ color: feat.color }}>{feat.stat}</span>
+              <span className="font-sans text-caption text-t3 max-w-[120px]">{feat.statLabel}</span>
             </div>
             <div className="w-px h-8" style={{ background: K.g700 }} />
             {feat.capabilities.slice(0, 3).map((c, i) => (
               <div key={i} className="flex items-center gap-2">
                 <span className="text-caption" style={{ color: K.tMint }}>✓</span>
-                <span className="font-mono text-caption text-t3 whitespace-nowrap">{c}</span>
+                <span className="font-sans text-caption text-t3 whitespace-nowrap">{c}</span>
               </div>
             ))}
           </div>
@@ -68,10 +68,10 @@ export default function FeatureDetailPage() {
             ].map((s, i) => (
               <div key={i}>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="font-mono text-caption font-bold" style={{ color: feat.color }}>0{i + 1}</span>
+                  <span className="font-sans text-caption font-bold" style={{ color: feat.color }}>0{i + 1}</span>
                   <div className="flex-1 h-px" style={{ background: `${feat.color}20` }} />
                 </div>
-                <h3 className="font-mono font-bold text-lead text-t1 mb-2">{s.title}</h3>
+                <h3 className="font-semibold text-lead text-t1 mb-2">{s.title}</h3>
                 <p className="font-sans text-small text-t3 leading-[1.75]">{s.body}</p>
               </div>
             ))}
@@ -81,7 +81,7 @@ export default function FeatureDetailPage() {
         {/* ── Capabilities ────────────────────────────────── */}
         <section className="px-4 sm:px-6 md:px-12 py-[clamp(32px,5vw,64px)]" style={{ borderBottom: `1px solid ${K.g800}` }}>
           <div className="max-w-[1060px] mx-auto">
-            <h2 className="font-mono font-bold text-[clamp(20px,3vw,32px)] text-t1 tracking-[-0.03em] mb-8">Capabilities</h2>
+            <h2 className="font-semibold text-[clamp(20px,3vw,32px)] text-t1 tracking-[-0.03em] mb-8">Capabilities</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4">
               {feat.capabilities.map((c, i) => (
                 <div key={i} className="flex items-start gap-3 py-2" style={{ borderBottom: `1px solid ${K.g800}` }}>
@@ -96,15 +96,15 @@ export default function FeatureDetailPage() {
         {/* ── Use Cases ───────────────────────────────────── */}
         <section className="px-4 sm:px-6 md:px-12 py-[clamp(32px,5vw,64px)]" style={{ borderBottom: `1px solid ${K.g800}` }}>
           <div className="max-w-[1060px] mx-auto">
-            <h2 className="font-mono font-bold text-[clamp(20px,3vw,32px)] text-t1 tracking-[-0.03em] mb-8">Use Cases</h2>
+            <h2 className="font-semibold text-[clamp(20px,3vw,32px)] text-t1 tracking-[-0.03em] mb-8">Use Cases</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {feat.useCases.map((u, i) => (
                 <div key={i} className="p-6 rounded-sm" style={{ background: K.g900, border: `1px solid ${K.g800}` }}>
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="font-mono text-caption font-bold" style={{ color: feat.color }}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-sans text-caption font-bold" style={{ color: feat.color }}>{String(i + 1).padStart(2, "0")}</span>
                     <div className="flex-1 h-px" style={{ background: `${feat.color}20` }} />
                   </div>
-                  <h3 className="font-mono font-bold text-small text-t1 mb-2">{u.title}</h3>
+                  <h3 className="font-semibold text-small text-t1 mb-2">{u.title}</h3>
                   <p className="font-sans text-caption text-t3 leading-[1.7]">{u.desc}</p>
                 </div>
               ))}
@@ -115,7 +115,7 @@ export default function FeatureDetailPage() {
         {/* ── CTA ─────────────────────────────────────────── */}
         <section className="px-4 sm:px-6 md:px-12 py-[clamp(48px,6vw,80px)] text-center" style={{ borderBottom: `1px solid ${K.g800}` }}>
           <div className="max-w-[600px] mx-auto">
-            <h2 className="font-mono font-bold text-[clamp(22px,3.5vw,36px)] text-t1 tracking-[-0.03em] mb-4">Ready to get started?</h2>
+            <h2 className="font-semibold text-[clamp(22px,3.5vw,36px)] text-t1 tracking-[-0.03em] mb-4">Ready to get started?</h2>
             <p className="font-sans text-lead text-t3 mb-8">Connect your first ad account in 15 minutes. Free for 14 days.</p>
             <div className="flex gap-3 justify-center flex-wrap">
               <Button size="xl" onClick={() => router.push("/auth/login")}>START FREE — NO CREDIT CARD →</Button>
@@ -127,7 +127,7 @@ export default function FeatureDetailPage() {
         {/* ── Other Features ──────────────────────────────── */}
         <section className="px-4 sm:px-6 md:px-12 py-[clamp(32px,5vw,64px)]">
           <div className="max-w-[1060px] mx-auto">
-            <h2 className="font-mono font-bold text-[clamp(16px,2vw,24px)] text-t1 tracking-[-0.02em] mb-6">Explore more features</h2>
+            <h2 className="font-semibold text-[clamp(16px,2vw,24px)] text-t1 tracking-[-0.02em] mb-6">Explore more features</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
               {FEATURES.filter(f => f.id !== feat.id).map(f => (
                 <Link
@@ -139,7 +139,7 @@ export default function FeatureDetailPage() {
                   onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.background = K.g900 }}
                 >
                   <div className="text-h3 mb-1.5" style={{ color: f.color }}>{f.icon}</div>
-                  <p className="font-mono text-caption font-bold text-t2">{f.label}</p>
+                  <p className="font-sans text-caption font-bold text-t2">{f.label}</p>
                 </Link>
               ))}
             </div>

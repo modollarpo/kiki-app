@@ -54,8 +54,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { color: "#005CFF", media: "(prefers-color-scheme: light)" },
-    { color: "#0A0A0B", media: "(prefers-color-scheme: dark)" },
+    { color: "#FAFAFA", media: "(prefers-color-scheme: light)" },
+    { color: "#09090B", media: "(prefers-color-scheme: dark)" },
   ],
 };
 
@@ -104,7 +104,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.webmanifest" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="theme-color" content="#005CFF" />
+        <meta name="theme-color" content="#09090B" />
         <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/icons/splash-narrow.png" />
         <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="/icons/splash-narrow.png" />
         <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="/icons/splash-wide.png" />

@@ -46,7 +46,7 @@ export default function SsoCompletePage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6" style={{ background: K.g950 }}>
-      <p className="font-mono text-caption" style={{ color: K.t3 }} role="status">
+      <p className="font-sans text-caption" style={{ color: K.t3 }} role="status">
         {failed ? "Sign-in could not be completed. Redirecting to login…" : "Completing sign-in…"}
       </p>
     </div>

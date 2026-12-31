@@ -164,7 +164,7 @@ function CookieConsentBannerInner({ showBanner }: { showBanner: boolean }) {
         </button>
 
         {showDetails && (
-          <div style={{ marginTop: 12, padding: 14, background: "#12121F", borderRadius: 8 }}>
+          <div style={{ marginTop: 12, padding: 14, background: "var(--g850)", borderRadius: 8 }}>
             {[
               { label: "Necessary", desc: "Required for the platform to function", checked: true, locked: true },
               { label: "Analytics", desc: "Help us understand how you use the platform", checked: analytics, locked: false, onChange: () => setAnalytics(!analytics) },
@@ -173,17 +173,17 @@ function CookieConsentBannerInner({ showBanner }: { showBanner: boolean }) {
             ].map((item) => (
               <div key={item.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 0" }}>
                 <div>
-                  <div style={{ color: "#F0F0FF", fontSize: "var(--fs-small)", fontWeight: 500 }}>{item.label}</div>
-                  <div style={{ color: "#9494B0", fontSize: "var(--fs-micro)" }}>{item.desc}</div>
+                  <div style={{ color: "var(--t1)", fontSize: "var(--fs-small)", fontWeight: 500 }}>{item.label}</div>
+                  <div style={{ color: "var(--t3)", fontSize: "var(--fs-micro)" }}>{item.desc}</div>
                 </div>
                 {item.locked ? (
-                  <span style={{ color: "#31F3C3", fontSize: "var(--fs-micro)", fontWeight: 500 }}>Always on</span>
+                  <span style={{ color: "var(--t-mint)", fontSize: "var(--fs-micro)", fontWeight: 500 }}>Always on</span>
                 ) : (
                   <button
                     onClick={item.onChange}
                     style={{
                       width: 40, height: 22, borderRadius: 11, border: "none", cursor: "pointer",
-                      background: item.checked ? "#005CFF" : "#333355", position: "relative",
+                      background: item.checked ? "var(--blue)" : "var(--g700)", position: "relative",
                       transition: "background 0.2s", padding: 0,
                     }}
                   >
@@ -205,7 +205,7 @@ function CookieConsentBannerInner({ showBanner }: { showBanner: boolean }) {
               onClick={() => updateConsent({ analytics, marketing, thirdParty })}
               style={{
                 padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer",
-                background: "#005CFF", color: "white", fontSize: "var(--fs-small)", fontWeight: 600,
+                background: "var(--blue)", color: "white", fontSize: "var(--fs-small)", fontWeight: 600,
               }}
             >
               Save preferences
@@ -215,7 +215,7 @@ function CookieConsentBannerInner({ showBanner }: { showBanner: boolean }) {
               onClick={acceptAll}
               style={{
                 padding: "10px 20px", borderRadius: 8, border: "none", cursor: "pointer",
-                background: "#005CFF", color: "white", fontSize: "var(--fs-small)", fontWeight: 600,
+                background: "var(--blue)", color: "white", fontSize: "var(--fs-small)", fontWeight: 600,
               }}
             >
               Accept all
@@ -224,8 +224,8 @@ function CookieConsentBannerInner({ showBanner }: { showBanner: boolean }) {
           <button
             onClick={rejectAll}
             style={{
-              padding: "10px 20px", borderRadius: 8, border: "1px solid #333355",
-              cursor: "pointer", background: "transparent", color: "#8888AA", fontSize: "var(--fs-small)",
+              padding: "10px 20px", borderRadius: 8, border: "1px solid var(--g700)",
+              cursor: "pointer", background: "transparent", color: "var(--t3)", fontSize: "var(--fs-small)",
             }}
           >
             Reject all
