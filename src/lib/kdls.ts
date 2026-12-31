@@ -34,8 +34,8 @@ export const K = {
   cardBg: "var(--card-bg)", cardBorder: "var(--card-border)", cardHover: "var(--card-hover)",
   inputBg: "var(--input-bg)", inputBorder: "var(--input-border)",
   tooltipBg: "var(--tooltip-bg)", tooltipBorder: "var(--tooltip-border)",
-  // Typography
-  mono: "var(--font-mono)",
+  // Typography — single enterprise sans (Inter). `mono` alias kept for compatibility.
+  mono: "var(--font-sans)",
   sans: "var(--font-sans)",
   // Radii
   rSm: "var(--r-sm)", rMd: "var(--r-md)", rLg: "var(--r-lg)", rXl: "var(--r-xl)",

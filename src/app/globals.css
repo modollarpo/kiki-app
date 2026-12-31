@@ -1,18 +1,18 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ═══════════════════════════════════════════════════════════
-   THEME SYSTEM — Dark (default) + Light
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   THEME SYSTEM â€” Dark (default) + Light
    All surface/text tokens driven by CSS variables.
    Toggle via data-theme="light" on <html>.
-   ═══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 :root {
   /* Substrate (dark) */
   --void:#0A0A0B;--g950:#0F0F0F;--g900:#131316;--g850:#181820;
   --g800:#1E1E28;--g750:#222232;--g700:#252535;--g600:#32324A;
-  /* Text — WCAG AA on #0A0A0B (all >= 4.5:1) */
+  /* Text â€” WCAG AA on #0A0A0B (all >= 4.5:1) */
   --t1:#F0F0FA;--t2:#B0B0CC;--t3:#9494B0;--t4:#9090AA;
   /* Brand (unchanged across themes) */
   --blue:#005CFF;--blue4:#3380FF;--blue-d:#060E28;--blueT:rgba(0,92,255,0.08);
@@ -27,7 +27,7 @@
   --pink:#FF4D9D;--pink-d:#1A0810;--pinkT:rgba(255,77,157,0.08);
   --crm:#FF6A1A;--crm-d:#1A0800;--crmT:rgba(255,106,26,0.08);
   --indigo:#4040CF;--indigo-d:#0A0A28;
-  /* ── Accent-as-TEXT tokens ────────────────────────────────
+  /* â”€â”€ Accent-as-TEXT tokens â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
      The brand accents above are tuned for FILLS (buttons, chips,
      chart series) and do not guarantee text contrast. These variants
      are the ones to use for accent-coloured TEXT; each is verified
@@ -46,12 +46,12 @@
   --input-bg:var(--g850);--input-border:var(--g700);
   --scrollbar-track:var(--void);--scrollbar-thumb:var(--g700);
   --tooltip-bg:var(--g800);--tooltip-border:var(--g700);
-  /* Fonts — Inter is the primary family everywhere; JetBrains Mono is used
+  /* Fonts â€” Inter is the primary family everywhere; JetBrains Mono is used
      only for genuinely monospaced content (code, tabular numerals, IDs).
      Both families are self-hosted via next/font in src/app/layout.tsx, which
      exposes the --font-inter / --font-jetbrains variables consumed here. */
-  --font-mono:var(--font-jetbrains),'SFMono-Regular',ui-monospace,monospace;
-  --font-sans:var(--font-inter),system-ui,sans-serif;
+  --font-mono:var(--font-sans),system-ui,sans-serif;
+  --font-sans:var(--font-sans,Inter),system-ui,-apple-system,sans-serif;
   /* Layout */
   --page-px:clamp(16px,4vw,48px);
   --section-py:clamp(48px,8vw,100px);
@@ -59,7 +59,7 @@
   --header-h:56px;
   /* Radii */
   --r-sm:4px;--r-md:6px;--r-lg:10px;--r-xl:16px;
-  /* ── Type scale (rem, mirrors tailwind.config.ts fontSize) ──
+  /* â”€â”€ Type scale (rem, mirrors tailwind.config.ts fontSize) â”€â”€
      Exposed as CSS variables so inline styles can reference the
      scale instead of hard-coding px. */
   --fs-caption:0.75rem;--lh-caption:1.4;
@@ -74,7 +74,7 @@
   --fs-display:2.5rem;--lh-display:1.1;
 }
 
-/* ── Light Theme ─────────────────────────────────────── */
+/* â”€â”€ Light Theme â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 [data-theme="light"] {
   --void:#F8F9FC;--g950:#F0F2F5;--g900:#E8EAF0;--g850:#D8DAE2;
   --g800:#C8CAD2;--g750:#B8BAC2;--g700:#A8AAB2;--g600:#888AA2;
@@ -92,7 +92,7 @@
   --tooltip-bg:#FFFFFF;--tooltip-border:#E0E2EA;
 }
 
-/* ── Base Reset ──────────────────────────────────────── */
+/* â”€â”€ Base Reset â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:100%;background:var(--void);color:var(--t1);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;text-size-adjust:100%;transition:background 0.2s,color 0.2s}
 body{font-size:0.875rem;line-height:1.55;background:var(--void);color:var(--t1);min-height:100vh;min-height:100dvh;overflow-x:hidden;transition:background 0.2s,color 0.2s}
@@ -100,20 +100,20 @@ img,video{max-width:100%;height:auto}
 button{cursor:pointer;font-family:inherit;border:none;outline:none}
 input,select,textarea{font-family:inherit;outline:none}
 
-/* ── Scrollbar ───────────────────────────────────────── */
+/* â”€â”€ Scrollbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:var(--scrollbar-track)}
 ::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:var(--g600)}
 
-/* ── Selection / Focus ───────────────────────────────── */
+/* â”€â”€ Selection / Focus â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 ::selection{background:rgba(0,92,255,0.2);color:var(--t1)}
 [data-theme="light"] ::selection{background:rgba(0,92,255,0.15);color:var(--t1)}
 *:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:var(--r-sm)}
 
-/* ═══════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    ANIMATIONS
-   ═══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @keyframes kdls-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.75)}}
 @keyframes kdls-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes kdls-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
@@ -139,14 +139,14 @@ input,select,textarea{font-family:inherit;outline:none}
 .ticker-track:hover{animation-play-state:paused}
 .mono-value{font-family:var(--font-mono);font-feature-settings:'tnum';letter-spacing:-0.02em;line-height:1}
 
-/* ═══════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    ACCENT-AS-TEXT UTILITIES
    Remap the `text-k<accent>` utilities to the contrast-safe
    `--t-*` tokens. `bg-k<accent>` / `border-k<accent>` are left
    on the brand fill colours, so only foreground text changes.
    Declared in @layer utilities so it lands after Tailwind's own
    `.text-k*` rules and wins on equal specificity.
-   ═══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @layer utilities {
   .text-kblue   { color: var(--t-blue); }
   .text-kblue4  { color: var(--t-blue); }
@@ -163,7 +163,7 @@ input,select,textarea{font-family:inherit;outline:none}
   .text-kdanger { color: var(--t-danger); }
 }
 
-/* ── Always-dark scope ──────────────────────────────────────
+/* â”€â”€ Always-dark scope â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
    Re-declares the dark theme tokens on a subtree so any element
    inside resolves `text-t*`, `bg-g*`, `border-g*`, `--blue*`, and
    inline `K.void` / `K.g900` styles to their DARK values even when
@@ -187,7 +187,7 @@ input,select,textarea{font-family:inherit;outline:none}
   --pink:#FF4D9D;--pink-d:#1A0810;
   --crm:#FF6A1A;--crm-d:#1A0800;
   --indigo:#4040CF;--indigo-d:#0A0A28;
-  /* Text-safe accent variants — the DARK-theme values. */
+  /* Text-safe accent variants â€” the DARK-theme values. */
   --t-blue:#5C9EFF;--t-mint:#31F3C3;--t-gold:#FFC24D;--t-oaas:#AE86FF;
   --t-teal:#2ED3E6;--t-green:#33E08A;--t-danger:#FF6B6B;--t-warn:#FFC24D;
   --t-pink:#FF7EB8;--t-crm:#FF9A5C;--t-indigo:#818CF8;--t-pos:#33E08A;
@@ -198,15 +198,15 @@ input,select,textarea{font-family:inherit;outline:none}
   background:var(--void);color:var(--t1);
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    RESPONSIVE UTILITIES
-   ═══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-/* ── Safe area / mobile viewport ────────────────────── */
+/* â”€â”€ Safe area / mobile viewport â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 html { height: -webkit-fill-available; }
 body { min-height: 100dvh; }
 
-/* ── Breakpoint utilities ────────────────────────────── */
+/* â”€â”€ Breakpoint utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media(max-width:1024px){.lg-hide{display:none!important}}
 @media(max-width:768px){
   .md-hide{display:none!important}
@@ -228,7 +228,7 @@ body { min-height: 100dvh; }
   .xs-grid-1{grid-template-columns:1fr!important}
 }
 
-/* ── Section & hero spacing ──────────────────────────── */
+/* â”€â”€ Section & hero spacing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 /* Mobile-first: generous tap targets, readable text */
 .hero-section-pad {
   padding-top: clamp(48px, 10vw, 100px);
@@ -244,7 +244,7 @@ body { min-height: 100dvh; }
 }
 .section-px { padding-left: clamp(16px, 5vw, 48px); padding-right: clamp(16px, 5vw, 48px); }
 
-/* ── Table scroll wrapper ────────────────────────────── */
+/* â”€â”€ Table scroll wrapper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .table-scroll-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -263,7 +263,7 @@ body { min-height: 100dvh; }
 }
 .table-scroll-wrap:not([data-scrolled-end])::after { opacity: 1; }
 
-/* ── Page header (dashboard pages) ──────────────────── */
+/* â”€â”€ Page header (dashboard pages) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .page-header-row {
   display: flex;
   flex-wrap: wrap;
@@ -284,7 +284,7 @@ body { min-height: 100dvh; }
   flex-shrink: 0;
 }
 
-/* ── Dashboard responsive ────────────────────────────── */
+/* â”€â”€ Dashboard responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media(max-width:768px){
   .dashboard-layout{flex-direction:column!important}
   .dashboard-sidebar-wrap{width:100%!important;max-height:var(--header-h);overflow:hidden}
@@ -313,9 +313,9 @@ body { min-height: 100dvh; }
   .stats-bar-item{min-width:calc(50% - 1px)!important;border-bottom:1px solid var(--g800)!important}
 }
 
-/* ═══════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    DOCUMENT PROSE
-   ═══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .prose h1{font-family:var(--font-sans);font-size:clamp(1.25rem,3vw,1.875rem);font-weight:700;color:var(--t1);margin:0 0 16px;letter-spacing:-0.02em}
 .prose h2{font-family:var(--font-sans);font-size:clamp(0.9375rem,2vw,1.25rem);font-weight:700;color:var(--t1);margin:32px 0 12px}
 .prose h3{font-family:var(--font-sans);font-size:clamp(0.8125rem,1.5vw,0.9375rem);font-weight:600;color:var(--t2);margin:24px 0 8px}
@@ -332,9 +332,9 @@ body { min-height: 100dvh; }
 .prose pre code{background:none;padding:0;color:var(--t2)}
 .prose blockquote{border-left:3px solid var(--blue);padding-left:16px;margin:16px 0;color:var(--t3);font-style:italic}
 
-/* ═══════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    THEME TOGGLE BUTTON
-   ═══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .theme-toggle{
   position:relative;width:36px;height:36px;border-radius:50%;
   background:var(--g800);border:1px solid var(--card-border);
@@ -347,9 +347,9 @@ body { min-height: 100dvh; }
 .theme-toggle .icon{transition:transform 0.3s cubic-bezier(0.4,0,0.2,1),opacity 0.2s}
 .theme-toggle:hover .icon{transform:rotate(15deg)}
 
-/* ═══════════════════════════════════════════════════════════
-   SCROLL INDICATOR — fade right edge on horizontal scroll
-   ═══════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SCROLL INDICATOR â€” fade right edge on horizontal scroll
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .scroll-indicator{
   position:relative;
 }
@@ -360,11 +360,18 @@ body { min-height: 100dvh; }
 }
 .scroll-indicator.scroll-right::after{opacity:1}
 
-/* ═══════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    PRINT
-   ═══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 @media print{
   body{background:white;color:black}
   .no-print{display:none!important}
   .print-page-break{page-break-before:always}
 }
+
+
+
+
+/* Enterprise override: remove mono aesthetic across legacy utility usages */
+.font-mono{font-family:var(--font-sans) !important; letter-spacing:normal !important;}
+

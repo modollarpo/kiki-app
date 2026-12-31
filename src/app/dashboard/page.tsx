@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState, useEffect } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { StatCard, Card, Badge, Button, AIThinking, ProgressBar, StatusBadge, ScrollableTable } from "@/components/ui";
@@ -58,49 +58,51 @@ export default function DashboardPage() {
       const d = await res.json();
       if (d.ok) {
         addToast("success", "Demo data loaded! Refreshing...");
-        dashboard.get(token).then(data => { setData(data); setSeeding(false); }).catch(() => setSeeding(false));
+        dashboard.get(token).then((next) => { setData(next); setSeeding(false); }).catch(() => setSeeding(false));
       } else {
         addToast("error", d.error || "Failed to seed demo data");
         setSeeding(false);
       }
-    } catch { addToast("error", "Failed to seed demo data"); setSeeding(false); }
+    } catch {
+      addToast("error", "Failed to seed demo data");
+      setSeeding(false);
+    }
   };
 
   useEffect(() => {
     if (!token) { router.push("/auth/login"); return; }
-    dashboard.get(token).then(d => { setData(d); setLoading(false); setLastUpdate(new Date()); }).catch((err) => { setError(err?.message || "Failed to load dashboard data"); setLoading(false); });
+    dashboard.get(token)
+      .then((d) => { setData(d); setLoading(false); setLastUpdate(new Date()); })
+      .catch((err) => { setError(err?.message || "Failed to load dashboard data"); setLoading(false); });
   }, [token, router]);
 
   useEffect(() => {
     if (!token) return;
     const iv = setInterval(() => {
-      dashboard.get(token).then(d => { setData(d); setLastUpdate(new Date()); }).catch(() => {});
+      dashboard.get(token).then((d) => { setData(d); setLastUpdate(new Date()); }).catch(() => {});
     }, 30000);
     return () => clearInterval(iv);
   }, [token]);
 
-  // Fetch syncbrain stats
   useEffect(() => {
     if (!token) return;
     fetch("/api/syncbrain", { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d) setSyncbrainStats(d); })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d) setSyncbrainStats(d); })
       .catch((err) => { setError(err?.message || "Failed to load SyncBrain stats"); });
   }, [token]);
 
-  // Fetch signal stats
   useEffect(() => {
     if (!token) return;
     fetch("/api/signals", { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d) setSignalStats(d); })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d) setSignalStats(d); })
       .catch((err) => { setError(err?.message || "Failed to load signal stats"); });
   }, [token]);
 
-  // Live agent events: refresh dashboard state and surface activity toasts.
   useEffect(() => {
     if (!token) return;
-    const refresh = () => dashboard.get(token).then(d => { setData(d); setLastUpdate(new Date()); }).catch(() => {});
+    const refresh = () => dashboard.get(token).then((d) => { setData(d); setLastUpdate(new Date()); }).catch(() => {});
     const unsubs = [
       subscribe(EVENTS.AGENT_STARTED, (payload) => {
         const p = payload as { agentType?: string };
@@ -120,7 +122,7 @@ export default function DashboardPage() {
       subscribe(EVENTS.BID_PLACED, () => refresh()),
       subscribe(EVENTS.SIGNAL_ENRICHED, () => refresh()),
     ];
-    return () => unsubs.forEach(u => u?.());
+    return () => unsubs.forEach((u) => u?.());
   }, [token, subscribe, addToast]);
 
   const agents = data?.agents || storeAgents;
@@ -138,14 +140,15 @@ export default function DashboardPage() {
       });
       if (res.ok) {
         addToast("success", `Agent set to ${next}`);
-        dashboard.get(token).then(d => { setData(d); setLastUpdate(new Date()); }).catch(() => {});
+        dashboard.get(token).then((d) => { setData(d); setLastUpdate(new Date()); }).catch(() => {});
       } else {
         addToast("error", "Failed to update agent");
       }
-    } catch { addToast("error", "Failed to update agent"); }
+    } catch {
+      addToast("error", "Failed to update agent");
+    }
   };
 
-  // Derive honest signal quality metrics from the real stats payload
   const enrichmentRate = signalStats && signalStats.totalSignals > 0
     ? Math.round(((signalStats.processedSignals ?? 0) / Math.max(signalStats.totalSignals, 1)) * 1000) / 10
     : null;
@@ -155,24 +158,36 @@ export default function DashboardPage() {
   return (
     <DashboardLayout>
       <WelcomeOverlay />
-      <div className="p-[clamp(14px,3vw,28px)] max-w-[1400px]">
+      <div className="mx-auto max-w-[1440px] space-y-6 p-4 sm:p-6 lg:p-8">
         {/* Header */}
-        <div className="page-header-row">
+        <div className="flex flex-col gap-4 border-b pb-5 sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: K.g700 }}>
           <div className="min-w-0">
-            <h1 className="font-mono font-bold text-[clamp(16px,2.5vw,20px)] text-t1 tracking-tight mb-1">Command Center</h1>
-            <p className="font-mono text-caption text-t3 overflow-hidden text-ellipsis whitespace-nowrap">
-              {loading ? <span className="inline-flex items-center gap-1.5"><span className="animate-spin w-3 h-3 border-2 border-t-transparent rounded-full shrink-0" style={{ borderColor: `${K.blue}40`, borderTopColor: K.blue }} /><span className="font-mono text-caption text-t3">Loading...</span></span> : `Live · ${data?.system?.status || "nominal"} · ${data?.system?.agentsRunning || 0} agents · ${lastUpdate.toLocaleTimeString()}`}
+            <p className="mb-2 text-caption font-semibold uppercase tracking-[0.14em]" style={{ color: K.t3 }}>Operations overview</p>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl" style={{ color: K.t1 }}>Command Center</h1>
+            <p className="mt-2 text-sm" style={{ color: K.t2 }}>
+              {loading ? (
+                <span className="inline-flex items-center gap-2">
+                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-t-transparent" style={{ borderColor: `${K.blue}35`, borderTopColor: K.blue }} />
+                  Loading live workspace data...
+                </span>
+              ) : (
+                <>
+                  Live system status: <span style={{ color: K.t1, fontWeight: 500 }}>{data?.system?.status || "nominal"}</span>
+                  {" · "}{data?.system?.agentsRunning || 0} agents active
+                  {" · "}Updated {lastUpdate.toLocaleTimeString()}
+                </>
+              )}
             </p>
           </div>
-          <div className="page-header-actions">
-            {connected && <Badge color={K.mint} dot>SSE</Badge>}
-            <Button size="sm" variant="ghost" onClick={() => dashboard.get(token!).then(d => { setData(d); setLastUpdate(new Date()); })}>↻ Refresh</Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge color={connected ? K.mint : K.warn} dot pulse={connected}>{connected ? "Live stream connected" : "Stream standby"}</Badge>
+            <Button size="sm" variant="secondary" onClick={() => token && dashboard.get(token).then((d) => { setData(d); setLastUpdate(new Date()); })}>Refresh</Button>
           </div>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-sm" style={{ background: `${K.danger}12`, border: `1px solid ${K.danger}40` }}>
-            <p className="font-mono text-caption" style={{ color: K.tDanger }}>{error}</p>
+          <div className="rounded-md px-4 py-3" style={{ background: `${K.danger}10`, border: `1px solid ${K.danger}35` }}>
+            <p className="text-sm font-medium" style={{ color: K.tDanger }}>{error}</p>
           </div>
         )}
 
@@ -180,171 +195,236 @@ export default function DashboardPage() {
 
         {/* KPI Row */}
         <ErrorBoundary>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-            <StatCard label="Platform ROAS" value={data ? `${data.kpis.roas.value}×` : "—"} delta={data?.kpis.roas.delta ?? undefined} accent={K.mint} loading={loading} />
-            <StatCard label="Total Ad Spend" value={data ? `$${fmt(data.kpis.spend.value)}` : "—"} delta={data?.kpis.spend.delta ?? undefined} accent={K.blue} loading={loading} />
-            <StatCard label="Avg LTV Signal" value={data ? `$${data.kpis.ltv.value}` : "—"} delta={data?.kpis.ltv.delta ?? undefined} accent={K.gold} loading={loading} />
-            <StatCard label="Wallet Balance" value={`$${fmt(balance)}`} accent={K.gold} sub={data ? `${cardCount} virtual card(s)` : undefined} loading={loading} />
+          <section aria-label="Key metrics">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2 className="text-sm font-semibold" style={{ color: K.t1 }}>Performance summary</h2>
+              <p className="text-xs" style={{ color: K.t3 }}>Real-time operational metrics</p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <StatCard label="Platform ROAS" value={data ? `${data.kpis.roas.value}×` : "—"} delta={data?.kpis.roas.delta ?? undefined} accent={K.mint} loading={loading} />
+              <StatCard label="Total Ad Spend" value={data ? `$${fmt(data.kpis.spend.value)}` : "—"} delta={data?.kpis.spend.delta ?? undefined} accent={K.blue} loading={loading} />
+              <StatCard label="Avg LTV Signal" value={data ? `$${data.kpis.ltv.value}` : "—"} delta={data?.kpis.ltv.delta ?? undefined} accent={K.gold} loading={loading} />
+              <StatCard label="Wallet Balance" value={`$${fmt(balance)}`} accent={K.gold} sub={data ? `${cardCount} virtual card(s)` : undefined} loading={loading} />
+            </div>
+          </section>
+        </ErrorBoundary>
+
+        {/* Main Grid */}
+        <ErrorBoundary>
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+            <Card padding={0} className="xl:col-span-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4" style={{ borderColor: K.g700 }}>
+                <div>
+                  <h2 className="text-base font-semibold" style={{ color: K.t1 }}>Active campaigns</h2>
+                  <p className="mt-1 text-sm" style={{ color: K.t3 }}>Performance and budget pacing across live campaigns.</p>
+                </div>
+                <Button size="sm" variant="ghost" onClick={() => router.push("/dashboard/campaigns")}>View all campaigns</Button>
+              </div>
+              <ScrollableTable>
+                <div className="min-w-[620px]">
+                  <div className="grid grid-cols-[minmax(220px,1.6fr)_120px_90px_100px] gap-4 border-b px-5 py-3" style={{ borderColor: K.g700, background: K.g950 }}>
+                    {["Campaign", "Status", "ROAS", "Spend"].map((h) => (
+                      <span key={h} className="text-caption font-semibold uppercase tracking-[0.08em]" style={{ color: K.t3 }}>{h}</span>
+                    ))}
+                  </div>
+                  {(data?.campaigns || []).slice(0, 6).map((c, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      className="grid w-full grid-cols-[minmax(220px,1.6fr)_120px_90px_100px] gap-4 border-b px-5 py-4 text-left transition-colors last:border-b-0 hover:bg-black/[0.015]"
+                      style={{ borderColor: K.g800 }}
+                      onClick={() => router.push("/dashboard/campaigns")}
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium" style={{ color: K.t1 }}>{c.name}</p>
+                        <div className="mt-2 flex items-center gap-3">
+                          <div className="min-w-0 flex-1">
+                            <ProgressBar value={c.budget > 0 ? (c.spend / c.budget) * 100 : 0} color={K.blue} height={4} label={`${c.name} budget used`} />
+                          </div>
+                          <span className="shrink-0 text-xs tabular-nums" style={{ color: K.t3 }}>{c.budget > 0 ? Math.round((c.spend / c.budget) * 100) : 0}%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center"><StatusBadge status={c.status} /></div>
+                      <span className="flex items-center text-sm font-semibold tabular-nums" style={{ color: c.roas >= 4 ? K.tMint : c.roas >= 2 ? K.tWarn : K.tDanger }}>{c.roas}×</span>
+                      <span className="flex items-center text-sm tabular-nums" style={{ color: K.t2 }}>${fmt(c.spend)}</span>
+                    </button>
+                  ))}
+                  {!loading && (data?.campaigns || []).length === 0 && (
+                    <div className="px-5 py-10 text-center">
+                      <p className="text-sm font-medium" style={{ color: K.t1 }}>No campaigns yet</p>
+                      <p className="mt-1 text-sm" style={{ color: K.t3 }}>Create or sync campaigns to see performance here.</p>
+                    </div>
+                  )}
+                  {loading && [1, 2, 3].map((i) => (
+                    <div key={i} className="border-b px-5 py-4 last:border-b-0" style={{ borderColor: K.g800 }}>
+                      <div className="h-4 w-[45%] rounded bg-black/[0.06]" />
+                      <div className="mt-3 h-2 w-[75%] rounded bg-black/[0.04]" />
+                    </div>
+                  ))}
+                </div>
+              </ScrollableTable>
+            </Card>
+
+            <Card padding={0}>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4" style={{ borderColor: K.g700 }}>
+                <div>
+                  <h2 className="text-base font-semibold" style={{ color: K.t1 }}>AI agents</h2>
+                  <p className="mt-1 text-sm" style={{ color: K.t3 }}>Automation health and current workload.</p>
+                </div>
+                <Badge color={K.mint} dot pulse>{agents.filter((a: Record<string, unknown>) => a.status === "running").length} running</Badge>
+              </div>
+              <div className="space-y-3 p-4">
+                {agents.map((agent: Record<string, unknown>) => (
+                  <div key={agent.id as string} className="rounded-lg border p-4" style={{ borderColor: K.g700, background: K.g950 }}>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: agent.color as string }} />
+                          <p className="truncate text-sm font-semibold" style={{ color: K.t1 }}>{agent.name as string}</p>
+                        </div>
+                        <p className="mt-1 text-xs leading-5" style={{ color: K.t3 }}>{agent.task as string}</p>
+                      </div>
+                      <StatusBadge status={agent.status as string} />
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-3">
+                      <span className="text-xs font-medium" style={{ color: textSafe(agent.color as string) }}>{agent.metric as string}</span>
+                      <Button size="xs" variant="ghost" onClick={() => handleToggleAgent(agent.id as string, agent.status as string)}>
+                        {agent.status === "running" ? "Pause" : "Resume"}
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+                {!loading && agents.length === 0 && (
+                  <p className="py-6 text-center text-sm" style={{ color: K.t3 }}>No agents available.</p>
+                )}
+              </div>
+            </Card>
           </div>
         </ErrorBoundary>
 
-        {/* Main Grid: Campaigns + Agents */}
+        {/* Secondary Grid */}
         <ErrorBoundary>
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(280px,320px)] gap-3 mb-3">
-          <Card padding={0}>
-            <div className="px-5 py-[14px] border-b border-kcardborder flex items-center justify-between gap-2 flex-wrap">
-              <h2 className="font-mono font-bold text-small text-t1">Active Campaigns</h2>
-              <Button size="sm" onClick={() => router.push("/dashboard/campaigns")}>View All →</Button>
-            </div>
-            {/* Table header */}
-            <ScrollableTable>
-              <div className="min-w-[500px]">
-                <div className="grid grid-cols-[1fr_65px_65px_65px] gap-2 px-5 py-2 border-b border-kcardborder bg-g950">
-              {["NAME", "STATUS", "ROAS", "SPEND"].map(h => (
-                <span key={h} className="font-mono text-caption tracking-widest text-t3">{h}</span>
-              ))}
-            </div>
-            {/* Table rows */}
-            {(data?.campaigns || []).slice(0, 5).map((c, i) => (
-              <div key={i} className="grid grid-cols-[1fr_65px_65px_65px] gap-2 px-5 py-3 border-b border-g900 items-center cursor-pointer hover:bg-kcardhover transition-colors"
-                onClick={() => router.push("/dashboard/campaigns")}>
-                <div className="min-w-0">
-                  <p className="font-mono text-xs font-bold text-t1 mb-[3px] overflow-hidden text-ellipsis whitespace-nowrap">{c.name}</p>
-                  <ProgressBar value={c.budget > 0 ? (c.spend / c.budget) * 100 : 0} color={K.blue} height={3} label={`${c.name} budget used`} />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <Card padding={20}>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-caption font-semibold uppercase tracking-[0.1em]" style={{ color: K.t3 }}>SyncBrain</p>
+                  <h3 className="mt-1 text-base font-semibold" style={{ color: K.t1 }}>AI routing</h3>
                 </div>
-                <StatusBadge status={c.status} />
-                <span className={`font-mono text-xs font-bold ${c.roas >= 4 ? "text-kmint" : c.roas >= 2 ? "text-kwarn" : "text-kdanger"}`}>{c.roas}×</span>
-                <span className="font-mono text-caption text-t2">${fmt(c.spend)}</span>
+                <Badge color={connected ? K.green : K.t3} dot pulse={connected}>{connected ? "Live" : "Standby"}</Badge>
               </div>
-            ))}
-            {loading && [1, 2, 3].map(i => (
-              <div key={i} className="px-5 py-3 border-b border-g900">
-                <div className="h-[14px] w-[60%] bg-g850 rounded-kdls mb-[6px]" />
-                <div className="h-[3px] w-[80%] bg-g850 rounded-kdls" />
+              <div className="mt-4">
+                {connected ? (
+                  <AIThinking label="Routing tasks across available AI models..." />
+                ) : (
+                  <p className="text-sm leading-6" style={{ color: K.t3 }}>Live routing activity will appear here when the event stream is connected.</p>
+                )}
               </div>
-            ))}
+              <div className="mt-4 space-y-3">
+                {[
+                  { l: "Agent actions (1h)", v: syncbrainStats ? String(syncbrainStats.routingPerMin ?? 0) : "—" },
+                  { l: "Active agent types", v: syncbrainStats?.agentTypes ? String(syncbrainStats.agentTypes.reduce((s, a) => s + a.count, 0)) : "—" },
+                  { l: "Tokens today", v: syncbrainStats ? fmt(syncbrainStats.totalTokens ?? 0) : "—" },
+                ].map((m) => (
+                  <div key={m.l} className="flex items-center justify-between gap-3 border-b pb-2 last:border-b-0 last:pb-0" style={{ borderColor: K.g800 }}>
+                    <span className="text-sm" style={{ color: K.t3 }}>{m.l}</span>
+                    <span className="text-sm font-semibold tabular-nums" style={{ color: K.t1 }}>{m.v}</span>
+                  </div>
+                ))}
               </div>
-            </ScrollableTable>
-          </Card>
+              <div className="mt-4">
+                <Button size="sm" variant="ghost" onClick={() => router.push("/dashboard/syncbrain")}>Open SyncBrain</Button>
+              </div>
+            </Card>
 
-          <Card accent={K.blue}>
-            <div className="page-header-row">
-              <h2 className="font-mono font-bold text-small text-t1">AI Agents</h2>
-              <Badge color={K.mint} dot pulse>{agents.filter((a: Record<string, unknown>) => a.status === "running").length} RUNNING</Badge>
-            </div>
-            {agents.map((agent: Record<string, unknown>) => (
-              <div key={agent.id as string} className="p-[10px] mb-2 bg-g850 rounded-kdls border border-g800"
-                style={{ borderColor: agent.status === "running" ? `${agent.color as string}30` : undefined }}>
-                <div className="flex items-center justify-between mb-[5px]">
-                  <span className="font-mono text-xs font-bold text-t1">{agent.name as string}</span>
-                  <StatusBadge status={agent.status as string} />
+            <Card padding={20}>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-caption font-semibold uppercase tracking-[0.1em]" style={{ color: K.t3 }}>Signals</p>
+                  <h3 className="mt-1 text-base font-semibold" style={{ color: K.t1 }}>Signal quality</h3>
                 </div>
-                <p className="font-mono text-caption text-t3 mb-[6px] overflow-hidden text-ellipsis whitespace-nowrap">{agent.task as string}</p>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-caption font-bold" style={{ color: textSafe(agent.color as string) }}>{agent.metric as string}</span>
-                  <Button size="xs" variant="ghost" onClick={() => handleToggleAgent(agent.id as string, agent.status as string)}>{agent.status === "running" ? "Pause" : "Resume"}</Button>
-                </div>
+                <Badge color={connected ? K.teal : K.t3} dot pulse={connected}>{connected ? "Live" : "Standby"}</Badge>
               </div>
-            ))}
-          </Card>
-        </div>
-        </ErrorBoundary>
-
-        {/* Bottom 3-column: SyncBrain, Signal, Wallet */}
-        <ErrorBoundary>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <Card accent={K.green}>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-xl text-kgreen">⬡</span>
-              <h3 className="font-mono font-bold text-small text-t1">SyncBrain™</h3>
-              <Badge color={connected ? K.green : K.t3} dot pulse={connected}>{connected ? "LIVE" : "STANDBY"}</Badge>
-            </div>
-            {connected ? (
-              <AIThinking label="Routing AI tasks across GPT-4o-mini and GPT-4o..." />
-            ) : (
-              <p className="font-mono text-caption text-t3">Stream standby — connect to view live routing.</p>
-            )}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
-              {[
-                { l: "Agent actions (1h)", v: syncbrainStats ? String(syncbrainStats.routingPerMin ?? 0) : "—" },
-                { l: "Agents", v: syncbrainStats?.agentTypes ? String(syncbrainStats.agentTypes.reduce((s, a) => s + a.count, 0)) : "—" },
-                { l: "Tokens today", v: syncbrainStats ? fmt(syncbrainStats.totalTokens ?? 0) : "—" },
-              ].map(m => (
-                <div key={m.l} className="p-2 bg-g850 rounded-kdls">
-                  <p className="font-mono text-caption text-t3 mb-[3px]">{m.l}</p>
-                  <p className="font-mono text-xs font-bold text-kgreen">{m.v}</p>
-                </div>
-              ))}
-            </div>
-            <Button size="sm" variant="ghost" className="mt-3" onClick={() => router.push("/dashboard/syncbrain")}>Open SyncBrain →</Button>
-          </Card>
-
-          <Card accent={K.teal}>
-            <div className="page-header-row">
-              <h3 className="font-mono font-bold text-small text-t1">Signal Quality</h3>
-              <Badge color={connected ? K.teal : K.t3} dot pulse={connected}>{connected ? "LIVE" : "STANDBY"}</Badge>
-            </div>
-            {[
-              { l: "Enrichment rate", v: enrichmentRate, c: K.mint, display: enrichmentRate !== null ? `${enrichmentRate}%` : "—", bar: enrichmentRate },
-              { l: "Avg LTV", v: avgLtvSignal, c: K.gold, display: avgLtvSignal !== null ? `$${avgLtvSignal}` : "—", bar: null },
-              { l: "Today's signals", v: signalStats?.todaySignals ?? null, c: K.blue, display: signalStats ? String(signalStats.todaySignals) : "—", bar: null },
-              { l: "Fraud blocked (today)", v: fraudBlockedToday, c: K.danger, display: fraudBlockedToday !== null ? String(fraudBlockedToday) : "—", bar: null },
-            ].map(m => (
-              <div key={m.l} className="mb-[10px]">
-                <div className="flex justify-between mb-[3px]">
-                  <span className="font-mono text-caption text-t3">{m.l}</span>
-                  <span className="font-mono text-xs font-bold" style={{ color: textSafe(m.c) }}>{m.display}</span>
-                </div>
-                {m.bar !== null && <ProgressBar value={Math.min(100, m.bar)} color={m.c} glow height={4} label={`${m.l} metric`} />}
+              <div className="mt-5 space-y-4">
+                {[
+                  { l: "Enrichment rate", c: K.mint, display: enrichmentRate !== null ? `${enrichmentRate}%` : "—", bar: enrichmentRate },
+                  { l: "Average LTV", c: K.gold, display: avgLtvSignal !== null ? `$${avgLtvSignal}` : "—", bar: null },
+                  { l: "Today's signals", c: K.blue, display: signalStats ? String(signalStats.todaySignals) : "—", bar: null },
+                  { l: "Fraud blocked today", c: K.danger, display: fraudBlockedToday !== null ? String(fraudBlockedToday) : "—", bar: null },
+                ].map((m) => (
+                  <div key={m.l}>
+                    <div className="mb-2 flex items-center justify-between gap-3">
+                      <span className="text-sm" style={{ color: K.t3 }}>{m.l}</span>
+                      <span className="text-sm font-semibold tabular-nums" style={{ color: textSafe(m.c) }}>{m.display}</span>
+                    </div>
+                    {m.bar !== null && <ProgressBar value={Math.min(100, m.bar)} color={m.c} height={6} label={`${m.l} metric`} />}
+                  </div>
+                ))}
               </div>
-            ))}
-          </Card>
+            </Card>
 
-          <Card>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-lead">📖</span>
-              <p className="font-mono text-caption tracking-widest text-t3">QUICK START GUIDES</p>
-            </div>
-            <button key="seed" onClick={handleSeedDemo} disabled={seeding}
-              className="w-full flex items-center gap-2 py-2 px-2 rounded-sm mb-1 cursor-pointer transition-all duration-150"
-              style={{ background: "transparent", border: `1px solid ${K.gold}40`, opacity: seeding ? 0.6 : 1 }}
-              onMouseEnter={e => { e.currentTarget.style.background = K.g800; e.currentTarget.style.borderColor = K.g600; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = `${K.gold}40`; }}>
-              <span className="text-caption">{seeding ? "⏳" : "🚀"}</span>
-              <span className="font-mono text-caption text-t3 flex-1 text-left">{seeding ? "Loading demo data..." : "Load demo data"}</span>
-              <span className="font-mono text-caption" style={{ color: K.tGold }}>↻</span>
-            </button>
-            {[
-              { label: "Connect your first ad account", href: "/dashboard/guides/connect-accounts", icon: "🔗" },
-              { label: "Run your first bid cycle", href: "/dashboard/guides/first-bid-cycle", icon: "⚡" },
-              { label: "Set up LTV enrichment", href: "/dashboard/guides/ltv-enrichment", icon: "📈" },
-            ].map(g => (
-              <button key={g.href} onClick={() => router.push(g.href)}
-                className="w-full flex items-center gap-2 py-2 px-2 rounded-sm mb-1 cursor-pointer transition-all duration-150"
-                style={{ background: "transparent", border: `1px solid ${K.g700}` }}
-                onMouseEnter={e => { e.currentTarget.style.background = K.g800; e.currentTarget.style.borderColor = K.g600; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = K.g700; }}>
-                <span className="text-caption">{g.icon}</span>
-                <span className="font-mono text-caption text-t3 flex-1 text-left">{g.label}</span>
-                <span className="font-mono text-caption" style={{ color: K.tBlue }}>→</span>
-              </button>
-            ))}
-          </Card>
+            <Card padding={20}>
+              <p className="text-caption font-semibold uppercase tracking-[0.1em]" style={{ color: K.t3 }}>Quick actions</p>
+              <h3 className="mt-1 text-base font-semibold" style={{ color: K.t1 }}>Getting started</h3>
+              <div className="mt-4 space-y-2">
+                <button
+                  type="button"
+                  onClick={handleSeedDemo}
+                  disabled={seeding}
+                  className="flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-3 text-left transition-colors hover:bg-black/[0.02] disabled:opacity-60"
+                  style={{ borderColor: K.g700, background: K.g950 }}
+                >
+                  <div>
+                    <p className="text-sm font-medium" style={{ color: K.t1 }}>{seeding ? "Loading demo data..." : "Load demo data"}</p>
+                    <p className="mt-0.5 text-xs" style={{ color: K.t3 }}>Populate the workspace with sample records.</p>
+                  </div>
+                  <span className="text-sm" style={{ color: K.tGold }}>↻</span>
+                </button>
+                {[
+                  { label: "Connect your first ad account", description: "Link a platform to start syncing.", href: "/dashboard/guides/connect-accounts" },
+                  { label: "Run your first bid cycle", description: "Validate automated bidding flow.", href: "/dashboard/guides/first-bid-cycle" },
+                  { label: "Set up LTV enrichment", description: "Improve signal quality and outcomes.", href: "/dashboard/guides/ltv-enrichment" },
+                ].map((g) => (
+                  <button
+                    key={g.href}
+                    type="button"
+                    onClick={() => router.push(g.href)}
+                    className="flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-3 text-left transition-colors hover:bg-black/[0.02]"
+                    style={{ borderColor: K.g700, background: "transparent" }}
+                  >
+                    <div>
+                      <p className="text-sm font-medium" style={{ color: K.t1 }}>{g.label}</p>
+                      <p className="mt-0.5 text-xs" style={{ color: K.t3 }}>{g.description}</p>
+                    </div>
+                    <span className="text-sm" style={{ color: K.t3 }}>→</span>
+                  </button>
+                ))}
+              </div>
+            </Card>
 
-          <Card accent={K.gold} glow={K.gold}>
-            <div className="mb-[14px]">
-              <p className="font-mono text-caption tracking-widest text-t3 mb-[6px]">WALLET BALANCE</p>
-              <p className="font-mono text-[clamp(24px,4vw,32px)] font-bold text-kgold">${fmt(balance)}</p>
-              <p className="font-mono text-caption text-t3 mt-1">{cardCount} virtual card(s) issued</p>
-            </div>
-            <div className="mt-[14px] flex gap-2">
-              <Button variant="mint" size="sm" full onClick={() => router.push("/dashboard/wallet")}>↑ Top Up</Button>
-              <Button variant="ghost" size="sm" onClick={() => router.push("/dashboard/wallet")}>Details →</Button>
-            </div>
-          </Card>
-        </div>
+            <Card padding={20} accent={K.gold}>
+              <p className="text-caption font-semibold uppercase tracking-[0.1em]" style={{ color: K.t3 }}>Wallet</p>
+              <h3 className="mt-1 text-base font-semibold" style={{ color: K.t1 }}>Available balance</h3>
+              <div className="mt-5">
+                <p className="text-3xl font-semibold tracking-tight tabular-nums" style={{ color: K.t1 }}>${fmt(balance)}</p>
+                <p className="mt-2 text-sm" style={{ color: K.t3 }}>{cardCount} virtual card{cardCount === 1 ? "" : "s"} issued</p>
+              </div>
+              <div className="mt-6 rounded-lg border p-4" style={{ borderColor: K.g700, background: K.g950 }}>
+                <div className="flex items-center justify-between text-sm">
+                  <span style={{ color: K.t3 }}>Funding status</span>
+                  <span className="font-medium" style={{ color: K.tMint }}>Ready</span>
+                </div>
+                <p className="mt-2 text-xs leading-5" style={{ color: K.t3 }}>Manage top-ups, cards, and billing controls from the wallet.</p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button variant="primary" size="sm" onClick={() => router.push("/dashboard/wallet")}>Top up</Button>
+                <Button variant="ghost" size="sm" onClick={() => router.push("/dashboard/wallet")}>View details</Button>
+              </div>
+            </Card>
+          </div>
         </ErrorBoundary>
       </div>
     </DashboardLayout>
   );
 }
+
