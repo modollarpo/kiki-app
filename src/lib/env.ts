@@ -91,10 +91,10 @@ export function validateEnvironment(): { valid: boolean; errors: string[]; warni
   }
 
   // Validate ENCRYPTION_KEY
-  const encKey = process.env.ENCRYPTION_KEY;
+  const encKey = process.env.ENCRYPTION_KEY?.trim();
   if (encKey) {
-    if (encKey.length !== 64) {
-      warnings.push("ENCRYPTION_KEY should be 64 hex characters (32 bytes). Current length: " + encKey.length);
+    if (!/^[0-9a-fA-F]{64}$/.test(encKey)) {
+      warnings.push("ENCRYPTION_KEY is not 64 hex characters — deriving a 32-byte AES-256 key via SHA-256.");
     }
   } else {
     warnings.push("ENCRYPTION_KEY not set — using random key (OAuth tokens will be lost on restart). Set ENCRYPTION_KEY as a 64-char hex string.");
@@ -216,9 +216,15 @@ export function seedWalletBalance(
 // ── Get Encryption Key (stable across restarts) ───────────
 
 export function getEncryptionKey(): Buffer {
-  const keyHex = process.env.ENCRYPTION_KEY;
-  if (keyHex) {
-    return Buffer.from(keyHex, "hex");
+  const rawKey = process.env.ENCRYPTION_KEY?.trim();
+  if (rawKey) {
+    if (/^[0-9a-fA-F]{64}$/.test(rawKey)) {
+      return Buffer.from(rawKey, "hex");
+    }
+    // Non-hex or non-64-char secret: derive a stable 32-byte AES-256 key
+    // instead of letting Buffer.from(..., "hex") truncate and throw
+    // "Invalid key length".
+    return crypto.createHash("sha256").update(rawKey, "utf8").digest();
   }
   // Fallback: generate random key (WARNING: tokens lost on restart)
   logger.warn("[CRYPTO] No ENCRYPTION_KEY set — generating random key. OAuth tokens will NOT persist across restarts.");
