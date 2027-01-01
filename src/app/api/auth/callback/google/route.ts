@@ -1,11 +1,12 @@
 export const dynamic = "force-dynamic";
 
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { getDb, genId } from "@/lib/db";
 import { getConnector } from "@/lib/connectors";
 import { encryptToken } from "@/lib/connectors/base";
 import { eventBus } from "@/lib/events";
 import { logger } from "@/lib/logger";
+import { redirectToSettings } from "@/lib/oauth-redirect";
 
 interface OAuthStateRow {
   state: string;
@@ -13,14 +14,6 @@ interface OAuthStateRow {
   platform: string;
   code_verifier: string | null;
   expires_at: string;
-}
-
-function redirectToSettings(req: NextRequest, params: Record<string, string>): NextResponse {
-  const url = new URL("/dashboard/settings", req.nextUrl.origin);
-  for (const [k, v] of Object.entries(params)) {
-    url.searchParams.set(k, v);
-  }
-  return NextResponse.redirect(url);
 }
 
 export async function GET(req: NextRequest) {
