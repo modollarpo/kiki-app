@@ -41,7 +41,7 @@ export default function ResetPasswordPage() {
         <div className="inline-block cursor-pointer" onClick={() => router.push("/")}>
           <Image src="/images/kiki.png" alt="KIKI" width={44} height={44} className="block mx-auto mb-3" style={{ margin: 3 }} />
         </div>
-        <p className="font-semibold text-h4 text-t1">KIKI<span className="text-kblue">.</span>Agent</p>
+        <p className="font-semibold text-h4 text-t1">Keekii</p>
       </div>
       <div className="relative w-full max-w-[380px]">
         <Card accent={K.blue}>

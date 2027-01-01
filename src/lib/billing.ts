@@ -522,7 +522,7 @@ export async function handlePaymentFailure(
       if (userEmail) {
         await sendEmail(userEmail, "Payment issue — action required", `
           <div style="font-family:monospace;max-width:480px;margin:0 auto;padding:24px;background:#111827;color:#f9fafb;border-radius:4px;">
-            <h2 style="color:#10b981;margin:0 0 16px;">KIKI<span style="color:#3b82f6;">.</span>Agent</h2>
+            <h2 style="color:#10b981;margin:0 0 16px;">Keekii</h2>
             <p style="font-size:13px;color:#f9fafb;">Hi ${userName},</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;">We were unable to process your latest payment (Invoice: ${invoiceId}). We'll retry in 3 days.</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Please ensure your payment method is up to date to avoid service interruption.</p>
@@ -544,7 +544,7 @@ export async function handlePaymentFailure(
       if (userEmail) {
         await sendEmail(userEmail, "Urgent: Payment failed again", `
           <div style="font-family:monospace;max-width:480px;margin:0 auto;padding:24px;background:#111827;color:#f9fafb;border-radius:4px;">
-            <h2 style="color:#f59e0b;margin:0 0 16px;">KIKI<span style="color:#3b82f6;">.</span>Agent</h2>
+            <h2 style="color:#f59e0b;margin:0 0 16px;">Keekii</h2>
             <p style="font-size:13px;color:#f9fafb;">Hi ${userName},</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Your payment for Invoice ${invoiceId} has failed again. We'll retry once more in 5 days.</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;"><strong style="color:#f59e0b;">Warning:</strong> If the next attempt fails, your account features will be restricted.</p>
@@ -569,7 +569,7 @@ export async function handlePaymentFailure(
       if (userEmail) {
         await sendEmail(userEmail, "Account restricted — payment overdue", `
           <div style="font-family:monospace;max-width:480px;margin:0 auto;padding:24px;background:#111827;color:#f9fafb;border-radius:4px;">
-            <h2 style="color:#ef4444;margin:0 0 16px;">KIKI<span style="color:#3b82f6;">.</span>Agent</h2>
+            <h2 style="color:#ef4444;margin:0 0 16px;">Keekii</h2>
             <p style="font-size:13px;color:#f9fafb;">Hi ${userName},</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Your account has been restricted due to multiple failed payment attempts for Invoice ${invoiceId}.</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Some features are now limited. Update your payment method to restore full access.</p>
@@ -599,7 +599,7 @@ export async function handlePaymentFailure(
       if (userEmail) {
         await sendEmail(userEmail, "Account suspended — payment overdue", `
           <div style="font-family:monospace;max-width:480px;margin:0 auto;padding:24px;background:#111827;color:#f9fafb;border-radius:4px;">
-            <h2 style="color:#ef4444;margin:0 0 16px;">KIKI<span style="color:#3b82f6;">.</span>Agent</h2>
+            <h2 style="color:#ef4444;margin:0 0 16px;">Keekii</h2>
             <p style="font-size:13px;color:#f9fafb;">Hi ${userName},</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Your Keekii account has been suspended due to unresolved payment issues.</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Your campaigns are paused and features are disabled. Contact support to reactivate.</p>

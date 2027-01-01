@@ -358,7 +358,7 @@ export default function MobileAppPage() {
         <div className="h-[52px] flex items-center justify-between px-[18px] shrink-0" style={{ background:K.void, borderBottom:`1px solid ${K.g800}` }}>
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => router.push("/")}>
             <Image src="/images/kiki.png" alt="KIKI" width={22} height={22} style={{ borderRadius:6, margin:2 }} />
-            <span className="font-mono font-bold text-small text-t1">KIKI<span className="text-kblue">.</span>Agent</span>
+            <span className="font-mono font-bold text-small text-t1">Keekii</span>
           </div>
           <div className="flex gap-2 items-center">
             {chatOpen ? (

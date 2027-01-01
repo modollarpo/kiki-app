@@ -95,7 +95,7 @@ export default function RegisterPage() {
         />
         </div>
         <p className="font-semibold text-h4 text-t1">
-          KIKI<span className="text-kblue">.</span>Agent
+          Keekii
         </p>
         <p className="font-sans text-caption tracking-[0.05em] text-t3 mt-1">
           AUTONOMOUS LTV CAMPAIGN PLATFORM
