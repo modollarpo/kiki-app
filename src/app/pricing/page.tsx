@@ -41,7 +41,7 @@ export default function PricingPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
           {PLANS.map(plan => (
-            <div key={plan.id} className="p-8 rounded-sm relative" style={{ background: plan.hot ? K.blueD : K.g900, border: `${plan.hot ? "2px" : "1px"} solid ${plan.hot ? K.blue : K.g800}` }}>
+            <div key={plan.id} className="p-8 rounded-sm relative flex flex-col" style={{ background: plan.hot ? K.blueD : K.g900, border: `${plan.hot ? "2px" : "1px"} solid ${plan.hot ? K.blue : K.g800}` }}>
               {plan.hot && <Badge color={K.blue} className="absolute -top-3 left-1/2 -translate-x-1/2">MOST POPULAR</Badge>}
               <p className="font-semibold text-h3 text-t1 mb-1.5">{plan.name}</p>
               <p className="font-sans text-small text-t3 mb-[22px]">{plan.desc}</p>
@@ -61,7 +61,7 @@ export default function PricingPage() {
                   <span className="font-sans text-small text-t2 leading-[1.4]">{f}</span>
                 </div>
               ))}
-              <div className="mt-5">
+              <div className="mt-auto">
                 {plan.contactOnly ? (
                   <Button variant="gold" full onClick={() => router.push(plan.ctaHref)}>{plan.ctaLabel}</Button>
                 ) : plan.hot ? (

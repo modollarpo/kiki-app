@@ -442,7 +442,7 @@ export default function HomePage() {
             {PLANS.map((p) => (
               <div
                 key={p.name}
-                className="rounded-xl p-7 relative"
+                className="rounded-xl p-7 relative flex flex-col"
                 style={{
                   background: K.g900,
                   border: `1px solid ${p.hot ? K.blue : K.g800}`,
@@ -471,7 +471,7 @@ export default function HomePage() {
                 ) : (
                   <p className="font-semibold text-h1 text-kgold mb-6">Custom</p>
                 )}
-                <Button variant={p.hot ? "primary" : "secondary"} size="md" full onClick={() => router.push(p.price === null ? "/contact" : "/auth/login")}>
+                <Button variant={p.hot ? "primary" : "secondary"} size="md" full className="mt-auto" onClick={() => router.push(p.price === null ? "/contact" : "/auth/login")}>
                   {p.cta} →
                 </Button>
               </div>
