@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — GDPR Compliance
+// Keekii Platform — GDPR Compliance
 // Right to deletion, data export, data retention, consent management
 // ============================================================
 

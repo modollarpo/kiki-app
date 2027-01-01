@@ -1,5 +1,5 @@
 /**
- * KIKI Agent — HTML Document Generator
+ * Keekii — HTML Document Generator
  * Converts markdown business documents to branded HTML with print-to-PDF optimisation.
  *
  * Usage:
@@ -50,7 +50,7 @@ function stripFrontmatter(md) {
 }
 
 async function generateHtml() {
-  console.log("KIKI Agent — HTML Document Generator\n");
+  console.log("Keekii — HTML Document Generator\n");
 
   if (!fs.existsSync(OUTPUT_DIR)) {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -152,7 +152,7 @@ async function generateHtml() {
 function buildIndexPage(entries, date) {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<title>KIKI Agent — Business Document Suite</title>
+<title>Keekii — Business Document Suite</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
@@ -301,7 +301,7 @@ function buildIndexPage(entries, date) {
 </head><body>
 <div class="container">
   <div class="header">
-    <div class="brand">KIKI Agent™</div>
+    <div class="brand">Keekii™</div>
     <div class="tagline">A STOREGRILL INC LTD Company</div>
     <div class="divider"></div>
     <h1>Business Document Suite</h1>
@@ -310,7 +310,7 @@ function buildIndexPage(entries, date) {
 
   <div class="instructions">
     <strong>Print to PDF:</strong> Open each document below, then press <strong>Ctrl+P</strong> (or Cmd+P) and select <strong>Save as PDF</strong>.<br>
-    The documents are pre-formatted with A4 page size, KIKI Agent branding, headers, and footers.<br>
+    The documents are pre-formatted with A4 page size, Keekii branding, headers, and footers.<br>
     For best results, use <strong>Chrome</strong> or <strong>Edge</strong> and enable <strong>"Background graphics"</strong> in print settings.
   </div>
 
@@ -331,7 +331,7 @@ function buildIndexPage(entries, date) {
   </div>
 
   <div class="footer">
-    KIKI Agent™ — A STOREGRILL INC LTD Company<br>
+    Keekii™ — A STOREGRILL INC LTD Company<br>
     Registered in England & Wales<br>
     All documents confidential — not for distribution without authorisation
   </div>

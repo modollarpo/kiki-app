@@ -48,7 +48,7 @@ export default function StatusPage() {
             <span className="animate-kdls-pulse w-2.5 h-2.5 rounded-full inline-block" style={{ background:allOk?K.mint:K.warn }}/>
             <span className="font-sans text-small font-bold" style={{ color:allOk?K.mint:K.warn }}>{allOk ? "ALL SYSTEMS OPERATIONAL" : "DEGRADED PERFORMANCE"}</span>
           </div>
-          <h1 className="font-semibold text-[clamp(22px,4vw,36px)] text-t1 tracking-[-0.025em] mb-2">KIKI Agent Status</h1>
+          <h1 className="font-semibold text-[clamp(22px,4vw,36px)] text-t1 tracking-[-0.025em] mb-2">Keekii Status</h1>
           <p className="font-sans text-caption text-t3">
             {loading ? "Loading live status…" : failed ? "Could not load live status — retrying every 30s" : <>Live status · Updated {updated} ({now.toLocaleTimeString("en-US", { hour12:false })} local)</>}
           </p>

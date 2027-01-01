@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent™ — Prisma Schema: Profit Margin Service
+// Keekii™ — Prisma Schema: Profit Margin Service
 // ============================================================
 
 generator client {

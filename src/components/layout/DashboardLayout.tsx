@@ -364,7 +364,7 @@ const SidebarContent = memo(function SidebarContent({
       <div
         onClick={() => router.push("/")}
         role="link"
-        aria-label="KIKI.Agent™ ENTERPRISE — go to homepage"
+        aria-label="Keekii™ ENTERPRISE — go to homepage"
         style={{
           height: 56,
           display: "flex",

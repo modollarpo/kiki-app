@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Shared Type Definitions
+// Keekii Platform — Shared Type Definitions
 // ============================================================
 
 // ── Auth & Users ─────────────────────────────────────────

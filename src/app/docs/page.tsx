@@ -48,8 +48,8 @@ export default function DocsPage() {
       <div className="max-w-[1060px] mx-auto" style={{ background:K.void, padding:"clamp(40px,6vw,80px) clamp(16px,4vw,48px)" }}>
         <div className="text-center mb-14">
           <p className="font-sans text-micro tracking-[0.06em] text-t4 mb-3.5">DEVELOPER DOCUMENTATION</p>
-          <h1 className="font-semibold text-[clamp(24px,4vw,40px)] text-t1 tracking-[-0.03em] mb-3">KIKI Agent API Reference</h1>
-          <p className="font-sans text-lead text-t3 max-w-[520px] mx-auto mb-7">Everything you need to integrate, extend, and automate the KIKI Agent platform.</p>
+          <h1 className="font-semibold text-[clamp(24px,4vw,40px)] text-t1 tracking-[-0.03em] mb-3">Keekii API Reference</h1>
+          <p className="font-sans text-lead text-t3 max-w-[520px] mx-auto mb-7">Everything you need to integrate, extend, and automate the Keekii platform.</p>
           <div className="flex gap-2.5 justify-center flex-wrap">
             <Button size="lg" onClick={() => router.push("/auth/login")}>Get API Key →</Button>
             <Button variant="secondary" size="lg" onClick={() => window.open("https://github.com/modollarpo/kiki-app", "_blank")}>View on GitHub</Button>

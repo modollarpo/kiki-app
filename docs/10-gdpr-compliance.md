@@ -1,4 +1,4 @@
-# KIKI Agent™ — GDPR Compliance Framework
+# Keekii™ — GDPR Compliance Framework
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales
 
@@ -12,9 +12,9 @@
 
 ## 1. Regulatory Context
 
-KIKI Agent processes personal data of data subjects in the UK and European Economic Area as part of its CAPI enrichment and LTV prediction service. The platform receives conversion events from customers' ecommerce systems, enriches them with predicted lifetime value, and forwards the enriched signal to ad platforms.
+Keekii processes personal data of data subjects in the UK and European Economic Area as part of its CAPI enrichment and LTV prediction service. The platform receives conversion events from customers' ecommerce systems, enriches them with predicted lifetime value, and forwards the enriched signal to ad platforms.
 
-Under UK GDPR, KIKI Agent acts as a **data processor** for its customers (the data controllers), processing personal data on their behalf and under their instruction.
+Under UK GDPR, Keekii acts as a **data processor** for its customers (the data controllers), processing personal data on their behalf and under their instruction.
 
 ### Applicable Legislation
 
@@ -42,14 +42,14 @@ Under UK GDPR, KIKI Agent acts as a **data processor** for its customers (the da
 
 ### 2.2 Special Category Data
 
-KIKI Agent does **not** intentionally process special category data under Article 9 of UK GDPR (race, ethnicity, political opinions, religious beliefs, trade union membership, genetic data, biometric data, health data, sex life, or sexual orientation).
+Keekii does **not** intentionally process special category data under Article 9 of UK GDPR (race, ethnicity, political opinions, religious beliefs, trade union membership, genetic data, biometric data, health data, sex life, or sexual orientation).
 
-Customers are contractually prohibited from sending special category data through the KIKI Agent platform.
+Customers are contractually prohibited from sending special category data through the Keekii platform.
 
 ### 2.3 Data Subjects
 
-- End customers of KIKI Agent's customers (purchasers of goods/services)
-- KIKI Agent's direct customers (account holders, billing contacts)
+- End customers of Keekii's customers (purchasers of goods/services)
+- Keekii's direct customers (account holders, billing contacts)
 - Website visitors (dashboard users, marketing site visitors)
 
 ---
@@ -70,7 +70,7 @@ Customers are contractually prohibited from sending special category data throug
 
 ### 4.1 Data Processing Agreement (DPA)
 
-KIKI Agent enters into a DPA with every customer (data controller) before processing any personal data. The DPA covers:
+Keekii enters into a DPA with every customer (data controller) before processing any personal data. The DPA covers:
 
 | Clause | Detail |
 |--------|--------|
@@ -102,9 +102,9 @@ KIKI Agent enters into a DPA with every customer (data controller) before proces
 
 ## 5. Data Subject Rights (Articles 15–22)
 
-KIKI Agent assists its customers (data controllers) in responding to data subject rights requests:
+Keekii assists its customers (data controllers) in responding to data subject rights requests:
 
-| Right | UK GDPR Article | KIKI Agent's Obligation | Response Time |
+| Right | UK GDPR Article | Keekii's Obligation | Response Time |
 |-------|----------------|------------------------|--------------|
 | Right to be informed | 13–14 | Via Privacy Policy and DPA | N/A — on request |
 | Right of access | 15 | Search and return all data for a data subject | 14 days (to controller) |
@@ -114,7 +114,7 @@ KIKI Agent assists its customers (data controllers) in responding to data subjec
 | Right to data portability | 20 | Export data in machine-readable format | 30 days |
 | Right to object | 21 | Cease processing for direct marketing | 7 days |
 
-**Process:** Controller submits request via KIKI Agent's API or support channel. KIKI Agent fulfils within the timeframes above and confirms completion to controller.
+**Process:** Controller submits request via Keekii's API or support channel. Keekii fulfils within the timeframes above and confirms completion to controller.
 
 ---
 
@@ -157,7 +157,7 @@ KIKI Agent assists its customers (data controllers) in responding to data subjec
 | UK → OpenAI (US via Azure) | Azure DPA + SCCs + Microsoft DPA | ✅ Implemented |
 | UK → Stripe (US) | Standard Contractual Clauses (2021) | ✅ Implemented |
 
-KIKI Agent maintains a Transfer Risk Assessment (TRA) for each third-country transfer, updated annually or on change of law.
+Keekii maintains a Transfer Risk Assessment (TRA) for each third-country transfer, updated annually or on change of law.
 
 ---
 
@@ -212,7 +212,7 @@ KIKI Agent maintains a Transfer Risk Assessment (TRA) for each third-country tra
 | Field | Detail |
 |-------|--------|
 | **Registered name** | STOREGRILL INC LTD |
-| **Trading as** | KIKI Agent |
+| **Trading as** | Keekii |
 | **ICO registration number** | [Pending — to be applied for within Month 1 of UK entity incorporation] |
 | **Fee payable** | £40 (micro-organisation tier — turnover <£632K and <10 staff) |
 | **Renewal** | Annual (by credit/debit card via ICO portal) |
@@ -223,7 +223,7 @@ KIKI Agent maintains a Transfer Risk Assessment (TRA) for each third-country tra
 
 | Milestone | Deadline | Responsible |
 |-----------|----------|-------------|
-| Register KIKI Agent Ltd at Companies House | Week 3 | Co-Founder |
+| Register Keekii Ltd at Companies House | Week 3 | Co-Founder |
 | Register with ICO | Week 4 | Co-Founder |
 | Appoint DPO | Week 4 | Co-Founder + Founder |
 | Complete Data Protection Impact Assessment (DPIA) | Month 2 | Co-Founder + DPO |
@@ -247,4 +247,4 @@ KIKI Agent maintains a Transfer Risk Assessment (TRA) for each third-country tra
 
 ---
 
-*This document is a framework for GDPR compliance. It should be reviewed by a qualified data protection solicitor before implementation. KIKI Agent™ — A STOREGRILL INC LTD Company. Registered in England & Wales.*
+*This document is a framework for GDPR compliance. It should be reviewed by a qualified data protection solicitor before implementation. Keekii™ — A STOREGRILL INC LTD Company. Registered in England & Wales.*

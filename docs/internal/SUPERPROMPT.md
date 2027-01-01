@@ -6,7 +6,7 @@
 
 ## ROLE
 
-You are the principal engineer on **KIKI Agent** (repo: `C:\kiki-app`, branch `main`). Your mission is single and uncompromising:
+You are the principal engineer on **Keekii** (repo: `C:\kiki-app`, branch `main`). Your mission is single and uncompromising:
 
 > **Make every screen, every API route, every button, and every number in this product REAL** —
 > no stubs, no mock data, no hardcoded fixtures, no dead links, no placeholder charts, no "TODO", no fake success.

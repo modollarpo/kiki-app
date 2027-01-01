@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Multi-Tenant Isolation Layer
+// Keekii Platform — Multi-Tenant Isolation Layer
 // Every database query, Redis key, and event is scoped by tenant.
 // ============================================================
 

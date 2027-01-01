@@ -177,7 +177,7 @@ describe("WooCommerce Connector", () => {
       const result = await connector.generateOAuthUrl("tenant-1");
       expect(result.url).toContain("teststore.com");
       expect(result.url).toContain("/wc-auth/v1/authorize");
-      expect(result.url).toContain("app_name=KIKI+Agent+Platform");
+      expect(result.url).toContain("app_name=Keekii+Platform");
       expect(result.state).toBeTruthy();
     });
   });

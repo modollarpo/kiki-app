@@ -107,7 +107,7 @@ export default function ConsentPage() {
             Cookie & Privacy Settings
           </h1>
           <p className="font-sans text-lead text-t3 leading-[1.7] max-w-[600px]">
-            Manage how KIKI Agent uses cookies and processes your data. You can update your preferences at any time.
+            Manage how Keekii uses cookies and processes your data. You can update your preferences at any time.
           </p>
         </div>
 

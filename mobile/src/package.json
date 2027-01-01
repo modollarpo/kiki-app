@@ -1,7 +1,7 @@
 {
   "name": "kiki-mobile",
   "version": "1.0.0",
-  "description": "Enterprise mobile companion for KIKI Agent Platform",
+  "description": "Enterprise mobile companion for Keekii Platform",
   "main": "src/index.ts",
   "scripts": {
     "start": "react-native start",
@@ -97,7 +97,7 @@
     "financial",
     "dashboard"
   ],
-  "author": "KIKI Agent Platform",
+  "author": "Keekii Platform",
   "license": "ISC",
   "repository": {
     "type": "git",

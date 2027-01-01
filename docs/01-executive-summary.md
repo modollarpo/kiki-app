@@ -1,4 +1,4 @@
-# KIKI Agent™
+# Keekii™
 
 ## Autonomous LTV Campaign Execution Platform
 
@@ -24,13 +24,13 @@ The result: **CPA optimisation becomes a race to the bottom.** Advertisers compe
 
 ## The Solution
 
-KIKI Agent intercepts every conversion server-side, applies a proprietary ML model that predicts 90-day LTV in under 38ms, and enriches the signal before it reaches the ad platform. The platform sees the *predicted lifetime value* — not the raw order total — and optimises toward actual customer worth.
+Keekii intercepts every conversion server-side, applies a proprietary ML model that predicts 90-day LTV in under 38ms, and enriches the signal before it reaches the ad platform. The platform sees the *predicted lifetime value* — not the raw order total — and optimises toward actual customer worth.
 
 **Core capability:** A £149 order becomes a £639 signal. The bidding algorithm immediately recognises higher-value lookalike audiences, allocates more budget where LTV is highest, and deprioritises segments with low predicted retention.
 
 ## Technology
 
-KIKI Agent is a production-deployed, multi-agent AI system:
+Keekii is a production-deployed, multi-agent AI system:
 
 | Component | Technology | Performance |
 |---|---|---|
@@ -54,7 +54,7 @@ KIKI Agent is a production-deployed, multi-agent AI system:
 
 ## Business Model
 
-KIKI Agent operates a dual-revenue SaaS model:
+Keekii operates a dual-revenue SaaS model:
 
 **1. Platform Subscription** (monthly recurring)
 - **Growth:** £599/mo — 1 platform, 3 campaigns, 25K AI decisions
@@ -122,7 +122,7 @@ Breakeven achieved in Month 15. Cash-flow positive from Month 18.
 
 ## The Ask
 
-KIKI Agent is seeking:
+Keekii is seeking:
 
 **Pre-Seed (Current — Q3 2026):** £350K
 - 12-month runway
@@ -137,10 +137,10 @@ KIKI Agent is seeking:
 ## Team
 
 **Ariyo Dolapo** — Founder & CEO  
-10+ years in digital industry. Built KIKI Agent from concept to production single-handedly — 75+ API routes, 6 AI agents, 42 dashboard surfaces, production deployment on Azure. Deep expertise in ad-tech infrastructure, real-time bidding systems, and AI model routing.
+10+ years in digital industry. Built Keekii from concept to production single-handedly — 75+ API routes, 6 AI agents, 42 dashboard surfaces, production deployment on Azure. Deep expertise in ad-tech infrastructure, real-time bidding systems, and AI model routing.
 
 **Seeking:** UK-based Co-Founder (Operations & Revenue) to lead commercial strategy, UK entity setup, GDPR compliance, investor relations, and customer acquisition. See Co-Founder Term Sheet for details.
 
 ---
 
-*KIKI Agent™ is a trademark of STOREGRILL INC LTD. Confidential — not for distribution without authorisation.*
+*Keekii™ is a trademark of STOREGRILL INC LTD. Confidential — not for distribution without authorisation.*

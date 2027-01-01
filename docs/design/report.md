@@ -1,6 +1,6 @@
 # Design System & Accessibility Pass
 
-Enterprise design pass for KIKI Agent™, delivered on `feat/design-system` in four
+Enterprise design pass for Keekii™, delivered on `feat/design-system` in four
 commits. Goal: a consistent type scale, self-hosted typography, an accessible
 shared component kit, and WCAG 2.1 AA-clean marketing + dashboard surfaces in
 both themes and at desktop/mobile widths — with no behavioural changes.

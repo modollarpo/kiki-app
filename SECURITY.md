@@ -17,7 +17,7 @@ the issue before any public disclosure.
 
 ## Scope
 
-In scope: the KIKI Agent web application, REST APIs, microservices and the
+In scope: the Keekii web application, REST APIs, microservices and the
 mobile API under this repository.
 
 Out of scope: third-party platforms (Meta, Google, TikTok, Snap, Pinterest,

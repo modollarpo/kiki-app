@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — Slack Interaction Webhook
+// Keekii Platform — Slack Interaction Webhook
 //
 // Receives button click payloads from Slack Block Kit messages
 // (the [Approve] / [Reject] buttons on bid approval messages).

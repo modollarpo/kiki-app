@@ -1,4 +1,4 @@
-# KIKI Agent™ — Enterprise Investor & Venture Studio Pitch Deck
+# Keekii™ — Enterprise Investor & Venture Studio Pitch Deck
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales  
 **Live Platform:** https://keekii.net  
@@ -9,7 +9,7 @@
 
 ## Slide 1 — Title
 
-**KIKI Agent™**  
+**Keekii™**  
 **Autonomous LTV Campaign Execution Platform**
 
 > *"Your £149 order becomes a £639 signal."*
@@ -36,9 +36,9 @@ Modern performance marketing suffers from a structural signal gap:
 
 ## Slide 3 — The Solution: Fraud-First, LTV-Enriched Execution
 
-KIKI Agent™ intercepts conversion and commerce events server-side, filters invalid traffic **before** enrichment, predicts 90-day LTV, and feeds enriched value signals back to ad platforms in real time.
+Keekii™ intercepts conversion and commerce events server-side, filters invalid traffic **before** enrichment, predicts 90-day LTV, and feeds enriched value signals back to ad platforms in real time.
 
-| Dimension | Legacy Ad Stack | KIKI Agent™ |
+| Dimension | Legacy Ad Stack | Keekii™ |
 |---|---|---|
 | **Conversion Signal** | Raw order value (£149) | Predicted 90-day LTV (£639) |
 | **Fraud & IVT Filtering** | Post-hoc reporting or none | **Pre-enrichment scan** (blocks bot/Tor/cloud IVT before CAPI) |
@@ -103,7 +103,7 @@ Built with a **"Native Primary + API Fallback + Zero-Downtime"** architecture:
 
 ## Slide 7 — Verified Engineering Traction (Live Today)
 
-Unlike concept-stage pitches, KIKI Agent™ v2.0.0 is **fully engineered, tested, and deployed**:
+Unlike concept-stage pitches, Keekii™ v2.0.0 is **fully engineered, tested, and deployed**:
 
 | Verification Metric | Verified Status |
 |---|---|
@@ -133,7 +133,7 @@ Targeting the convergence of server-side tracking, AI ad optimisation, and LTV-b
 
 ## Slide 9 — Competitive Landscape
 
-| Capability | KIKI Agent™ | Platform Native (Meta/Google) | Legacy Enterprise (Adobe / Smartly) | Point Tools (Madgicx / Triple Whale) |
+| Capability | Keekii™ | Platform Native (Meta/Google) | Legacy Enterprise (Adobe / Smartly) | Point Tools (Madgicx / Triple Whale) |
 |---|---|---|---|---|
 | **Cross-Platform LTV Signal Enrichment** | **Yes (XGBoost + CAPI)** | No (siloed single-channel) | Partial (batch / complex setup) | Analytics only (no autonomous bidding) |
 | **Fraud-Before-Enrichment Gate** | **Yes (pre-CAPI)** | No | Limited | No |
@@ -214,7 +214,7 @@ Rather than burning capital on cold outbound alone, KIKI scales through **high-l
 
 ## Slide 15 — Contact & Next Steps
 
-**KIKI Agent™ — Autonomous LTV Campaign Execution Platform**  
+**Keekii™ — Autonomous LTV Campaign Execution Platform**  
 *Your £149 order becomes a £639 signal.*
 
 | | |

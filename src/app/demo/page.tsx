@@ -107,7 +107,7 @@ export default function DemoPage() {
             className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
             style={{ color: K.t1, fontFamily: "var(--font-sans)" }}
           >
-            KIKI Agent<span style={{ color: K.tBlue }}>™</span>
+            Keekii<span style={{ color: K.tBlue }}>™</span>
           </h1>
           <p className="text-lg" style={{ color: K.t2, fontFamily: "var(--font-sans)" }}>
             Run the real enrichment pipeline below, or watch the product demo.

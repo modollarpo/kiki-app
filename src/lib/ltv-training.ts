@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Continuous LTV Model Training
+// Keekii Platform — Continuous LTV Model Training
 // Per-tenant model versioning, feature importance, drift detection
 // ============================================================
 

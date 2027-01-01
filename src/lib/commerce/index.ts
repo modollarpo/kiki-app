@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Commerce Connector Registry
+// Keekii Platform — Commerce Connector Registry
 // Central registry of all supported commerce (revenue source)
 // platforms. Independent from ad-platform connectors.
 // ============================================================

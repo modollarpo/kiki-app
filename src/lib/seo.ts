@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 // ─── Shared brand constants ────────────────────────────────
-const BRAND   = "KIKI Agent™";
+const BRAND   = "Keekii™";
 const TAGLINE = "Autonomous LTV Campaign Execution Platform";
 const BASE_URL = "https://keekii.net";
 const OG_IMAGE = `${BASE_URL}/og/default.png`;
@@ -25,9 +25,9 @@ function meta(
     title: fullTitle,
     description,
     keywords: keywords.join(", "),
-    authors: [{ name: "KIKI Agent" }],
-    creator: "KIKI Agent",
-    publisher: "KIKI Agent (STOREGRILL INC LTD)",
+    authors: [{ name: "Keekii" }],
+    creator: "Keekii",
+    publisher: "Keekii (STOREGRILL INC LTD)",
     robots,
     alternates: { canonical: `${BASE_URL}${path}` },
     openGraph: {
@@ -57,7 +57,7 @@ function meta(
 // ─── Marketing ────────────────────────────────────────────
 
 export const homeMetadata = meta(
-  "KIKI Agent™ — Autonomous LTV Campaign Execution Platform",
+  "Keekii™ — Autonomous LTV Campaign Execution Platform",
   "KIKI intercepts every ad conversion, predicts 90-day customer LTV with ML, and feeds enriched signals to Meta, Google, TikTok, and 5 other ad platforms. Bidding, pacing, and creative decisions run autonomously. GDPR & CCPA compliant.",
   [
     "LTV enrichment platform", "CAPI enrichment", "conversion API enrichment",
@@ -71,7 +71,7 @@ export const homeMetadata = meta(
 
 export const featuresMetadata = meta(
   "Platform Features — LTV Enrichment, AI Agents & SyncBrain",
-  "Explore every KIKI Agent feature: ML-powered LTV enrichment (sub-50ms prediction), 6 autonomous AI agents, SyncBrain multi-model routing, real-time fraud & IVT detection, cross-platform attribution, and virtual card spend control.",
+  "Explore every Keekii feature: ML-powered LTV enrichment (sub-50ms prediction), 6 autonomous AI agents, SyncBrain multi-model routing, real-time fraud & IVT detection, cross-platform attribution, and virtual card spend control.",
   [
     "LTV enrichment features", "AI bidding agent", "SyncBrain AI routing",
     "fraud IVT detection", "conversion signal enrichment", "autonomous campaign optimization",
@@ -86,7 +86,7 @@ export const pricingMetadata = meta(
   "Pricing — Starter, Growth & Enterprise Plans",
   "Simple transparent pricing for every stage. Starter from $690/mo, Growth $2,000/mo, Enterprise custom. All plans include signal enrichment engine, fraud protection, and 14-day free trial. No credit card required.",
   [
-    "KIKI Agent pricing", "LTV enrichment cost", "AI ad optimization pricing",
+    "Keekii pricing", "LTV enrichment cost", "AI ad optimization pricing",
     "performance marketing SaaS pricing", "growth plan advertising AI",
     "enterprise ad tech pricing", "CAPI enrichment subscription",
     "ad signal platform pricing", "autonomous bidding platform cost",
@@ -111,7 +111,7 @@ export const enterpriseMetadata = meta(
 
 export const securityMetadata = meta(
   "Security — SOC 2 Programme, GDPR & Zero-Trust Architecture",
-  "KIKI Agent is GDPR and CCPA compliant, with a SOC 2 Type II audit programme in progress. TLS 1.3 encryption in transit, AES-256 at rest, mTLS between microservices, zero-trust RBAC, quarterly penetration testing, and immutable audit logs.",
+  "Keekii is GDPR and CCPA compliant, with a SOC 2 Type II audit programme in progress. TLS 1.3 encryption in transit, AES-256 at rest, mTLS between microservices, zero-trust RBAC, quarterly penetration testing, and immutable audit logs.",
   [
     "GDPR compliant ad tech", "CCPA advertising platform",
     "zero trust ad platform security", "encrypted conversion data",
@@ -126,7 +126,7 @@ export const aboutMetadata = meta(
   "About KIKI — Our Mission, Team & Story",
   "KIKI is a new, founder-led product built by Dolapo Ariyo, a performance marketer who spent a decade optimizing for first-order value instead of real customer LTV. The corporate structure is being finalised.",
   [
-    "KIKI Agent company", "ad tech startup", "LTV enrichment company founder",
+    "Keekii company", "ad tech startup", "LTV enrichment company founder",
     "performance marketing AI company", "advertising AI team",
     "CAPI enrichment startup founders", "ad tech mission statement",
     "programmatic advertising company story",
@@ -135,10 +135,10 @@ export const aboutMetadata = meta(
 );
 
 export const contactMetadata = meta(
-  "Contact — Talk to KIKI Agent Sales or Support",
-  "Get in touch with the KIKI Agent team. Enterprise demos, technical questions, partnership inquiries — we respond within 4 hours. Book a 30-minute call with our team.",
+  "Contact — Talk to Keekii Sales or Support",
+  "Get in touch with the Keekii team. Enterprise demos, technical questions, partnership inquiries — we respond within 4 hours. Book a 30-minute call with our team.",
   [
-    "KIKI Agent contact", "ad tech demo request", "LTV enrichment demo",
+    "Keekii contact", "ad tech demo request", "LTV enrichment demo",
     "book ad platform demo", "enterprise advertising AI sales",
     "CAPI enrichment consultation", "performance marketing AI support",
   ],
@@ -147,7 +147,7 @@ export const contactMetadata = meta(
 
 export const blogMetadata = meta(
   "Blog — Performance Marketing & AI Insights",
-  "Deep-dive articles on LTV enrichment, AI agents for advertising, fraud & IVT prevention, SyncBrain model routing, and campaign optimization strategies from the KIKI Agent team.",
+  "Deep-dive articles on LTV enrichment, AI agents for advertising, fraud & IVT prevention, SyncBrain model routing, and campaign optimization strategies from the Keekii team.",
   [
     "LTV enrichment blog", "ad tech insights", "performance marketing AI articles",
     "CAPI enrichment guide", "AI advertising strategy", "ad fraud prevention tips",
@@ -158,10 +158,10 @@ export const blogMetadata = meta(
 );
 
 export const changelogMetadata = meta(
-  "Changelog — What's New in KIKI Agent",
-  "Track every KIKI Agent update: new AI agent capabilities, enrichment model improvements, platform integrations, bug fixes, and infrastructure upgrades. Updated with every release.",
+  "Changelog — What's New in Keekii",
+  "Track every Keekii update: new AI agent capabilities, enrichment model improvements, platform integrations, bug fixes, and infrastructure upgrades. Updated with every release.",
   [
-    "KIKI Agent changelog", "ad platform updates", "LTV enrichment release notes",
+    "Keekii changelog", "ad platform updates", "LTV enrichment release notes",
     "SyncBrain model updates", "new ad platform features", "bidding agent release",
   ],
   { path: "/changelog", type: "article" }
@@ -170,16 +170,16 @@ export const changelogMetadata = meta(
 // ─── Auth ─────────────────────────────────────────────────
 
 export const loginMetadata = meta(
-  "Sign In — KIKI Agent Dashboard",
-  "Sign in to your KIKI Agent account. Access the Command Center, live signal stream, AI agents, wallet, and campaign analytics. SSO supported for enterprise teams.",
-  ["KIKI Agent login", "ad platform sign in", "marketing AI dashboard login"],
+  "Sign In — Keekii Dashboard",
+  "Sign in to your Keekii account. Access the Command Center, live signal stream, AI agents, wallet, and campaign analytics. SSO supported for enterprise teams.",
+  ["Keekii login", "ad platform sign in", "marketing AI dashboard login"],
   { path: "/auth/login", robots: "noindex,nofollow" }
 );
 
 export const registerMetadata = meta(
   "Create Account — Start Your Free Trial",
-  "Create your KIKI Agent account and start your 14-day free trial. No credit card required. Access LTV enrichment, AI agents, and autonomous campaign optimization.",
-  ["KIKI Agent signup", "ad platform free trial", "create account"],
+  "Create your Keekii account and start your 14-day free trial. No credit card required. Access LTV enrichment, AI agents, and autonomous campaign optimization.",
+  ["Keekii signup", "ad platform free trial", "create account"],
   { path: "/auth/register", robots: "noindex,nofollow" }
 );
 
@@ -187,7 +187,7 @@ export const registerMetadata = meta(
 
 export const dashboardMetadata = meta(
   "Command Center — Dashboard Overview",
-  "Your KIKI Agent Command Center: live ROAS, CAC, LTV metrics, active AI agent status, campaign performance, signal quality, and wallet balance — all in one view.",
+  "Your Keekii Command Center: live ROAS, CAC, LTV metrics, active AI agent status, campaign performance, signal quality, and wallet balance — all in one view.",
   ["ad platform dashboard", "ROAS dashboard", "LTV enrichment dashboard"],
   { path: "/dashboard", robots: "noindex,nofollow" }
 );
@@ -236,21 +236,21 @@ export const analyticsMetadata = meta(
 
 export const oaasMetadata = meta(
   "OaaS — Optimization as a Service Tasks",
-  "Review and approve autonomous optimization recommendations from KIKI Agent: budget shifts, audience expansions, bid adjustments, and creative rotations — with full reasoning transparency.",
+  "Review and approve autonomous optimization recommendations from Keekii: budget shifts, audience expansions, bid adjustments, and creative rotations — with full reasoning transparency.",
   ["optimization as a service", "autonomous optimization tasks", "OaaS marketing"],
   { path: "/dashboard/oaas", robots: "noindex,nofollow" }
 );
 
 export const adminMetadata = meta(
   "Admin Health — Service Status & Guardrails",
-  "Platform health dashboard: 37 service monitors, SLA tracking, latency percentiles, alert rules, emergency kill switches, and incident management for KIKI Agent infrastructure.",
+  "Platform health dashboard: 37 service monitors, SLA tracking, latency percentiles, alert rules, emergency kill switches, and incident management for Keekii infrastructure.",
   ["admin health dashboard", "platform monitoring", "service health"],
   { path: "/dashboard/admin", robots: "noindex,nofollow" }
 );
 
 export const developerMetadata = meta(
   "Developer Console — API, Webhooks & SDK",
-  "KIKI Agent developer tools: REST API keys, webhook configuration, OpenAPI spec, SDK integration guides, rate limits, and event payload documentation for CAPI and LTV endpoints.",
+  "Keekii developer tools: REST API keys, webhook configuration, OpenAPI spec, SDK integration guides, rate limits, and event payload documentation for CAPI and LTV endpoints.",
   ["advertising API", "CAPI developer tools", "webhook ad platform"],
   { path: "/dashboard/developer", robots: "noindex,nofollow" }
 );
@@ -313,7 +313,7 @@ export const reportsMetadata = meta(
 
 export const auditMetadata = meta(
   "Audit Log — Immutable SOC 2 & GDPR Event Log",
-  "Cryptographically hashed immutable audit log for every KIKI Agent action: agent decisions, billing events, API calls, GDPR requests, and admin actions. Supports SOC 2 and GDPR compliance requirements.",
+  "Cryptographically hashed immutable audit log for every Keekii action: agent decisions, billing events, API calls, GDPR requests, and admin actions. Supports SOC 2 and GDPR compliance requirements.",
   ["SOC 2 audit log", "GDPR compliance log", "immutable event log"],
   { path: "/dashboard/audit", robots: "noindex,nofollow" }
 );
@@ -341,14 +341,14 @@ export const influencerMetadata = meta(
 
 export const settingsMetadata = meta(
   "Settings — Account, Security & Integrations",
-  "Manage your KIKI Agent account: profile, MFA, team seats, SSO configuration, white-label settings, notification preferences, API access, and data export.",
+  "Manage your Keekii account: profile, MFA, team seats, SSO configuration, white-label settings, notification preferences, API access, and data export.",
   ["account settings", "ad platform settings", "MFA security"],
   { path: "/dashboard/settings", robots: "noindex,nofollow" }
 );
 
 export const billingMetadata = meta(
   "Billing & Plans — Subscription & Usage Management",
-  "Manage your KIKI Agent subscription, view usage metrics, download invoices, upgrade your plan, and monitor signal volume against plan limits.",
+  "Manage your Keekii subscription, view usage metrics, download invoices, upgrade your plan, and monitor signal volume against plan limits.",
   ["billing management", "subscription plan", "usage metering"],
   { path: "/dashboard/billing", robots: "noindex,nofollow" }
 );
@@ -376,7 +376,7 @@ export const agencyMetadata = meta(
 
 export const partnersMetadata = meta(
   "Partner Management — Reseller & Referral Network",
-  "Manage KIKI Agent reseller partners: tier status, revenue attribution, commission tracking, white-label portal activation, and co-marketing coordination.",
+  "Manage Keekii reseller partners: tier status, revenue attribution, commission tracking, white-label portal activation, and co-marketing coordination.",
   ["ad platform partners", "reseller management", "referral commission"],
   { path: "/dashboard/agency", robots: "noindex,nofollow" }
 );
@@ -397,7 +397,7 @@ export const kycMetadata = meta(
 
 export const notificationsMetadata = meta(
   "Notifications — Platform Alerts & Agent Updates",
-  "Manage all KIKI Agent notifications: critical ROAS alerts, agent decision updates, wallet warnings, anomaly detections, and model retraining completions.",
+  "Manage all Keekii notifications: critical ROAS alerts, agent decision updates, wallet warnings, anomaly detections, and model retraining completions.",
   ["platform notifications", "campaign alerts", "ROAS alert"],
   { path: "/dashboard/notifications", robots: "noindex,nofollow" }
 );
@@ -418,14 +418,14 @@ export const creativeLibraryMetadata = meta(
 
 export const savingsMetadata = meta(
   "Savings Center — Platform ROI & Efficiency Tracking",
-  "Quantify KIKI Agent's impact: LTV enrichment revenue uplift, fraud savings, bid efficiency gains, token cost optimizations, and total platform ROI per agent.",
+  "Quantify Keekii's impact: LTV enrichment revenue uplift, fraud savings, bid efficiency gains, token cost optimizations, and total platform ROI per agent.",
   ["ad platform ROI", "LTV uplift tracking", "marketing AI savings"],
   { path: "/dashboard/finance", robots: "noindex,nofollow" }
 );
 
 export const mobileMetadata = meta(
-  "KIKI Agent Mobile — Campaign Management on iOS & Android",
-  "Full-featured KIKI Agent mobile experience: live ROAS, AI agent controls, wallet management, real-time notifications, and SyncBrain voice interface.",
+  "Keekii Mobile — Campaign Management on iOS & Android",
+  "Full-featured Keekii mobile experience: live ROAS, AI agent controls, wallet management, real-time notifications, and SyncBrain voice interface.",
   ["advertising AI mobile app", "campaign management app", "ROAS mobile dashboard"],
   { path: "/mobile", robots: "noindex,nofollow" }
 );

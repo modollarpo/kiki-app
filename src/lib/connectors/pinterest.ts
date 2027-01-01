@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Pinterest Ads Connector
+// Keekii Platform — Pinterest Ads Connector
 // OAuth 2.0, Campaign Management, Conversions API
 // ============================================================
 

@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "KIKI Agent™ — Autonomous Marketing Intelligence",
-    short_name: "KIKI Agent",
+    name: "Keekii™ — Autonomous Marketing Intelligence",
+    short_name: "Keekii",
     description:
-      "KIKI Agent™ unifies your ad accounts, CRM, and AI agents into one autonomous marketing command center.",
+      "Keekii™ unifies your ad accounts, CRM, and AI agents into one autonomous marketing command center.",
     start_url: "/",
     display: "standalone",
     background_color: "#09090B",
@@ -35,14 +35,14 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "1290x2796",
         type: "image/png",
         form_factor: "narrow",
-        label: "KIKI Agent — Autonomous Marketing Command Center",
+        label: "Keekii — Autonomous Marketing Command Center",
       },
       {
         src: "/icons/splash-wide.png",
         sizes: "2048x2732",
         type: "image/png",
         form_factor: "wide",
-        label: "KIKI Agent — Full Dashboard View",
+        label: "Keekii — Full Dashboard View",
       },
     ],
   };

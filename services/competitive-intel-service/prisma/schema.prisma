@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent™ — Prisma Schema: Competitive Intel Service
+// Keekii™ — Prisma Schema: Competitive Intel Service
 // ============================================================
 
 generator client {

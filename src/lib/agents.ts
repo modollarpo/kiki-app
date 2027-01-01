@@ -99,7 +99,7 @@ Rules:
 
 Return JSON array: [{"campaignId": "id", "action": "increase|decrease|maintain", "percentage": number, "reason": "string"}]`;
 
-  const system = "You are the Bidding Agent for KIKI Agent. Analyze campaign performance and optimize bids to maximize ROAS while maintaining spend efficiency. Return ONLY valid JSON.";
+  const system = "You are the Bidding Agent for Keekii. Analyze campaign performance and optimize bids to maximize ROAS while maintaining spend efficiency. Return ONLY valid JSON.";
 
   let output = await callAI(prompt, system, "fast");
   let parsed: Array<{ campaignId: string; action: string; percentage: number; reason: string }> = [];
@@ -150,14 +150,14 @@ export async function runCreativeAgent(agentId: string): Promise<AgentTaskResult
   const prompt = `Generate 3 new ad creative variants for A/B testing. Each should test a different psychological angle.
 
 Platform: Multi-platform (Meta, Google, TikTok)
-Brand: KIKI Agent — Autonomous LTV Campaign Platform
+Brand: Keekii — Autonomous LTV Campaign Platform
 Target: Enterprise advertisers
 
 For each variant provide: headline, primary text, CTA, and psychological angle being tested.
 
 Return JSON array: [{"headline": "string", "text": "string", "cta": "string", "angle": "string", "expectedCTR": number}]`;
 
-  const system = "You are the Creative Agent for KIKI Agent. Generate high-performing ad creatives optimized for enterprise B2B audiences. Return ONLY valid JSON.";
+  const system = "You are the Creative Agent for Keekii. Generate high-performing ad creatives optimized for enterprise B2B audiences. Return ONLY valid JSON.";
 
   let output = await callAI(prompt, system, "standard");
   let variants: number;

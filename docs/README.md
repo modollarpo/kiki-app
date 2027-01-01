@@ -1,4 +1,4 @@
-# KIKI Agent™ — Business Document Suite
+# Keekii™ — Business Document Suite
 
 **A STOREGRILL INC LTD Company**
 *Registered in England & Wales | Company Number: [Pending]*
@@ -27,7 +27,7 @@
 
 | Element | Value |
 |---|---|
-| Legal Entity | STOREGRILL INC LTD (trading as KIKI Agent) |
+| Legal Entity | STOREGRILL INC LTD (trading as Keekii) |
 | Founder | Ariyo Dolapo |
 | Tagline | Autonomous LTV Campaign Execution |
 | Primary Font | JetBrains Mono (headings, data, code) |
@@ -52,8 +52,8 @@ npm install puppeteer
 node generate-pdfs.js
 ```
 
-Output appears in `docs/output/`. Each PDF includes full KIKI Agent branding — JetBrains Mono headings, colour palette, gloss effects, and footer boilerplate.
+Output appears in `docs/output/`. Each PDF includes full Keekii branding — JetBrains Mono headings, colour palette, gloss effects, and footer boilerplate.
 
 ---
 
-*Confidential — KIKI Agent™ / STOREGRILL INC LTD*
+*Confidential — Keekii™ / STOREGRILL INC LTD*

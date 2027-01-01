@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent™ — Azure Infrastructure (Bicep)
+// Keekii™ — Azure Infrastructure (Bicep)
 // Web App + PWA → Azure Static Web Apps / App Service
 // API / Backend → Azure Kubernetes Service (AKS)
 // Database → Azure Database for PostgreSQL Flexible Server
@@ -31,7 +31,7 @@ param redisAuthKey string
 
 var prefix = '${appName}-${environment}'
 var tags = {
-  application: 'KIKI Agent'
+  application: 'Keekii'
   environment: environment
   managed_by: 'bicep'
   team: 'platform'

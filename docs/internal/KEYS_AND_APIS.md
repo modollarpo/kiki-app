@@ -1,6 +1,6 @@
 ﻿# Keys, APIs, and External Services Needed
 
-This document lists required and optional external credentials to run KIKI Agent Platform end-to-end in production/dev with real data.
+This document lists required and optional external credentials to run Keekii Platform end-to-end in production/dev with real data.
 
 ## Environment File
 Active: .env.local (not committed). See .env.example and .env.template for full template.

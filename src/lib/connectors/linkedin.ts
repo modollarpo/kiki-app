@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — LinkedIn Ads Connector
+// Keekii Platform — LinkedIn Ads Connector
 // OAuth 2.0, Campaign Management, Pixel-only CAPI
 // ============================================================
 

@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Platform Connector Types
+// Keekii Platform — Platform Connector Types
 // Shared types for all ad platform connectors
 // ============================================================
 

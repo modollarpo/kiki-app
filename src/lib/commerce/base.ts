@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Commerce Connector Base Helpers
+// Keekii Platform — Commerce Connector Base Helpers
 // Self-contained utilities for commerce connectors.
 // Token encryption reuses the shared connectors/base helpers.
 // ============================================================

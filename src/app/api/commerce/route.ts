@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — Commerce Connections API
+// Keekii Platform — Commerce Connections API
 // GET    /api/commerce      — List tenant commerce connections
 // POST   /api/commerce      — connect | disconnect | sync
 // ============================================================

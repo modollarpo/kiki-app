@@ -1,4 +1,4 @@
-# KIKI Agent™ — Financial Model
+# Keekii™ — Financial Model
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales
 
@@ -385,4 +385,4 @@ As detailed above. Achieves breakeven Month 18. Exits Year 5 with £18.2M ARR.
 
 *All figures in GBP (£). Financial projections prepared July 2026. Subject to change based on actual performance.*
 
-*KIKI Agent™ — A STOREGRILL INC LTD Company. Registered in England & Wales. Confidential.*
+*Keekii™ — A STOREGRILL INC LTD Company. Registered in England & Wales. Confidential.*

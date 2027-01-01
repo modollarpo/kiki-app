@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — TikTok Ads Connector
+// Keekii Platform — TikTok Ads Connector
 // OAuth 2.0, Campaign Management, Events API
 // ============================================================
 

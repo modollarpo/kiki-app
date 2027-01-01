@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — Billing API Route
+// Keekii Platform — Billing API Route
 // GET /api/billing — Billing stats and subscription info
 // POST /api/billing/usage — Record usage
 // POST /api/billing/invoice — Generate invoice

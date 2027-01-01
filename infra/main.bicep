@@ -91,7 +91,7 @@ param smtpPass string = ''
 param smtpFrom string = ''
 
 @description('SMTP from name')
-param smtpFromName string = 'KIKI Agent'
+param smtpFromName string = 'Keekii'
 
 var resourceGroupName = 'kiki-agent-rg'
 var uniqueSuffix = substring(uniqueString(subscription().subscriptionId, location, baseName), 0, 8)

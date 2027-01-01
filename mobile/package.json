@@ -1,7 +1,7 @@
 {
   "name": "kiki-mobile",
   "version": "1.0.0",
-  "description": "Enterprise mobile companion for KIKI Agent Platform",
+  "description": "Enterprise mobile companion for Keekii Platform",
   "main": "node_modules/@mobile/shared/lib/index.js",
   "private": true,
   "scripts": {
@@ -92,7 +92,7 @@
     "financial",
     "dashboard"
   ],
-  "author": "KIKI Agent Platform",
+  "author": "Keekii Platform",
   "license": "ISC",
   "repository": {
     "type": "git",

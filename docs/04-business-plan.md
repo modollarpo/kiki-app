@@ -1,4 +1,4 @@
-# KIKI Agent™ — Full Business Plan
+# Keekii™ — Full Business Plan
 
 **Autonomous LTV Campaign Execution Platform**
 
@@ -35,11 +35,11 @@
 
 ## 1. Executive Summary
 
-**KIKI Agent™** is an autonomous LTV campaign execution platform that intercepts every conversion server-side, predicts 90-day customer lifetime value in 38 milliseconds, and enriches the signal sent to ad platforms — transforming a £149 order into a £639 optimisation signal.
+**Keekii™** is an autonomous LTV campaign execution platform that intercepts every conversion server-side, predicts 90-day customer lifetime value in 38 milliseconds, and enriches the signal sent to ad platforms — transforming a £149 order into a £639 optimisation signal.
 
 The platform delivers six autonomous AI agents, 14 ad platform connectors, real-time fraud detection, and 42 dashboard surfaces for complete campaign command-and-control. It is production-deployed on Azure, processing live traffic across all major platforms.
 
-Founded by Ariyo Dolapo (10+ years digital industry), KIKI Agent is a STOREGRILL INC LTD company registered in England & Wales. The product is fully built (v2.0.0), deployed, passing 146 tests, and ready for commercial go-to-market.
+Founded by Ariyo Dolapo (10+ years digital industry), Keekii is a STOREGRILL INC LTD company registered in England & Wales. The product is fully built (v2.0.0), deployed, passing 146 tests, and ready for commercial go-to-market.
 
 **Key Metrics (5-Year Target):**
 - Year 5 ARR: £18.2M
@@ -87,7 +87,7 @@ Ad platforms operate on a *last-event attribution model* for value optimisation.
 
 ## 3. The Solution — LTV-Enriched Campaign Execution
 
-### 3.1 How KIKI Agent Works
+### 3.1 How Keekii Works
 
 ```
 Visitor → Order Checkout → KIKI CAPI Webhook → Fraud Scan ─┐
@@ -123,7 +123,7 @@ Visitor → Order Checkout → KIKI CAPI Webhook → Fraud Scan ─┐
 
 ### 3.3 Key Differentiator: Fraud-Before-Enrichment
 
-KIKI Agent is the only platform that performs IVT/fraud detection *before* LTV enrichment. This is critical because:
+Keekii is the only platform that performs IVT/fraud detection *before* LTV enrichment. This is critical because:
 
 - If a fraudulent conversion is enriched with a high LTV prediction, the platform learns to optimise toward fraud
 - Fraudulent traffic generates conversion signals that look identical to legitimate traffic at the event level
@@ -268,7 +268,7 @@ The product delivers 42 operational dashpages organised into 6 groups:
 
 ### 6.2 Serviceable Addressable Market (SAM)
 
-KIKI Agent targets:
+Keekii targets:
 
 **Primary: Mid-market D2C Ecommerce (£10M–£250M GMV)**
 - UK: 2,400 companies
@@ -338,7 +338,7 @@ Return on ad spend has declined 22% across platforms since 2022 (Meta, Google, a
 
 | Company | Category | LTV Enrichment | Multi-Agent AI | 14 Platforms | Fraud-First | Real-Time Arbitrage | Starting Price |
 |---------|---------|---------------|---------------|-------------|------------|-------------------|----------------|
-| **KIKI Agent** | AI Campaign Execution | ✅ (38ms, R²=0.91) | ✅ 6 agents | ✅ 14 | ✅ Before enrich | ✅ Cross-platform | £599/mo |
+| **Keekii** | AI Campaign Execution | ✅ (38ms, R²=0.91) | ✅ 6 agents | ✅ 14 | ✅ Before enrich | ✅ Cross-platform | £599/mo |
 | Google Ads Smart Bidding | Platform-native | ❌ (platform only) | ❌ | ❌ Google only | ❌ | ❌ | Free (with spend) |
 | Meta Advantage+ | Platform-native | ❌ (platform only) | ❌ | ❌ Meta only | ❌ | ❌ | Free (with spend) |
 | Adobe Experience Cloud | Enterprise DMP | Partial | ❌ | Partial | ❌ | ❌ | ~$5K/mo+ |
@@ -621,7 +621,7 @@ See Section 12 (Co-Founder Strategy) and Document 07 (Co-Founder Role Scope) for
 
 ### 12.1 Why a UK Co-Founder
 
-KIKI Agent is a UK-domiciled company (STOREGRILL INC LTD). While the product is global (US cloud infrastructure, multi-currency pricing), the founding team needs UK operational presence for:
+Keekii is a UK-domiciled company (STOREGRILL INC LTD). While the product is global (US cloud infrastructure, multi-currency pricing), the founding team needs UK operational presence for:
 
 1. **UK entity management:** Companies House filing, VAT, PAYE, statutory accounts
 2. **UK GDPR compliance:** ICO registration, Data Protection Officer, breach reporting
@@ -655,7 +655,7 @@ KIKI Agent is a UK-domiciled company (STOREGRILL INC LTD). While the product is 
 | Week | Deliverable |
 |------|------------|
 | 1–2 | Term sheet agreed, due diligence, solicitor engagement |
-| 3–4 | Incorporate KIKI Agent Ltd, open bank account, register with ICO |
+| 3–4 | Incorporate Keekii Ltd, open bank account, register with ICO |
 | 5–6 | Set up accounting (Xero/FreeAgent), insurance (PI, cyber) |
 | 7–8 | First 10 customer outreach sequences written and deployed |
 | 9–10 | SEIS/EIS advance assurance application submitted |
@@ -776,8 +776,8 @@ https://kiki-app.purplesky-3fddb402.swedencentral.azurecontainerapps.io
 ```
 STOREGRILL INC LTD
 │
-└── KIKI Agent™ (trading name / product)
-    └── KIKI Agent Ltd (UK subsidiary — to be incorporated)
+└── Keekii™ (trading name / product)
+    └── Keekii Ltd (UK subsidiary — to be incorporated)
 ```
 
 ### 16.4 Glossary
@@ -803,4 +803,4 @@ STOREGRILL INC LTD
 
 *This document contains confidential information proprietary to STOREGRILL INC LTD and is intended solely for the use of the recipient. Unauthorised distribution, reproduction, or disclosure is prohibited.*
 
-*KIKI Agent™ is a trademark of STOREGRILL INC LTD. Registered in England & Wales.*
+*Keekii™ is a trademark of STOREGRILL INC LTD. Registered in England & Wales.*

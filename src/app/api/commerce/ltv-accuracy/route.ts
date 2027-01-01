@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — LTV Accuracy Panel API
+// Keekii Platform — LTV Accuracy Panel API
 // GET /api/commerce/ltv-accuracy
 // Predicted vs realized LTV accuracy grouped by segment,
 // plus recent feedback summary.

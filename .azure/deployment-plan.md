@@ -1,9 +1,9 @@
-# KIKI Agent Platform — Azure Deployment Plan
+# Keekii Platform — Azure Deployment Plan
 
 > Status: READY FOR DEPLOYMENT — production gaps fixed and verified. Subscription details to be confirmed via `az account show`.
 
 ## 0. Subscription Context
-- All resources will be provisioned on a new Azure subscription dedicated to KIKI Agent Platform.
+- All resources will be provisioned on a new Azure subscription dedicated to Keekii Platform.
 - Confirm subscription ID and default region via: `az account show --query id,location`
 - Region: `swedencentral` (configured in Bicep) — adjust via `azd configure` if needed.
 - Resource group pattern: `<baseName>-rg` (e.g., `kiki-rg`).
@@ -12,11 +12,11 @@
 MODIFY / MODERNIZE — existing Next.js 15 App Router application being prepared for Azure deployment.
 
 ## 2. Requirements
-- Host the full KIKI Agent platform (Next.js 15 + React 18, server components, API routes) on a dedicated Azure subscription.
+- Host the full Keekii platform (Next.js 15 + React 18, server components, API routes) on a dedicated Azure subscription.
 - Real AI via Azure OpenAI (gpt-4o / gpt-4o-mini) — wired via `AZURE_OPENAI_*`.
 - Persistence: Azure PostgreSQL (Flexible Server) for production; SQLite fallback on local disk via Azure File Share mount at `/app/data`.
 - PWA + SEO hardening (separate workstream, code-only).
-- **Subscription**: new Azure subscription dedicated to KIKI Agent Platform (confirm via `az account show`).
+- **Subscription**: new Azure subscription dedicated to Keekii Platform (confirm via `az account show`).
 
 ## 3. Codebase Scan
 - Stack: Next.js 15.1.0, React 18, TypeScript, Tailwind, Zustand, better-sqlite3 (native).

@@ -11,7 +11,7 @@ const DOCS = [
     category: "Legal Agreements",
     color: K.blue,
     items: [
-      { name:"Terms of Service v2.4",              desc:"Full platform terms governing use of KIKI Agent",        pages:18, updated:"Mar 20, 2026", href:"/terms"             },
+      { name:"Terms of Service v2.4",              desc:"Full platform terms governing use of Keekii",        pages:18, updated:"Mar 20, 2026", href:"/terms"             },
       { name:"Privacy Policy 2026.1",              desc:"Data collection, retention, and GDPR/CCPA rights",       pages:12, updated:"Mar 20, 2026", href:"/privacy"           },
       { name:"Data Processing Addendum v3.1",      desc:"GDPR Article 28 DPA — required for EU processing",      pages:24, updated:"Feb 1, 2026",  href:"/digital-handshake" },
       { name:"Mutual NDA v1.2",                    desc:"Non-disclosure for business evaluations",                pages:6,  updated:"Jan 15, 2026", href:"/nda"               },
@@ -81,7 +81,7 @@ export default function ContractsPage() {
       await generatePDF({
         filename,
         title: doc.name,
-        content: [doc.desc, "", "Provided by KIKI Agent Inc. for compliance and reference purposes."],
+        content: [doc.desc, "", "Provided by Keekii Inc. for compliance and reference purposes."],
         metadata: { "Last Updated": doc.updated },
         watermark: "KIKI",
       });
@@ -154,7 +154,7 @@ export default function ContractsPage() {
           <div>
             <div className="p-[14px] rounded-kdls mb-6" style={{ background: K.blueT, border: `1px solid ${K.blue}25` }}>
               <p className="font-sans text-small text-t2 leading-[1.7]">
-                This is the complete list of sub-processors engaged by KIKI Agent Inc. to process personal data on behalf of customers. Last updated: March 20, 2026. Changes notified via email with 30 days notice.
+                This is the complete list of sub-processors engaged by Keekii Inc. to process personal data on behalf of customers. Last updated: March 20, 2026. Changes notified via email with 30 days notice.
               </p>
             </div>
             <div className="border border-g800 rounded-kdls overflow-hidden">

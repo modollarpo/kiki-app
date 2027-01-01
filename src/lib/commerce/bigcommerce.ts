@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — BigCommerce Commerce Connector
+// Keekii Platform — BigCommerce Commerce Connector
 // REST API: orders + customers + webhook HMAC verification.
 // ============================================================
 

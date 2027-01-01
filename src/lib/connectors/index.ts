@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Connector Registry
+// Keekii Platform — Connector Registry
 // Central registry for all platform connectors
 // ============================================================
 

@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Multi-Channel Competitor Arbitrage Engine
+// Keekii Platform — Multi-Channel Competitor Arbitrage Engine
 //
 // Monitors competitor storefronts for price drops and executes
 // a coordinated defensive response across ALL active ad platforms:

@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Plan Catalog (single source of truth)
+// Keekii Platform — Plan Catalog (single source of truth)
 // PLAN_PRICING is the canonical pricing used by both the
 // marketing page and the billing engine (calculateOaasFees,
 // getPlanPrice, etc.) so they never drift. This module must

@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Meta (Facebook/Instagram) Connector
+// Keekii Platform — Meta (Facebook/Instagram) Connector
 // OAuth 2.0, Campaign Management, Conversions API (CAPI)
 // ============================================================
 

@@ -1,5 +1,5 @@
 ﻿// ============================================================
-// KIKI Agent Platform â€” Autonomous Bidding Orchestrator
+// Keekii Platform â€” Autonomous Bidding Orchestrator
 // Runs on configurable interval (default 5 min), evaluates
 // LTV/CAC, day-parting, stop-loss, and cross-platform budget
 // arbitrage. Uses Groq for fast batch scoring with heuristic

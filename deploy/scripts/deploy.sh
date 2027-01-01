@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# KIKI Agent™ — Master Deployment Script
+# Keekii™ — Master Deployment Script
 # Deploys: Web (Next.js) + PWA + Mobile (iOS/Android) + Azure
 #
 # Usage:
@@ -149,7 +149,7 @@ if [ "$DEPLOY_INFRA" = true ]; then
     az group create \
       --name "$RG_NAME" \
       --location westeurope \
-      --tags application="KIKI Agent" environment="$ENVIRONMENT" \
+      --tags application="Keekii" environment="$ENVIRONMENT" \
       --output none
     
     log "Validating Bicep template..."

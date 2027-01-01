@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — WooCommerce Connector (real HTTP + OAuth)
+// Keekii Platform — WooCommerce Connector (real HTTP + OAuth)
 // Reuses the real WooCommerce REST HTTP layer from
 // @/lib/commerce/woocommerce (Basic-auth admin API) and adds a real
 // OAuth 1.0a "key" authorisation flow plus WOO Connect app flow.
@@ -85,7 +85,7 @@ export class WooCommerceConnector extends BaseConnector {
     `).run(state, tenantId, codeVerifier);
 
     const params = new URLSearchParams({
-      app_name: "KIKI Agent Platform",
+      app_name: "Keekii Platform",
       scope: this.config.oauth.scopes.join(","),
       user_id: tenantId,
       return_url: this.config.oauth.redirectUri,

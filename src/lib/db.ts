@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Database Layer Entrypoint
+// Keekii Platform — Database Layer Entrypoint
 // Re-exports modularized PostgreSQL, SQLite, and in-memory adapters.
 // ============================================================
 

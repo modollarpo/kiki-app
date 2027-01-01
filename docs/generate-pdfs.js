@@ -1,5 +1,5 @@
 /**
- * KIKI Agent — PDF Document Generator
+ * Keekii — PDF Document Generator
  * Converts markdown business documents to branded PDFs using headless Edge (Chromium).
  *
  * Prerequisites: Microsoft Edge installed (Windows 10+)
@@ -53,7 +53,7 @@ function stripFrontmatter(md) {
 }
 
 async function generatePdfs() {
-  console.log("KIKI Agent — PDF Document Generator\n");
+  console.log("Keekii — PDF Document Generator\n");
 
   const edgePath = findEdge();
   if (!edgePath) {

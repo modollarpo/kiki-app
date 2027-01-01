@@ -1,6 +1,6 @@
 import { logger } from "./logger";
 // ============================================================
-// KIKI Agent Platform — Platform Sync Service
+// Keekii Platform — Platform Sync Service
 // Pulls real campaign data from connected platforms
 // ============================================================
 

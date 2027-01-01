@@ -52,7 +52,7 @@ export function WelcomeOverlay() {
       >
         <div className="text-center mb-6">
           <div className="text-display mb-2">🚀</div>
-          <h2 className="font-mono font-bold text-lead text-t1 mb-1">Welcome to KIKI Agent</h2>
+          <h2 className="font-mono font-bold text-lead text-t1 mb-1">Welcome to Keekii</h2>
           <p className="font-mono text-caption" style={{ color: K.t3 }}>Here are 3 quick steps to get started:</p>
         </div>
 

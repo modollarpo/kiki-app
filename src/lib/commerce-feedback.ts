@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Commerce Order Feedback
+// Keekii Platform — Commerce Order Feedback
 // Writes realized order revenue into customer_profiles as the
 // ground-truth for the LTV feedback loop, then pushes it into
 // prediction_feedback via collectCommerceFeedback.

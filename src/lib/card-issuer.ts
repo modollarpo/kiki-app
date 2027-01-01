@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Virtual Card Issuer abstraction
+// Keekii Platform — Virtual Card Issuer abstraction
 // Decouples card creation/funding from the underlying provider.
 //
 //  - StripeCardIssuer: real cards via Stripe Issuing when

@@ -10,11 +10,11 @@ const API_VERSION = "2024-10-21";
 // generate_voiceover.py — each line must fit inside ~90% of its slot.
 const SCENES = [
   { name: "problem",  seconds: 7,  text: "Manual bidding wastes budget. Bots, fatigue, no visibility. Competitors use AI. Are you?", speed: 1.12 },
-  { name: "logo",     seconds: 4,  text: "Introducing KIKI Agent.", speed: 1.0 },
-  { name: "dashboard", seconds: 15, text: "KIKI Agent unifies your entire ad pipeline into one intelligent dashboard. Real-time signals from Meta, Google, TikTok, LinkedIn, Snapchat, and Pinterest. One view. One system. Total control.", speed: 1.12 },
+  { name: "logo",     seconds: 4,  text: "Introducing Keekii.", speed: 1.0 },
+  { name: "dashboard", seconds: 15, text: "Keekii unifies your entire ad pipeline into one intelligent dashboard. Real-time signals from Meta, Google, TikTok, LinkedIn, Snapchat, and Pinterest. One view. One system. Total control.", speed: 1.12 },
   { name: "agents",   seconds: 10, text: "Six autonomous AI agents. Bidding. Creative. Smart Pacing. Signals. OaaS. SyncBrain. Specialists. One team.", speed: 1.12 },
   { name: "results",  seconds: 10, text: "Every conversion enriched in under fifty milliseconds. Twenty-eight signal features. A ninety-day lifetime value prediction, delivered to every connected platform.", speed: 1.25 },
-  { name: "cta",      seconds: 6,  text: "Start your free trial today. No credit card required. KIKI Agent. Built for performance.", speed: 1.18 },
+  { name: "cta",      seconds: 6,  text: "Start your free trial today. No credit card required. Keekii. Built for performance.", speed: 1.18 },
   { name: "hold",     seconds: 8,  text: "KIKI dot net. Your autonomous growth platform.", speed: 1.0 },
 ];
 

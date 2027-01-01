@@ -18,7 +18,7 @@ export default function ChangelogPage() {
       <div className="bg-void py-20 px-12 max-w-[720px] mx-auto">
         <div className="mb-12">
           <p className="font-sans text-micro tracking-[0.06em] text-t4 mb-3.5">CHANGELOG</p>
-          <h1 className="font-semibold text-t1 tracking-[-0.03em]" style={{ fontSize:"clamp(28px,5vw,44px)" }}>What's new in KIKI Agent™</h1>
+          <h1 className="font-semibold text-t1 tracking-[-0.03em]" style={{ fontSize:"clamp(28px,5vw,44px)" }}>What's new in Keekii™</h1>
           <p className="font-sans text-lead text-t3 mt-2.5">Platform updates, new features, and bug fixes.</p>
         </div>
         {RELEASES.map((r,i)=>(

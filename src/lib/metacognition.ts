@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Metacognition Layer
+// Keekii Platform — Metacognition Layer
 // Self-reflection, confidence calibration, adaptive learning
 // ============================================================
 

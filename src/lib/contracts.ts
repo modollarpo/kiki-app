@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Contract & Document Library
+// Keekii Platform — Contract & Document Library
 // Single source of truth for every downloadable legal,
 // commercial, compliance, and technical document. The
 // Compliance Hub (/contracts) and NDA page pull real content
@@ -7,7 +7,7 @@
 //
 // Documents are structured as branded sections so both the
 // in-app viewer and the generated PDF render with consistent
-// headings, intros, and KIKI Agent / STOREGRILL INC LTD branding.
+// headings, intros, and Keekii / STOREGRILL INC LTD branding.
 // ============================================================
 
 export interface DocSection {
@@ -32,11 +32,11 @@ export const CONTRACTS: Record<string, ContractDoc> = {
     title: "Terms of Service",
     version: "v2.4",
     effective: "March 20, 2026",
-    intro: "The agreement governing your use of the KIKI Agent platform, autonomous LTV optimization, and related services.",
+    intro: "The agreement governing your use of the Keekii platform, autonomous LTV optimization, and related services.",
     sections: [
       { heading: "1. Acceptance of Terms", body: [
-        "These Terms of Service (\"Terms\") constitute a binding agreement between you (\"Customer\", \"you\") and KIKI Agent, a product of STOREGRILL INC LTD (Company No. 14581073, registered in England & Wales) (\"KIKI\", \"we\", \"us\"). References to \"KIKI\" mean the operating brand of STOREGRILL INC LTD.",
-        "These Terms govern access to and use of the KIKI Agent platform, including its websites, APIs, dashboards, AI agents, virtual cards, and related services (collectively, the \"Service\"). By creating an account or using the Service you agree to these Terms and our Privacy Policy.",
+        "These Terms of Service (\"Terms\") constitute a binding agreement between you (\"Customer\", \"you\") and Keekii, a product of STOREGRILL INC LTD (Company No. 14581073, registered in England & Wales) (\"KIKI\", \"we\", \"us\"). References to \"KIKI\" mean the operating brand of STOREGRILL INC LTD.",
+        "These Terms govern access to and use of the Keekii platform, including its websites, APIs, dashboards, AI agents, virtual cards, and related services (collectively, the \"Service\"). By creating an account or using the Service you agree to these Terms and our Privacy Policy.",
       ]},
       { heading: "2. Description of Service", body: [
         "KIKI provides an autonomous Lifetime Value (LTV) optimization platform. The Service ingests first-party conversion signals via our Conversions API (CAPI) pipeline, builds LTV prediction models, and operates a suite of AI agents (Bidding, Creative, Smart Pacing, Signals, OaaS Optimizer, and SyncBrain Router) that optimize advertising spend across connected platforms. Optimization-as-a-Service (OaaS) engagements are governed additionally by the OaaS Master Services Agreement.",
@@ -82,7 +82,7 @@ export const CONTRACTS: Record<string, ContractDoc> = {
     version: "2026.1",
     effective: "March 20, 2026",
     sections: [
-      { heading: "1. WHO WE ARE", body: ["KIKI Agent is a privacy-first marketing optimization platform and a product of STOREGRILL INC LTD (Company No. 14581073, registered in England & Wales). This Policy explains what personal data we collect, why, how long we keep it, and the rights you have. Our registered address is Coventry, CV3 2FP, England."] },
+      { heading: "1. WHO WE ARE", body: ["Keekii is a privacy-first marketing optimization platform and a product of STOREGRILL INC LTD (Company No. 14581073, registered in England & Wales). This Policy explains what personal data we collect, why, how long we keep it, and the rights you have. Our registered address is Coventry, CV3 2FP, England."] },
       { heading: "2. SCOPE", body: ["This Policy applies to visitors of keekii.net, account holders (our Customers), and the end consumers whose data Customers process through the Service (data subjects). For data subjects, KIKI acts as a processor under the instructions of the Customer, who is the controller. For website visitors and account holders, KIKI is the controller."] },
       { heading: "3. DATA WE COLLECT", body: ["(a) Account data: name, email, company, billing details. (b) Signal data: conversion events, click identifiers, hashed emails, device and attribution metadata sent through the CAPI pipeline. (c) Derived data: LTV scores, audience segments, and model features computed from signal data. (d) Technical data: IP address, browser, and usage telemetry used for security and product analytics."] },
       { heading: "4. LEGAL BASIS (GDPR)", body: ["We rely on: contractual necessity to provide the Service; legitimate interests for security and analytics (balanced against your rights); and consent for non-essential marketing cookies. You may withdraw consent at any time without affecting prior processing."] },
@@ -92,7 +92,7 @@ export const CONTRACTS: Record<string, ContractDoc> = {
       { heading: "8. RETENTION", body: ["Account data is retained for the life of the contract plus 90 days. Signal and derived data are retained per the Customer's configured retention window (default 24 months) and deleted on contract termination. Backups are purged within 35 days."] },
       { heading: "9. YOUR RIGHTS", body: ["Depending on your jurisdiction you may access, correct, delete, port, restrict, or object to processing, and lodge a complaint with a supervisory authority. EU/UK residents may contact our representative; California residents may exercise CCPA rights without discrimination. Requests: privacy@keekii.net."] },
       { heading: "10. SECURITY", body: ["We apply encryption in transit (TLS 1.2+) and at rest (AES-256), role-based access control, MFA for staff, network segmentation, and continuous monitoring. Our SOC 2 Type II audit programme is in progress, and we undergo annual third-party penetration testing."] },
-      { heading: "11. CONTACT", body: ["Privacy Officer: privacy@keekii.net. KIKI Agent is a product of STOREGRILL INC LTD, Company No. 14581073, registered in England & Wales (Coventry, CV3 2FP, England). EU Representative: KIKI Agent EU Ltd., Dublin, Ireland. UK Representative: KIKI Agent UK Ltd., London, UK."] },
+      { heading: "11. CONTACT", body: ["Privacy Officer: privacy@keekii.net. Keekii is a product of STOREGRILL INC LTD, Company No. 14581073, registered in England & Wales (Coventry, CV3 2FP, England). EU Representative: Keekii EU Ltd., Dublin, Ireland. UK Representative: Keekii UK Ltd., London, UK."] },
       { heading: "12. CHANGES", body: ["We will post material changes here and notify Customers by email at least 30 days in advance."] }
     ],
   },
@@ -102,7 +102,7 @@ export const CONTRACTS: Record<string, ContractDoc> = {
     version: "v3.1",
     effective: "February 1, 2026",
     sections: [
-      { heading: "1. PURPOSE", body: ["This Data Processing Addendum (\"DPA\") forms part of the Agreement between KIKI Agent, a product of STOREGRILL INC LTD (\"Processor\") and the Customer (\"Controller\") and reflects the parties' obligations under Article 28 of the EU General Data Protection Regulation (GDPR) and equivalent UK and Swiss laws."] },
+      { heading: "1. PURPOSE", body: ["This Data Processing Addendum (\"DPA\") forms part of the Agreement between Keekii, a product of STOREGRILL INC LTD (\"Processor\") and the Customer (\"Controller\") and reflects the parties' obligations under Article 28 of the EU General Data Protection Regulation (GDPR) and equivalent UK and Swiss laws."] },
       { heading: "2. DEFINITIONS", body: ["Capitalized terms not defined here have the meaning given in the GDPR. \"Personal Data\", \"Processing\", \"Data Subject\", \"Controller\", and \"Processor\" carry their GDPR meanings. \"Sub-processor\" means a third party engaged by the Processor to Process Personal Data."] },
       { heading: "3. SCOPE OF PROCESSING", body: ["The subject matter is operation of the KIKI platform. The duration is the term of the Agreement. The nature and purpose is marketing optimization, LTV modelling, and fraud detection. The categories of Data Subjects are the Controller's customers and website visitors. The categories of Personal Data are set out in the Privacy Policy."] },
       { heading: "4. PROCESSOR OBLIGATIONS", body: ["The Processor shall (a) Process Personal Data only on documented instructions from the Controller, including this DPA; (b) ensure persons Processing the data are bound by confidentiality; (c) implement the technical and organizational measures in Annex I; (d) assist the Controller with data-subject requests; (e) assist with breach notification; and (f) delete or return Personal Data at the end of services."] },
@@ -122,7 +122,7 @@ export const CONTRACTS: Record<string, ContractDoc> = {
     version: "v1.2",
     effective: "January 15, 2026",
     sections: [
-      { heading: "1. PURPOSE", body: ["This Mutual Non-Disclosure Agreement (\"Agreement\") governs the exchange of Confidential Information between KIKI Agent, a product of STOREGRILL INC LTD (\"KIKI\"), and the receiving party (\"Recipient\") for the purpose of evaluating a potential business relationship, including but not limited to integration partnerships, OaaS engagements, enterprise subscriptions, and reseller arrangements."] },
+      { heading: "1. PURPOSE", body: ["This Mutual Non-Disclosure Agreement (\"Agreement\") governs the exchange of Confidential Information between Keekii, a product of STOREGRILL INC LTD (\"KIKI\"), and the receiving party (\"Recipient\") for the purpose of evaluating a potential business relationship, including but not limited to integration partnerships, OaaS engagements, enterprise subscriptions, and reseller arrangements."] },
       { heading: "2. DEFINITION OF CONFIDENTIAL INFORMATION", body: ["\"Confidential Information\" means any technical, business, financial, or operational information disclosed by either party that is designated as confidential or should reasonably be understood to be confidential. This includes AI model architectures, pricing strategies, customer data, business roadmaps, and unpublished financial data."] },
       { heading: "3. OBLIGATIONS", body: ["Each party agrees to: (a) hold Confidential Information in strict confidence using at least the same degree of care as it uses to protect its own confidential information (but not less than reasonable care); (b) not disclose Confidential Information to any third party without prior written consent; (c) use Confidential Information solely for the Purpose."] },
       { heading: "4. EXCLUSIONS", body: ["Obligations do not apply to information that: (a) is or becomes publicly known through no fault of the Recipient; (b) was rightfully known to the Recipient prior to disclosure; (c) is independently developed by the Recipient without use of Confidential Information; (d) is required to be disclosed by law or court order (with prior written notice where permitted)."] },
@@ -172,7 +172,7 @@ export const CONTRACTS: Record<string, ContractDoc> = {
     version: "v1.0",
     effective: "March 1, 2026",
     sections: [
-      { heading: "", body: ["This Enterprise Order Form (\"Order\") is entered into by Customer and KIKI Agent, a product of STOREGRILL INC LTD, and incorporates the Terms of Service, DPA, and (if applicable) the OaaS MSA."] },
+      { heading: "", body: ["This Enterprise Order Form (\"Order\") is entered into by Customer and Keekii, a product of STOREGRILL INC LTD, and incorporates the Terms of Service, DPA, and (if applicable) the OaaS MSA."] },
       { heading: "1. SUBSCRIPTION", body: ["Plan: Enterprise. Seats: [N]. Included signals: unlimited. Included tokens: unlimited. Custom SLA: 99.99%."] },
       { heading: "2. FEES", body: ["Annual subscription: [AMOUNT] USD, billed annually in advance. Custom modules: [LIST]. Implementation fee: [AMOUNT], one-time."] },
       { heading: "3. TERM", body: ["Initial term: [12/24/36] months from the Effective Date. Auto-renew for successive [12] month periods unless either party gives 60 days' notice."] },
@@ -200,7 +200,7 @@ export const CONTRACTS: Record<string, ContractDoc> = {
     version: "2026.1",
     effective: "March 2026",
     sections: [
-      { heading: "", body: ["KIKI Agent has an active SOC 2 Type II programme covering the Security, Availability, and Confidentiality trust services criteria. The audit has not yet been completed, so no report has been issued."] },
+      { heading: "", body: ["Keekii has an active SOC 2 Type II programme covering the Security, Availability, and Confidentiality trust services criteria. The audit has not yet been completed, so no report has been issued."] },
       { heading: "", body: ["Scope of the examination includes the KIKI control plane, the CAPI ingestion pipeline, the model-training and inference environment, and the wallet/virtual-card subsystem. When issued, the report will contain the service auditor's description of controls and the results of tests of operating effectiveness."] },
       { heading: "", body: ["Key control areas: logical access (least privilege, MFA, just-in-time admin), change management (peer review, CI gating, immutable deploys), risk assessment (quarterly reviews), monitoring (24/7 detection, alerting), and incident response (documented runbooks, tabletop exercises)."] },
       { heading: "", body: ["The report will be available under NDA once issued. Track progress or request interim control documentation via security@keekii.net."] }
@@ -212,7 +212,7 @@ export const CONTRACTS: Record<string, ContractDoc> = {
     version: "2026.1",
     effective: "March 20, 2026",
     sections: [
-      { heading: "", body: ["This is the complete list of sub-processors engaged by KIKI Agent, a product of STOREGRILL INC LTD, to process personal data on behalf of Customers, maintained per GDPR Article 28(2)."] },
+      { heading: "", body: ["This is the complete list of sub-processors engaged by Keekii, a product of STOREGRILL INC LTD, to process personal data on behalf of Customers, maintained per GDPR Article 28(2)."] },
       { heading: "", body: ["Microsoft Azure — Cloud infrastructure, compute, storage, and database. Regions: EU (Frankfurt), US (Virginia), APAC (Singapore). Certifications: ISO 27001, SOC 2."] },
       { heading: "", body: ["Stripe — Payment processing and virtual card issuance. Regions: US, EU. Certifications: PCI DSS Level 1."] },
       { heading: "", body: ["Azure OpenAI — AI model inference (GPT-4o, GPT-4o-mini). No customer data retained per DPA. Region: US. Certifications: SOC 2 Type II."] },

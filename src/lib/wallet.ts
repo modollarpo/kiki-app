@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Virtual Card Management
+// Keekii Platform — Virtual Card Management
 // Per-campaign virtual cards with auto-freeze on CAC threshold
 // ============================================================
 

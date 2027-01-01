@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Build the KIKI Agent image in ACR and deploy it to the production Container App.
+  Build the Keekii image in ACR and deploy it to the production Container App.
 .DESCRIPTION
   Mirrors .github/workflows/deploy.yml: builds remotely with `az acr build`
   (no local Docker needed), tags the image with a unique immutable tag, then

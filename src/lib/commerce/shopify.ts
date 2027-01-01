@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Shopify Commerce Connector
+// Keekii Platform — Shopify Commerce Connector
 // Admin API: orders + customers + webhook HMAC verification.
 // ============================================================
 

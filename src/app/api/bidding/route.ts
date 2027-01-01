@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — Bidding Orchestrator API Route
+// Keekii Platform — Bidding Orchestrator API Route
 // GET /api/bidding — Bidding stats
 // POST /api/bidding/run — Trigger bidding cycle
 // GET /api/bidding/daypart — Day-parting weights

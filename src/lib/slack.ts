@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Slack Approval Dispatcher
+// Keekii Platform — Slack Approval Dispatcher
 //
 // Sends rich Block Kit messages to a Slack channel whenever the
 // bidding circuit breaker holds a decision for human review.

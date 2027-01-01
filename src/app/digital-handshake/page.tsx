@@ -78,7 +78,7 @@ export default function DigitalHandshakePage() {
         <div className="mb-9">
           <p className="font-mono text-micro tracking-[0.18em] text-t4 mb-3">DIGITAL HANDSHAKE</p>
           <h1 className="font-mono font-bold text-[clamp(22px,4vw,34px)] text-t1 tracking-[-0.025em] mb-2">Contract & Agreement Center</h1>
-          <p className="font-sans text-body text-t3">Manage all legal agreements for your KIKI Agent account. Electronic signatures are legally binding under ESIGN Act (US) and eIDAS (EU).</p>
+          <p className="font-sans text-body text-t3">Manage all legal agreements for your Keekii account. Electronic signatures are legally binding under ESIGN Act (US) and eIDAS (EU).</p>
         </div>
 
         {/* Progress */}

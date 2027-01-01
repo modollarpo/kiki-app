@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — WooCommerce Commerce Connector
+// Keekii Platform — WooCommerce Commerce Connector
 // REST API: orders + customers + webhook signature verification.
 // ============================================================
 

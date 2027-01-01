@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — LTV Feedback Loop
+// Keekii Platform — LTV Feedback Loop
 // Collects actual LTV from wallet transactions, updates predictions
 // ============================================================
 

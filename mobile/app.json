@@ -1,6 +1,6 @@
 {
   "name": "KIKIMobile",
-  "displayName": "KIKI Agent",
+  "displayName": "Keekii",
   "version": "1.0.0",
   "orientation": "portrait",
   "icon": "./assets/icon.png",
@@ -17,8 +17,8 @@
     "supportsTablet": true,
     "requireFullScreen": false,
     "infoPlist": {
-      "NSFaceIDUsageDescription": "KIKI Agent uses Face ID to securely authenticate you.",
-      "NSCameraUsageDescription": "KIKI Agent uses the camera for document scanning.",
+      "NSFaceIDUsageDescription": "Keekii uses Face ID to securely authenticate you.",
+      "NSCameraUsageDescription": "Keekii uses the camera for document scanning.",
       "UIBackgroundModes": ["fetch", "remote-notification"]
     },
     "config": {
@@ -74,7 +74,7 @@
     ],
     [
       "expo-local-authentication",
-      { "faceIDPermission": "Allow KIKI Agent to use Face ID" }
+      { "faceIDPermission": "Allow Keekii to use Face ID" }
     ]
   ],
   "experiments": {

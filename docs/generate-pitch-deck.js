@@ -1,5 +1,5 @@
 /**
- * KIKI Agent — Enterprise 16:9 Pitch Deck HTML & PDF Generator
+ * Keekii — Enterprise 16:9 Pitch Deck HTML & PDF Generator
  * Renders c:\kiki-app\docs\output\05-pitch-deck.html and 05-pitch-deck.pdf
  * in true 16:9 widescreen presentation format using Microsoft Edge headless.
  *
@@ -36,7 +36,7 @@ const SLIDES = [
   {
     type: "cover",
     eyebrow: "PRE-SEED & VENTURE STUDIO EDITION · Q4 2026",
-    title: "KIKI Agent™",
+    title: "Keekii™",
     subtitle: "Autonomous LTV Campaign Execution Platform",
     tagline: "Your £149 order becomes a £639 signal.",
     meta: [
@@ -75,9 +75,9 @@ const SLIDES = [
   {
     kicker: "03 · THE SOLUTION",
     title: "Fraud-First, LTV-Enriched Execution",
-    lead: "KIKI Agent™ intercepts conversion events server-side, screens invalid traffic first, predicts 90-day LTV, and streams enriched value signals back to ad platforms.",
+    lead: "Keekii™ intercepts conversion events server-side, screens invalid traffic first, predicts 90-day LTV, and streams enriched value signals back to ad platforms.",
     table: {
-      headers: ["Capability", "Legacy Ad Stack", "KIKI Agent™"],
+      headers: ["Capability", "Legacy Ad Stack", "Keekii™"],
       rows: [
         ["Signal Sent to Ad Platforms", "Raw order value (£149)", "Predicted 90-day LTV (£639)"],
         ["Fraud & IVT Screening", "Post-hoc reporting or none", "Pre-enrichment gate (blocks bots/Tor/cloud IVT)"],
@@ -147,7 +147,7 @@ const SLIDES = [
   {
     kicker: "07 · VERIFIED TRACTION",
     title: "Built, Tested & Live in Production",
-    lead: "KIKI Agent™ v2.0.0 is past the prototype stage — the full platform is engineered, verified, and deployed at https://keekii.net.",
+    lead: "Keekii™ v2.0.0 is past the prototype stage — the full platform is engineered, verified, and deployed at https://keekii.net.",
     kpis: [
       { value: "42", label: "Dashboard Pages Live", accent: "blue" },
       { value: "101+", label: "API & Webhook Routes", accent: "mint" },
@@ -193,7 +193,7 @@ const SLIDES = [
     table: {
       headers: ["Platform", "Cross-Channel LTV Signal", "Fraud-Before-CAPI", "Bayesian MMM", "Autonomous Execution", "Starting Price"],
       rows: [
-        ["KIKI Agent™", "Yes (XGBoost + CAPI)", "Yes (Pre-enrichment)", "Yes (PyMC)", "6 Coordinated Agents", "£599/mo + OaaS"],
+        ["Keekii™", "Yes (XGBoost + CAPI)", "Yes (Pre-enrichment)", "Yes (PyMC)", "6 Coordinated Agents", "£599/mo + OaaS"],
         ["Meta / Google Native", "No (single channel)", "No", "No", "Siloed black-box", "Free (ad spend lock-in)"],
         ["Adobe / Smartly.io", "Partial (batch)", "No", "Add-on", "Rules / workflow", "~£2,000–£5,000+/mo"],
         ["Triple Whale / Madgicx", "Analytics / partial", "No", "Limited", "Point automation", "~£400–£1,000/mo"],
@@ -306,7 +306,7 @@ const SLIDES = [
   {
     type: "closing",
     title: "Let's Turn Raw Orders Into Compounding LTV.",
-    subtitle: "KIKI Agent™ · A STOREGRILL INC LTD Company (England & Wales)",
+    subtitle: "Keekii™ · A STOREGRILL INC LTD Company (England & Wales)",
     tagline: "Your £149 order becomes a £639 signal.",
     contact: [
       { label: "Founder", value: "Ariyo Dolapo" },
@@ -527,7 +527,7 @@ function renderSlide(slide, idx, total) {
         ${bodyHtml}
       </div>
       <div class="slide-footer">
-        <span class="footer-note">${slide.footerNote ? escapeHtml(slide.footerNote) : "KIKI Agent™ — Autonomous LTV Campaign Execution Platform"}</span>
+        <span class="footer-note">${slide.footerNote ? escapeHtml(slide.footerNote) : "Keekii™ — Autonomous LTV Campaign Execution Platform"}</span>
         <span class="footer-meta">keekii.net · Confidential · ${idx + 1} / ${total}</span>
       </div>
     </section>
@@ -542,7 +542,7 @@ function buildHtml() {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>KIKI Agent™ — Enterprise Pitch Deck (Q4 2026)</title>
+<title>Keekii™ — Enterprise Pitch Deck (Q4 2026)</title>
 <style>
   @page {
     size: 13.333in 7.5in;

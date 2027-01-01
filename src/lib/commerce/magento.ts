@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Magento Commerce Connector
+// Keekii Platform — Magento Commerce Connector
 // REST API: orders + customers + webhook HMAC verification.
 // ============================================================
 

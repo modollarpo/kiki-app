@@ -1,6 +1,6 @@
 import { logger } from "./logger";
 // ============================================================
-// KIKI Agent Platform — Environment Validation
+// Keekii Platform — Environment Validation
 // Validates all required env vars at startup, fails fast if missing
 // ============================================================
 

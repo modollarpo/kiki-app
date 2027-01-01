@@ -1,4 +1,4 @@
-# KIKI Agent™ — Brand Guidelines
+# Keekii™ — Brand Guidelines
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales
 
@@ -13,8 +13,8 @@
 
 | Element | Statement |
 |---------|-----------|
-| **Brand Name** | KIKI Agent™ |
-| **Legal Name** | STOREGRILL INC LTD (trading as KIKI Agent) |
+| **Brand Name** | Keekii™ |
+| **Legal Name** | STOREGRILL INC LTD (trading as Keekii) |
 | **Tagline** | Autonomous LTV Campaign Execution |
 | **Elevator Pitch** | Your £149 order becomes a £639 signal. |
 | **Brand Archetype** | The Engineer — precise, data-driven, reliable |
@@ -26,9 +26,9 @@
 
 ### 2.1 Logo Variations
 
-KIKI Agent uses a wordmark-only identity (no icon). The brand is the name set in JetBrains Mono.
+Keekii uses a wordmark-only identity (no icon). The brand is the name set in JetBrains Mono.
 
-**Primary:** `KIKI Agent™` in JetBrains Mono Bold, K.blue (`#005CFF`)
+**Primary:** `Keekii™` in JetBrains Mono Bold, K.blue (`#005CFF`)
 **Inverted:** White on dark backgrounds (`#FFFFFF`)
 **Mono:** K.t1 (`#F9FAFB`) on g900 (`#111827`)
 
@@ -157,12 +157,12 @@ Used for: Long-form content, marketing copy, presentations, business documents.
 | "Your £149 order becomes a £639 signal." | "Unlock the hidden potential of your customer data with our AI-powered platform!" |
 | "Six autonomous AI agents execute within your guardrails." | "Our cutting-edge AI agents work tirelessly to optimise your campaigns." |
 | "38ms LTV prediction. R²=0.91. 4.29× average uplift." | "Lightning-fast predictions with industry-leading accuracy." |
-| KIKI Agent | kiki agent, Kiki Agent, KIKI Agent platform |
+| Keekii | kiki agent, Kiki Agent, Keekii platform |
 | STOREGRILL INC LTD | Storegrill, storegrill inc ltd |
 
 ### 5.3 Capitalisation Rules
 
-- KIKI Agent (always uppercase KIKI, capital A for Agent)
+- Keekii (always uppercase KIKI, capital A for Agent)
 - STOREGRILL INC LTD (always uppercase)
 - SyncBrain™ (capital S, capital B, ™ on first use)
 - CAPI (always uppercase)
@@ -182,7 +182,7 @@ Used for: Long-form content, marketing copy, presentations, business documents.
 - A4 (210mm × 297mm)
 - Margin: 20mm all sides
 - Header: Thin K.blue line at top (1pt), document title in JetBrains Mono Bold 10pt
-- Footer: "KIKI Agent™ — STOREGRILL INC LTD | Confidential" in 8pt, centred
+- Footer: "Keekii™ — STOREGRILL INC LTD | Confidential" in 8pt, centred
 - Section headers: K.blue `#005CFF`
 - Tables: Alternating row colours (white / K.g850 `#1F2937`)
 - Page numbers: Bottom right, 8pt
@@ -219,13 +219,13 @@ Used for: Long-form content, marketing copy, presentations, business documents.
 
 ## 8. Digital Presence
 
-- **Website:** KIKI Agent branded dark theme with JetBrains Mono
+- **Website:** Keekii branded dark theme with JetBrains Mono
 - **Email:** Plain-text preferred for technical communications. HTML with minimal KIKI branding for marketing.
 - **Social:** LinkedIn primary channel. Technical content, product updates, thought leadership on CAPI and LTV.
-- **Slack/Discord:** KIKI Agent logomark in channel headers. Platform status bot.
+- **Slack/Discord:** Keekii logomark in channel headers. Platform status bot.
 
 ---
 
-*These guidelines apply to all KIKI Agent external and internal communications, documents, and interfaces.*
+*These guidelines apply to all Keekii external and internal communications, documents, and interfaces.*
 
-*KIKI Agent™ — A STOREGRILL INC LTD Company. Registered in England & Wales.*
+*Keekii™ — A STOREGRILL INC LTD Company. Registered in England & Wales.*

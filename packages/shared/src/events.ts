@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent™ — Kafka Event Definitions
+// Keekii™ — Kafka Event Definitions
 // 88 events across 15 topics
 // ============================================================
 

@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent™ — Shared Types & Event Schemas
+// Keekii™ — Shared Types & Event Schemas
 // Used across all microservices
 // ============================================================
 

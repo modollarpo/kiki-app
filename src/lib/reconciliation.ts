@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Wallet / Ledger Reconciliation
+// Keekii Platform — Wallet / Ledger Reconciliation
 // Layer 9 of the financial-safety model: every night, verify that each
 // wallet's stored balance matches the signed sum of its transactions
 // (credits positive, debits negative). Any drift beyond the tolerance is

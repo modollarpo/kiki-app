@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Snapchat Ads Connector
+// Keekii Platform — Snapchat Ads Connector
 // OAuth 2.0, Campaign Management, Conversion API
 // ============================================================
 

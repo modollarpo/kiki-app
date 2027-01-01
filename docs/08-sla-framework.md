@@ -1,4 +1,4 @@
-# KIKI Agent™ — Service Level Agreement Framework
+# Keekii™ — Service Level Agreement Framework
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales
 
@@ -134,7 +134,7 @@ If uptime falls below the committed percentage in any calendar month, the custom
 
 ### 4.3 Breach Notification
 
-Under UK GDPR Article 33, KIKI Agent will notify the ICO of any personal data breach within 72 hours of becoming aware. Affected customers will be notified within 24 hours of breach confirmation.
+Under UK GDPR Article 33, Keekii will notify the ICO of any personal data breach within 72 hours of becoming aware. Affected customers will be notified within 24 hours of breach confirmation.
 
 ---
 
@@ -175,4 +175,4 @@ The SLA does not apply to:
 
 *This SLA framework applies to paid Scale and Enterprise subscriptions. Growth plan customers receive best-effort support with 99.5% target uptime (no financial remedies).*
 
-*KIKI Agent™ — A STOREGRILL INC LTD Company. Registered in England & Wales.*
+*Keekii™ — A STOREGRILL INC LTD Company. Registered in England & Wales.*

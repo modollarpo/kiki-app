@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Google Ads Connector
+// Keekii Platform — Google Ads Connector
 // OAuth 2.0, Campaign Management, Enhanced Conversions
 // ============================================================
 

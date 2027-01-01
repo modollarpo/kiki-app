@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Shopify Connector (real OAuth + Admin API)
+// Keekii Platform — Shopify Connector (real OAuth + Admin API)
 // This is a real implementation for the ad-platform connector
 // interface. It reuses the real Shopify Admin API HTTP layer from
 // @/lib/commerce/shopify and adds a real OAuth 2.0 merchant flow.

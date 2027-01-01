@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Billing Service
+// Keekii Platform — Billing Service
 // Stripe subscription + metered billing + dunning + OaaS fees
 // ============================================================
 
@@ -601,7 +601,7 @@ export async function handlePaymentFailure(
           <div style="font-family:monospace;max-width:480px;margin:0 auto;padding:24px;background:#111827;color:#f9fafb;border-radius:4px;">
             <h2 style="color:#ef4444;margin:0 0 16px;">KIKI<span style="color:#3b82f6;">.</span>Agent</h2>
             <p style="font-size:13px;color:#f9fafb;">Hi ${userName},</p>
-            <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Your KIKI Agent account has been suspended due to unresolved payment issues.</p>
+            <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Your Keekii account has been suspended due to unresolved payment issues.</p>
             <p style="font-size:13px;color:#9ca3af;line-height:1.6;">Your campaigns are paused and features are disabled. Contact support to reactivate.</p>
             <a href="${dashboardUrl}" style="display:inline-block;padding:10px 24px;margin:16px 0;background:#ef4444;color:#fff;text-decoration:none;border-radius:3px;font-size:13px;font-weight:700;">Contact Support</a>
           </div>

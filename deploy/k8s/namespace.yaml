@@ -1,6 +1,6 @@
 ---
 # ============================================================
-# KIKI Agent™ — Kubernetes Namespace & RBAC
+# Keekii™ — Kubernetes Namespace & RBAC
 # ============================================================
 apiVersion: v1
 kind: Namespace

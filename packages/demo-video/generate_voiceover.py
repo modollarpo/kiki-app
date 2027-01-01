@@ -11,11 +11,11 @@ os.makedirs(OUT_DIR, exist_ok=True)
 # rate is tuned so the generated MP3 fits within ~90% of the scene duration.
 SCENES = [
     ("problem", 7, "Manual bidding wastes budget. Bots, fatigue, no visibility. Competitors use AI. Are you?", "+12%"),
-    ("logo", 4, "Introducing KIKI Agent.", "-0%"),
-    ("dashboard", 15, "KIKI Agent unifies your entire ad pipeline into one intelligent dashboard. Real-time signals from Meta, Google, TikTok, LinkedIn, Snapchat, and Pinterest. One view. One system. Total control.", "+12%"),
+    ("logo", 4, "Introducing Keekii.", "-0%"),
+    ("dashboard", 15, "Keekii unifies your entire ad pipeline into one intelligent dashboard. Real-time signals from Meta, Google, TikTok, LinkedIn, Snapchat, and Pinterest. One view. One system. Total control.", "+12%"),
     ("agents", 10, "Six autonomous AI agents. Bidding. Creative. Smart Pacing. Signals. OaaS. SyncBrain. Specialists. One team.", "+12%"),
     ("results", 10, "Every conversion enriched in under fifty milliseconds. Twenty-eight signal features. A ninety-day lifetime value prediction, delivered to every connected platform.", "+25%"),
-    ("cta", 6, "Start your free trial today. No credit card required. KIKI Agent. Built for performance.", "+18%"),
+    ("cta", 6, "Start your free trial today. No credit card required. Keekii. Built for performance.", "+18%"),
     ("hold", 8, "KIKI dot net. Your autonomous growth platform.", "-0%"),
 ]
 

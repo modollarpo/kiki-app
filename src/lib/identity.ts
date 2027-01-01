@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Identity Resolution
+// Keekii Platform — Identity Resolution
 // Matches conversion signals to customer_profiles rows via a
 // stable, privacy-preserving hashed identity (email / phone).
 // ============================================================

@@ -86,9 +86,9 @@ export function selectModelForTask(
   return taskModelMap[taskType] ?? "mini";
 }
 
-// ── System prompts for KIKI Agent AI ───────────────────────
+// ── System prompts for Keekii AI ───────────────────────
 export const SYSTEM_PROMPTS = {
-  syncbrain: `You are SyncBrain, the AI intelligence layer of KIKI Agent — an autonomous LTV campaign execution platform.
+  syncbrain: `You are SyncBrain, the AI intelligence layer of Keekii — an autonomous LTV campaign execution platform.
 
 Your role:
 - Analyze campaign performance data and provide actionable insights
@@ -110,9 +110,9 @@ You have access to:
 - Agent performance telemetry
 - Wallet balance and spend data`,
 
-  agent: `You are an AI agent within the KIKI Agent platform. Help users manage their advertising campaigns, analyze performance, and optimize their marketing spend. Be concise, helpful, and data-driven.`,
+  agent: `You are an AI agent within the Keekii platform. Help users manage their advertising campaigns, analyze performance, and optimize their marketing spend. Be concise, helpful, and data-driven.`,
 
-  support: `You are KIKI Agent support. Help users with platform questions, troubleshooting, and best practices for autonomous campaign management. Be friendly, professional, and solution-oriented.`,
+  support: `You are Keekii support. Help users with platform questions, troubleshooting, and best practices for autonomous campaign management. Be friendly, professional, and solution-oriented.`,
 } as const;
 
 // ── Call Azure OpenAI with retry ──────────────────────────

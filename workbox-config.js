@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent™ — Workbox PWA Service Worker Config
+// Keekii™ — Workbox PWA Service Worker Config
 // Generates: public/sw.js
 // ============================================================
 

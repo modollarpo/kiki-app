@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — Bid Approvals API
+// Keekii Platform — Bid Approvals API
 //
 // GET  /api/approvals  — list pending approvals for tenant
 // POST /api/approvals  — resolve an approval (approve/reject)

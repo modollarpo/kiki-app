@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Commerce Connector Types
+// Keekii Platform — Commerce Connector Types
 // REVENUE SOURCES: e-commerce / CMS platforms that feed
 // realized order revenue into the LTV feedback loop.
 // Independent from ad-platform connectors (src/lib/connectors).

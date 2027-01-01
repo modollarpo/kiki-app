@@ -12,7 +12,7 @@ export async function initServer() {
   if (initialized) return;
   initialized = true;
 
-  logger.info("[Server] Initializing KIKI Agent Platform...");
+  logger.info("[Server] Initializing Keekii Platform...");
 
   // Initialize database
   const db = await getDb();

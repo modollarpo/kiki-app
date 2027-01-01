@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent™ — Service Template
+// Keekii™ — Service Template
 // Reusable Express server skeleton for all microservices
 // ============================================================
 

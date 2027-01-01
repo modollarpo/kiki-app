@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "KIKI Agent™",
+    title: "Keekii™",
   },
   formatDetection: {
     telephone: false,
@@ -62,7 +62,7 @@ export const viewport: Viewport = {
 const JSONLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "KIKI Agent™",
+  name: "Keekii™",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web, iOS, Android",
   description:
@@ -77,7 +77,7 @@ const JSONLD = JSON.stringify({
   },
   publisher: {
     "@type": "Organization",
-    name: "KIKI Agent",
+    name: "Keekii",
     alternateName: "STOREGRILL INC LTD (Company No. 14581073)",
     url: "https://keekii.net",
     logo: {

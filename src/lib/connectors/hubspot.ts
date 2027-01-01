@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — HubSpot Connector (real OAuth + CRM API)
+// Keekii Platform — HubSpot Connector (real OAuth + CRM API)
 // Real OAuth 2.0 (with PKCE) against HubSpot, and real data
 // operations reusing the HubSpot REST patterns from
 // @/lib/crm-sync (contact sync). HubSpot exposes deals as campaigns,

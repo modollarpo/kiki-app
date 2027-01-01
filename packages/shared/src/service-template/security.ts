@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent™ — Service security helpers
+// Keekii™ — Service security helpers
 // Pure, dependency-light primitives shared by every microservice:
 // JWT verification, authentication middleware, tenant resolution,
 // CORS allow-listing and safe integer parsing.

@@ -7,7 +7,7 @@ export default function OfflinePage() {
         <div className="text-display mb-5">📡</div>
         <h1 className="font-mono font-bold text-h1 text-t1 tracking-tight mb-3">No connection</h1>
         <p className="font-sans text-lead text-t3 leading-[1.7] max-w-[360px] mx-auto mb-7">
-          You're offline. KIKI Agent is available offline — some features require a connection to sync live data.
+          You're offline. Keekii is available offline — some features require a connection to sync live data.
         </p>
         <button
           onClick={() => window.location.reload()}

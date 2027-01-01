@@ -9,7 +9,7 @@ export default function Loading() {
           style={{ width: 40, height: 40, border: `3px solid ${K.control}`, borderTopColor: K.blue }}
         />
         <p className="font-mono text-small text-t3 tracking-[0.08em]">
-          KIKI Agent
+          Keekii
         </p>
       </div>
     </div>

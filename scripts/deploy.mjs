@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Direct local -> production deploy for KIKI Agent Platform.
+// Direct local -> production deploy for Keekii Platform.
 // Pipeline:
 //   1. Push current branch to origin/main (production)
 //   2. Deploy to Azure, trying in order:

@@ -1,5 +1,5 @@
 {
-  "name": "KIKI Agent — Autonomous LTV Campaign Execution Platform",
+  "name": "Keekii — Autonomous LTV Campaign Execution Platform",
   "short_name": "KIKI",
   "description": "Autonomous LTV Campaign Execution Platform. AI agents that enrich, bid, pace, and scale your ad campaigns 24/7.",
   "start_url": "/dashboard",
@@ -69,14 +69,14 @@
       "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "KIKI Agent — Autonomous Marketing Command Center"
+      "label": "Keekii — Autonomous Marketing Command Center"
     },
     {
       "src": "/icons/splash-wide.png",
       "sizes": "2048x2732",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "KIKI Agent — Full Dashboard View"
+      "label": "Keekii — Full Dashboard View"
     }
   ],
   "related_applications": [],

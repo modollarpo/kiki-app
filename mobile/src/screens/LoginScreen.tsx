@@ -52,7 +52,7 @@ const LoginScreen = ({ navigation }) => {
           <View style={styles.logoContainer}>
             <Text style={styles.logoText}>KIKI</Text>
           </View>
-          <Title style={[styles.appTitle, { color: colors.onSurface }]}>KIKI Agent</Title>
+          <Title style={[styles.appTitle, { color: colors.onSurface }]}>Keekii</Title>
           <Paragraph style={[styles.appSubtitle, { color: colors.onSurfaceVariant }]}>
             Enterprise Campaign Intelligence Platform
           </Paragraph>
@@ -199,7 +199,7 @@ const LoginScreen = ({ navigation }) => {
         {/* Footer */}
         <View style={styles.footer}>
           <Text style={[themeTypography.labelSmall, { color: colors.onSurfaceVariant, textAlign: 'center' }]}>
-            © 2026 KIKI Agent Platform. All rights reserved.
+            © 2026 Keekii Platform. All rights reserved.
           </Text>
           <View style={{ flexDirection: 'row', gap: spacing.lg, marginTop: spacing.sm }}>
             <TouchableOpacity>

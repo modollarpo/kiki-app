@@ -30,10 +30,10 @@ export async function generatePDF(opts: {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
   doc.setTextColor(240, 240, 255);
-  doc.text("KIKI Agent", margin, 18);
+  doc.text("Keekii", margin, 18);
   doc.setFontSize(9);
   doc.setTextColor(136, 136, 170);
-  doc.text("KIKI Agent \u00b7 a STOREGRILL INC LTD product \u00b7 keekii.net", margin, 26);
+  doc.text("Keekii \u00b7 a STOREGRILL INC LTD product \u00b7 keekii.net", margin, 26);
 
   y = 44;
   doc.setFont("helvetica", "bold");
@@ -119,7 +119,7 @@ export async function generatePDF(opts: {
     doc.setFontSize(7);
     doc.setTextColor(136, 136, 170);
     doc.text(
-      `Page ${i} of ${totalPages}  \u00b7  Confidential \u00b7 KIKI Agent (STOREGRILL INC LTD)`,
+      `Page ${i} of ${totalPages}  \u00b7  Confidential \u00b7 Keekii (STOREGRILL INC LTD)`,
       margin,
       pageH - 10
     );

@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — CAPI Enrichment Pipeline
+// Keekii Platform — CAPI Enrichment Pipeline
 // The core moat: enriches conversion events with LTV predictions
 // before sending to ad platforms, changing what algorithms learn.
 // ============================================================

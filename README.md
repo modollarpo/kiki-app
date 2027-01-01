@@ -1,4 +1,4 @@
-# KIKI Agent™ — Enterprise Platform
+# Keekii™ — Enterprise Platform
 
 **Autonomous LTV Campaign Execution Platform** · v2.0.0
 
@@ -39,7 +39,7 @@ docker compose up -d
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    KIKI Agent™ Platform                      │
+│                    Keekii™ Platform                      │
 ├──────────────────┬──────────────────┬───────────────────────┤
 │  Web / PWA       │   Mobile Apps    │   Backend Services    │
 │  Next.js 15      │   React Native   │   Node.js / Go        │
@@ -327,7 +327,7 @@ Marketing and auth pages have per-page metadata in `src/lib/seo.ts`. Dashboard p
 
 ---
 
-## KIKI Agent™ © 2026 — All Rights Reserved
+## Keekii™ © 2026 — All Rights Reserved
 
 Built with the KIKI Design Language System (KDLS)
 SOC2 Type II · GDPR · CCPA · PCI DSS

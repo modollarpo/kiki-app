@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Stripe client
+// Keekii Platform — Stripe client
 // Real SDK initialization with graceful fallback when no key
 // is configured (dev/demo mode). Never throws at import time.
 // ============================================================

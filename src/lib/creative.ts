@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Cross-Platform Creative Generation Engine
+// Keekii Platform — Cross-Platform Creative Generation Engine
 //
 // Detects creative fatigue (ROAS drop sustained 3+ days) and
 // autonomously generates new ad copy + images using Azure OpenAI.
@@ -90,7 +90,7 @@ export async function generateAdCopy(
     return `- ${p.toUpperCase()}: headline ≤${s.maxHeadline} chars, body ≤${s.maxText} chars, aspect ${s.aspectRatio}, CTAs: ${s.ctas.join(" | ")}`;
   }).join("\n");
 
-  const systemPrompt = `You are an expert performance marketing copywriter for KIKI Agent Platform.
+  const systemPrompt = `You are an expert performance marketing copywriter for Keekii Platform.
 You create high-converting ad copy that feels natural and platform-native.
 Always respond with valid JSON only — no prose, no markdown fences.`;
 

@@ -1,4 +1,4 @@
-# KIKI Agent™ — Founders' Agreement
+# Keekii™ — Founders' Agreement
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales
 
@@ -16,7 +16,7 @@
 
 **REGARDING:**
 
-**KIKI Agent Ltd** (the "Company") — a private company limited by shares incorporated in England & Wales, whose business is the development and commercialisation of the KIKI Agent autonomous campaign execution platform.
+**Keekii Ltd** (the "Company") — a private company limited by shares incorporated in England & Wales, whose business is the development and commercialisation of the Keekii autonomous campaign execution platform.
 
 ---
 
@@ -24,8 +24,8 @@
 
 | Term | Definition |
 |------|------------|
-| **Company** | KIKI Agent Ltd (company number [pending]) |
-| **Business** | Development, operation, and commercialisation of the KIKI Agent autonomous LTV campaign execution platform and related services |
+| **Company** | Keekii Ltd (company number [pending]) |
+| **Business** | Development, operation, and commercialisation of the Keekii autonomous LTV campaign execution platform and related services |
 | **Shares** | Ordinary shares of £0.01 each in the capital of the Company |
 | **ESOP** | Employee Share Option Plan / EMI scheme |
 | **IP** | All intellectual property including patents, trademarks, copyright, database rights, trade secrets, source code, AI model weights and architectures, and know-how |
@@ -116,7 +116,7 @@ Neither Founder may engage in any other business activity, consultancy, or emplo
 ## 4. Intellectual Property
 
 ### 4.1 Pre-Existing IP
-All IP created prior to incorporation by Founder A (including KIKI Agent source code, AI models, agent architectures, designs, brand, and business plans) is assigned to the Company under a separate IP Assignment Deed executed concurrently with this Agreement.
+All IP created prior to incorporation by Founder A (including Keekii source code, AI models, agent architectures, designs, brand, and business plans) is assigned to the Company under a separate IP Assignment Deed executed concurrently with this Agreement.
 
 ### 4.2 Company IP
 All IP created by either Founder during the term of this Agreement:
@@ -265,4 +265,4 @@ Signature: _________________ Date: _________________
 
 ---
 
-*This document is a template for discussion purposes. Legal advice should be sought before execution. KIKI Agent™ is a trademark of STOREGRILL INC LTD.*
+*This document is a template for discussion purposes. Legal advice should be sought before execution. Keekii™ is a trademark of STOREGRILL INC LTD.*

@@ -52,7 +52,7 @@ export default function RegisterPage() {
           lastLoginAt: new Date().toISOString(),
         });
       }
-      addToast("success", "Account created! Welcome to KIKI Agent.");
+      addToast("success", "Account created! Welcome to Keekii.");
       router.push("/dashboard");
     }
   };

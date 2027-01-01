@@ -108,7 +108,7 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
             border: "none",
             padding: 0,
           }}
-          aria-label="KIKI Agent home"
+          aria-label="Keekii home"
         >
           <Image src="/images/kiki.png" alt="KIKI" width={28} height={28} style={{ borderRadius: 7 }} />
           <span style={{ fontWeight: 600, fontSize: "var(--fs-body)", letterSpacing: "-0.01em", color: K.t1 }}>
@@ -332,7 +332,7 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
           {/* Bottom bar */}
           <div style={{ borderTop: `1px solid ${K.g800}`, paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
             <span style={{ fontSize: "var(--fs-caption)", color: K.t3, lineHeight: 1.7 }}>
-              KIKI Agent™ · STOREGRILL INC LTD<br />Registered in England &amp; Wales · © 2026 All Rights Reserved
+              Keekii™ · STOREGRILL INC LTD<br />Registered in England &amp; Wales · © 2026 All Rights Reserved
             </span>
             <span style={{ fontSize: "var(--fs-caption)", color: K.t4 }}>v2.4.0</span>
           </div>

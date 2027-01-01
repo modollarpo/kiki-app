@@ -39,7 +39,7 @@ export default function SecurityPage() {
             </div>
             <div className="flex gap-2.5">
               <Button variant="secondary" size="md" onClick={() => downloadSimplePDF("kiki-security-whitepaper.pdf", "Security Whitepaper", [
-  "KIKI Agent (STOREGRILL INC LTD) — Security Architecture Whitepaper",
+  "Keekii (STOREGRILL INC LTD) — Security Architecture Whitepaper",
   "Version 1.0 · Effective March 2026 · Classification: Confidential",
   "1. SOC 2 Type II: Audit programme in progress — the report will be available under NDA once issued. Interim control documentation available on request.",
   "2. End-to-End Encryption: TLS 1.3 for data in transit. AES-256-GCM for data at rest. All secrets managed via Azure Key Vault with HSM backing.",

@@ -1,4 +1,4 @@
-# KIKI Agent™ — Customer One-Pager
+# Keekii™ — Customer One-Pager
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales
 
@@ -11,7 +11,7 @@
 
 ## Your £149 Order Becomes a £639 Signal.
 
-KIKI Agent enriches every conversion with a predicted 90-day LTV before it reaches your ad platform. Your bidding algorithm stops optimising toward transaction value and starts optimising toward customer worth.
+Keekii enriches every conversion with a predicted 90-day LTV before it reaches your ad platform. Your bidding algorithm stops optimising toward transaction value and starts optimising toward customer worth.
 
 ### How It Works
 
@@ -49,7 +49,7 @@ Checkout → KIKI intercepts → Fraud scan (18ms) → LTV prediction (38ms) →
 | Support | Email (48h) | Chat + Email (8h) | Dedicated Slack (4h) |
 | SLA | 99.5% best-effort | 99.9% | 99.95% |
 
-### Why KIKI Agent?
+### Why Keekii?
 
 1. **Fraud-before-enrichment architecture** — Unique. Prevents model poisoning.
 2. **38ms LTV prediction** — Competitors run batch processes with 12–48 hour latency. KIKI runs in real time, inside the CAPI window.
@@ -59,7 +59,7 @@ Checkout → KIKI intercepts → Fraud scan (18ms) → LTV prediction (38ms) →
 
 ### Founded by Ariyo Dolapo
 
-10+ years in digital industry. Built KIKI Agent solo — 75+ API routes, 6 AI agents, 14 connectors, 42 dashboards, production-deployed on Azure.
+10+ years in digital industry. Built Keekii solo — 75+ API routes, 6 AI agents, 14 connectors, 42 dashboards, production-deployed on Azure.
 
 ### Get Started
 
@@ -69,4 +69,4 @@ Free 14-day trial. No credit card required.
 
 ---
 
-*KIKI Agent™ — A STOREGRILL INC LTD Company | Registered in England & Wales*
+*Keekii™ — A STOREGRILL INC LTD Company | Registered in England & Wales*

@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Salesforce Connector (real OAuth + REST API)
+// Keekii Platform — Salesforce Connector (real OAuth + REST API)
 // Real OAuth 2.0 (Web Server flow with PKCE) against Salesforce and
 // real data operations via the Salesforce REST/SOQL API. Deals/Opportunities
 // map to "campaigns" and contact/event pushes map to "conversions".

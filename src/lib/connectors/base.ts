@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Agent Platform — Base Platform Connector
+// Keekii Platform — Base Platform Connector
 // Shared infrastructure: rate limiting, circuit breaker,
 // token encryption, retry logic, request signing
 // ============================================================

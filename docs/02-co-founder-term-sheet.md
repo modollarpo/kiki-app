@@ -1,4 +1,4 @@
-# KIKI Agent™ — Co-Founder Term Sheet
+# Keekii™ — Co-Founder Term Sheet
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales
 
@@ -97,7 +97,7 @@
 
 ## 5. IP & Pre-Existing Work
 
-All intellectual property created prior to the formation of KIKI Agent Ltd (including but not limited to: KIKI Agent source code, AI models, agent architectures, dashboard designs, API routes, infrastructure code, brand assets, and business plans) is the exclusive property of STOREGRILL INC LTD and will be assigned to KIKI Agent Ltd via a formal IP Assignment Deed upon incorporation.
+All intellectual property created prior to the formation of Keekii Ltd (including but not limited to: Keekii source code, AI models, agent architectures, dashboard designs, API routes, infrastructure code, brand assets, and business plans) is the exclusive property of STOREGRILL INC LTD and will be assigned to Keekii Ltd via a formal IP Assignment Deed upon incorporation.
 
 The UK Co-Founder warrants that they have no pre-existing IP or competing businesses that would create a conflict of interest.
 
@@ -107,7 +107,7 @@ The UK Co-Founder warrants that they have no pre-existing IP or competing busine
 
 | Item | Plan |
 |------|------|
-| **Entity** | KIKI Agent Ltd — private company limited by shares |
+| **Entity** | Keekii Ltd — private company limited by shares |
 | **Jurisdiction** | England & Wales |
 | **Registered Office** | Co-Founder's address or virtual office (e.g., registered address service) |
 | **Directors** | Ariyo Dolapo + UK Co-Founder |
@@ -126,8 +126,8 @@ The UK Co-Founder warrants that they have no pre-existing IP or competing busine
 | Term sheet agreed | Week 1 |
 | Due diligence (Co-Founder background, conflict check) | Week 1–2 |
 | Founders' Agreement drafted by solicitor | Week 2–3 |
-| Incorporate KIKI Agent Ltd at Companies House | Week 3 |
-| Assign IP from STOREGRILL INC LTD to KIKI Agent Ltd | Week 3 |
+| Incorporate Keekii Ltd at Companies House | Week 3 |
+| Assign IP from STOREGRILL INC LTD to Keekii Ltd | Week 3 |
 | Open UK business bank account | Week 3–4 |
 | Register with ICO (data protection) | Week 4 |
 | First customer meeting | By Month 2 |
@@ -148,4 +148,4 @@ The UK Co-Founder warrants that they have no pre-existing IP or competing busine
 
 *This term sheet is a proposal only and does not create any legally binding obligations. A formal Founders' Agreement should be prepared by a solicitor qualified in English law.*
 
-*KIKI Agent™ is a trademark of STOREGRILL INC LTD.*
+*Keekii™ is a trademark of STOREGRILL INC LTD.*

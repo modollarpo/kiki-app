@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — CAPI Enrichment API Route
+// Keekii Platform — CAPI Enrichment API Route
 // POST /api/capi/enrich — Enrich and deliver conversion events
 // GET /api/capi/stats — Enrichment statistics
 // ============================================================

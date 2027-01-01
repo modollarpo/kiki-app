@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — Shopify Webhook Receiver
+// Keekii Platform — Shopify Webhook Receiver
 // POST /api/webhooks/shopify
 // Verifies HMAC-SHA256 signature and records realized order revenue.
 // No JWT required (called by Shopify). Returns 200 accepted.

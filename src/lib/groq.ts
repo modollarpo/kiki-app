@@ -116,7 +116,7 @@ export interface GroqBidOutput {
 }
 
 // ── Batch bid scoring via Groq ────────────────────────────
-const BID_SCORING_SYSTEM = `You are the Bidding Agent for KIKI Agent — an autonomous LTV campaign execution platform.
+const BID_SCORING_SYSTEM = `You are the Bidding Agent for Keekii — an autonomous LTV campaign execution platform.
 
 You receive campaign metrics and must return optimal bid adjustments. Rules:
 - If LTV/CAC ratio >= 3.0 and ROAS > 4.0: increase bid aggressively (15-25%)

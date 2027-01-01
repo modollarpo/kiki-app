@@ -1,6 +1,6 @@
-# KIKI Mobile App - Enterprise Companion for KIKI Agent Platform
+# KIKI Mobile App - Enterprise Companion for Keekii Platform
 
-A production-ready React Native mobile application built with Expo, TypeScript, and enterprise-grade architecture. Provides full campaign management, AI agent control, real-time analytics, and financial operations for the KIKI Agent Platform.
+A production-ready React Native mobile application built with Expo, TypeScript, and enterprise-grade architecture. Provides full campaign management, AI agent control, real-time analytics, and financial operations for the Keekii Platform.
 
 ## 🚀 Quick Start
 
@@ -274,7 +274,7 @@ eas build --profile development --platform all
 
 ## 📊 API Integration
 
-The mobile app connects to the KIKI Agent Platform backend at:
+The mobile app connects to the Keekii Platform backend at:
 - **Production**: `https://kiki-app.purplesky-3fddb402.swedencentral.azurecontainerapps.io`
 - **WebSocket**: `wss://kiki-app.purplesky-3fddb402.swedencentral.azurecontainerapps.io`
 
@@ -345,4 +345,4 @@ MIT License - See LICENSE file for details.
 
 ---
 
-**Built with ❤️ by the KIKI Agent Platform Team**
+**Built with ❤️ by the Keekii Platform Team**

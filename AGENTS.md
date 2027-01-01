@@ -1,4 +1,4 @@
-# KIKI Agent Platform — AI Builder Operating Manual
+# Keekii Platform — AI Builder Operating Manual
 
 > **Purpose**: This document is the single source of truth for any AI agent or human developer working on KIKI. Follow it exactly. Do not improvise.
 
@@ -6,7 +6,7 @@
 
 ## 1. Project Identity
 
-**KIKI Agent™** — Autonomous LTV Campaign Execution Platform  
+**Keekii™** — Autonomous LTV Campaign Execution Platform  
 **Stack**: Next.js 15 + TypeScript (strict) + React 18 + Tailwind CSS + Zustand + TanStack Query  
 **Database**: PostgreSQL (Neon) + better-sqlite3 (local fallback)  
 **Event Bus**: Kafka (KafkaJS)  

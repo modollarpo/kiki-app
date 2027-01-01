@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 // ============================================================
-// KIKI Agent Platform — WooCommerce Webhook Receiver
+// Keekii Platform — WooCommerce Webhook Receiver
 // POST /api/webhooks/woocommerce
 // Verifies HMAC signature and records realized order revenue.
 // No JWT required (called by WooCommerce). Returns 200 accepted.

@@ -1,4 +1,4 @@
-# KIKI Agent™ — UK Co-Founder: Role Scope
+# Keekii™ — UK Co-Founder: Role Scope
 
 **A STOREGRILL INC LTD Company** — Registered in England & Wales
 
@@ -14,7 +14,7 @@
 
 ## 1. Why This Role Exists
 
-KIKI Agent is a fully built, production-deployed B2B SaaS platform (v2.0.0, 75+ API routes, 6 AI agents, 42 dashboard surfaces, 14 connectors). The technology is complete. What the company needs now is operational and commercial execution.
+Keekii is a fully built, production-deployed B2B SaaS platform (v2.0.0, 75+ API routes, 6 AI agents, 42 dashboard surfaces, 14 connectors). The technology is complete. What the company needs now is operational and commercial execution.
 
 The Founder (Ariyo Dolapo) built the entire platform alone and will continue to own product and technology. The Co-Founder will own everything else — taking KIKI from a solo-built platform to a revenue-generating, UK-domiciled, investor-backed company.
 
@@ -53,11 +53,11 @@ This is not a traditional COO hire. This is a founding role requiring hands-on e
 ### 2.2 UK Entity & Regulatory Compliance (20% of time)
 
 **Month 1–2 Deliverables:**
-- Incorporate KIKI Agent Ltd at Companies House
+- Incorporate Keekii Ltd at Companies House
 - Appoint directors (Ariyo Dolapo + Co-Founder)
 - Open UK business bank account (Wise Business / Starling / HSBC Kinetic)
 - Register with ICO for data processing (annual fee: from £40)
-- Appoint KIKI Agent Ltd as the data controller under UK GDPR
+- Appoint Keekii Ltd as the data controller under UK GDPR
 - Draft Data Protection Impact Assessment (DPIA)
 - Secure professional indemnity insurance (£1M min) and cyber liability insurance
 - Set up accounting in Xero or FreeAgent
@@ -139,7 +139,7 @@ This is not a traditional COO hire. This is a founding role requiring hands-on e
 
 ### 2.6 Partnership Development (Supplementary)
 
-- Establish KIKI Agent as a Meta Business Partner (when revenue threshold met)
+- Establish Keekii as a Meta Business Partner (when revenue threshold met)
 - Apply for Google Cloud Partner programme
 - Explore agency reseller partnerships (white-label KIKI for agencies)
 - Engage ad platform partner teams (Meta, Google, TikTok, LinkedIn) for co-marketing
@@ -205,7 +205,7 @@ The Co-Founder has full autonomy and final decision authority within their domai
 | Day | Activity |
 |-----|----------|
 | 1–2 | Sign Founders' Agreement and IP Assignment Deed |
-| 3–4 | Meet with solicitor to incorporate KIKI Agent Ltd |
+| 3–4 | Meet with solicitor to incorporate Keekii Ltd |
 | 5–7 | Open UK business bank account |
 | 8–9 | Register with ICO, begin DPIA |
 | 10–14 | Set up accounting software, insurance quotes |
@@ -308,4 +308,4 @@ The Co-Founder has full autonomy and final decision authority within their domai
 
 *This document describes the intended scope for the UK Co-Founder role. Final responsibilities will be agreed and documented in the Founders' Agreement.*
 
-*KIKI Agent™ — A STOREGRILL INC LTD Company. Registered in England & Wales. Confidential.*
+*Keekii™ — A STOREGRILL INC LTD Company. Registered in England & Wales. Confidential.*

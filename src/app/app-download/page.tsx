@@ -26,7 +26,7 @@ export default function AppDownloadPage() {
           <div className="flex-1 min-w-[280px]">
             <Badge color={K.blue} className="mb-5">MOBILE APP</Badge>
             <h1 className="font-mono font-bold text-[clamp(28px,5vw,52px)] text-t1 tracking-[-0.04em] leading-[1.05] mb-4">
-              KIKI Agent<br/>in your pocket.
+              Keekii<br/>in your pocket.
             </h1>
             <p className="font-sans text-lead text-t3 leading-[1.7] max-w-[460px] mb-9">
               Full campaign management, live signal stream, AI agent controls, and SyncBrain voice interface — iOS, Android, and installable PWA.
