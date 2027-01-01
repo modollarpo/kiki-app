@@ -16,7 +16,6 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useAuthSync } from "@/hooks/useAuthSync";
 import { useAuth } from "@/hooks/useAuth";
 import { useSSE } from "@/hooks/useSSE";
-import Image from "next/image";
 
 // ── Navigation Configuration ────────────────────────────────
 interface NavItem {
@@ -377,16 +376,6 @@ const SidebarContent = memo(function SidebarContent({
           cursor: "pointer",
         }}
       >
-        <Image
-          src="/images/kiki.png"
-          alt="KIKI"
-          width={28}
-          height={28}
-          style={{
-            borderRadius: 3,
-            flexShrink: 0,
-          }}
-        />
         {(!sidebarCollapsed || isMobile) && (
           <div>
             <Wordmark />

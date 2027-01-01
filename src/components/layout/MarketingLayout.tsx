@@ -4,7 +4,6 @@ import { useRouter, usePathname } from "next/navigation";
 import { K } from "@/lib/kdls";
 import { Button } from "@/components/ui";
 import { Wordmark } from "@/components/ui/Wordmark";
-import Image from "next/image";
 
 const NAV_LINKS = [
   { href: "/features", label: "Product" },
@@ -111,7 +110,6 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
           }}
           aria-label="Keekii home"
         >
-          <Image src="/images/kiki.png" alt="KIKI" width={28} height={28} style={{ borderRadius: 7 }} />
           <Wordmark />
         </button>
 
@@ -263,7 +261,6 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
                 onClick={() => router.push("/")}
                 style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, cursor: "pointer", background: "none", border: "none", padding: 0 }}
               >
-                <Image src="/images/kiki.png" alt="KIKI" width={28} height={28} style={{ borderRadius: 7 }} />
                 <Wordmark />
               </button>
               <p style={{ fontSize: "var(--fs-small)", color: K.t3, lineHeight: 1.65, marginBottom: 16, maxWidth: 280 }}>
