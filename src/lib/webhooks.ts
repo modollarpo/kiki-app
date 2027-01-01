@@ -43,7 +43,23 @@ interface WebhookContent {
   price: number;
 }
 
+interface MetaWebhookChange {
+  field?: string;
+  value?: unknown;
+}
+
+interface MetaWebhookEntry {
+  id?: string;
+  time?: number;
+  changes?: MetaWebhookChange[];
+}
+
 interface MetaWebhookBody {
+  // Native Meta object subscription payloads: { object, entry: [{ changes }] }
+  object?: string;
+  entry?: MetaWebhookEntry[];
+  entry_time?: number;
+  // Flat Conversions API-style payloads already supported by this endpoint.
   event_name?: string;
   event?: string;
   event_time?: number;
@@ -136,6 +152,63 @@ interface TenantIntegrationIdRow {
 
 // �"?�"? Parse Meta Webhook �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
 
+function asRecord(value: unknown): Record<string, unknown> | undefined {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : undefined;
+}
+
+function asString(value: unknown): string | undefined {
+  if (typeof value === "string" && value.trim()) return value.trim();
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  return undefined;
+}
+
+function asNumber(value: unknown): number | undefined {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim()) {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return undefined;
+}
+
+function metaContents(value: unknown): WebhookContent[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const contents = value
+    .map((item) => asRecord(item))
+    .filter((item): item is Record<string, unknown> => Boolean(item))
+    .map((item) => ({
+      id: asString(item.id) ?? "",
+      quantity: asNumber(item.quantity) ?? 1,
+      price: asNumber(item.price) ?? 0,
+    }))
+    .filter((item) => item.id.length > 0);
+  return contents.length > 0 ? contents : undefined;
+}
+
+function metaEventName(field: string | undefined, value: Record<string, unknown>): string {
+  const explicit = asString(value.event_name) ?? asString(value.event);
+  if (explicit) return explicit;
+  switch (field) {
+    case "leadgen":
+    case "leadgen_export":
+      return "Lead";
+    case "conversions":
+      return "Conversion";
+    case "messages":
+      return "Message";
+    case "comments":
+      return "Comment";
+    case "mentions":
+      return "Mention";
+    case "feed":
+      return "FeedActivity";
+    default:
+      return field ? field.replace(/[._]+/g, " ") : "Unknown";
+  }
+}
+
 function parseMetaWebhook(body: MetaWebhookBody): WebhookPayload {
   return {
     platform: "meta",
@@ -158,6 +231,77 @@ function parseMetaWebhook(body: MetaWebhookBody): WebhookPayload {
       contentType: body.custom_data?.content_type,
     },
   };
+}
+
+function parseMetaChange(
+  change: MetaWebhookChange,
+  entry: MetaWebhookEntry,
+  body: MetaWebhookBody
+): WebhookPayload {
+  const value = asRecord(change.value) ?? {};
+  const nestedUser = asRecord(value.user_data) ?? {};
+  const nestedCustom = asRecord(value.custom_data) ?? {};
+  const leadgenId = asString(value.leadgen_id);
+  const eventTime =
+    asNumber(value.event_time) ??
+    asNumber(value.created_time) ??
+    asNumber(entry.time) ??
+    asNumber(body.entry_time) ??
+    Math.floor(Date.now() / 1000);
+
+  return {
+    platform: "meta",
+    eventName: metaEventName(change.field, value),
+    eventTime,
+    userData: {
+      externalId:
+        asString(value.external_id) ??
+        asString(nestedUser.external_id) ??
+        leadgenId ??
+        asString(entry.id),
+      email: asString(value.email) ?? asString(nestedUser.email),
+      phone: asString(value.phone) ?? asString(nestedUser.phone),
+      ipAddress:
+        asString(value.client_ip_address) ?? asString(nestedUser.client_ip_address),
+      userAgent:
+        asString(value.client_user_agent) ?? asString(nestedUser.client_user_agent),
+      fbc: asString(value.fbc) ?? asString(nestedUser.fbc),
+      fbp: asString(value.fbp) ?? asString(nestedUser.fbp),
+    },
+    customData: {
+      value: asNumber(value.value) ?? asNumber(nestedCustom.value),
+      currency:
+        asString(value.currency) ?? asString(nestedCustom.currency) ?? "USD",
+      contents: metaContents(value.contents) ?? metaContents(nestedCustom.contents),
+      contentName:
+        asString(value.content_name) ?? asString(nestedCustom.content_name),
+      contentType:
+        asString(value.content_type) ?? asString(nestedCustom.content_type),
+    },
+  };
+}
+
+/**
+ * Meta sends either flat conversion payloads or native object-subscription
+ * notifications nested under `entry[].changes[]`. Flatten all changes into
+ * one payload per change so batched deliveries are not silently dropped.
+ */
+export function parseMetaWebhookPayloads(body: MetaWebhookBody): WebhookPayload[] {
+  if (Array.isArray(body.entry) && body.entry.length > 0) {
+    const payloads: WebhookPayload[] = [];
+    for (const rawEntry of body.entry) {
+      const entry = asRecord(rawEntry) as MetaWebhookEntry | undefined;
+      if (!entry) continue;
+      const changes = Array.isArray(entry.changes) ? entry.changes : [];
+      for (const rawChange of changes) {
+        const change = asRecord(rawChange) as MetaWebhookChange | undefined;
+        if (!change) continue;
+        payloads.push(parseMetaChange(change, entry, body));
+      }
+    }
+    if (payloads.length > 0) return payloads;
+  }
+  return [parseMetaWebhook(body)];
 }
 
 // �"?�"? Parse Google Webhook �"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?�"?
@@ -419,31 +563,37 @@ export async function handleWebhook(
       return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
     }
 
-    const body = JSON.parse(rawBody);
+    const parsedBody = JSON.parse(rawBody) as unknown;
+    const body = asRecord(parsedBody) ?? {};
 
-    // Parse platform-specific webhook
-    let payload: WebhookPayload;
+    // Parse platform-specific webhook(s). Meta can batch multiple object
+    // changes in one delivery; each change becomes its own conversion event.
+    let payloads: WebhookPayload[];
     switch (platform) {
       case "meta":
-        payload = parseMetaWebhook(body);
+        payloads = parseMetaWebhookPayloads(body as MetaWebhookBody);
         break;
       case "google":
-        payload = parseGoogleWebhook(body);
+        payloads = [parseGoogleWebhook(body as GoogleWebhookBody)];
         break;
       case "tiktok":
-        payload = parseTikTokWebhook(body);
+        payloads = [parseTikTokWebhook(body as TikTokWebhookBody)];
         break;
       case "linkedin":
-        payload = parseLinkedInWebhook(body);
+        payloads = [parseLinkedInWebhook(body as LinkedInWebhookBody)];
         break;
       case "snap":
-        payload = parseSnapWebhook(body);
+        payloads = [parseSnapWebhook(body as SnapWebhookBody)];
         break;
       case "pinterest":
-        payload = parsePinterestWebhook(body);
+        payloads = [parsePinterestWebhook(body as PinterestWebhookBody)];
         break;
       default:
         return NextResponse.json({ error: `Unknown platform: ${platform}` }, { status: 400 });
+    }
+
+    if (payloads.length === 0) {
+      return NextResponse.json({ error: `No webhook payloads for ${platform}` }, { status: 400 });
     }
 
     // Find tenant by platform integration
@@ -458,29 +608,53 @@ export async function handleWebhook(
       return NextResponse.json({ error: `No active integration for ${platform}` }, { status: 404 });
     }
 
-    // Process through CAPI enrichment pipeline
-    const result = await enrichConversionEvent(integration.tenant_id, {
-      platform: platform as ConversionEvent["platform"],
-      eventName: payload.eventName,
-      eventTime: payload.eventTime * 1000,
-      userData: payload.userData,
-      customData: {
-        currency: payload.customData.currency || "USD",
-        value: payload.customData.value || 0,
-        contentName: payload.customData.contentName,
-      },
-      consent: {
-        gdpr: body.consent?.gdpr ?? body.data_processing_consent ?? true,
-        ccpa: body.consent?.ccpa ?? body.do_not_sell !== true,
-        gpc: body.consent?.gpc ?? false,
-      },
-    });
+    const consentRecord = asRecord(body.consent);
+    const consent: ConversionEvent["consent"] = {
+      gdpr: typeof consentRecord?.gdpr === "boolean"
+        ? consentRecord.gdpr
+        : typeof body.data_processing_consent === "boolean"
+          ? body.data_processing_consent
+          : true,
+      ccpa: typeof consentRecord?.ccpa === "boolean"
+        ? consentRecord.ccpa
+        : body.do_not_sell !== true,
+      gpc: typeof consentRecord?.gpc === "boolean" ? consentRecord.gpc : false,
+    };
 
+    // Process through CAPI enrichment pipeline
+    const results = [];
+    for (const payload of payloads) {
+      const result = await enrichConversionEvent(integration.tenant_id, {
+        platform: platform as ConversionEvent["platform"],
+        eventName: payload.eventName,
+        eventTime: payload.eventTime * 1000,
+        userData: payload.userData,
+        customData: {
+          currency: payload.customData.currency || "USD",
+          value: payload.customData.value || 0,
+          contentName: payload.customData.contentName,
+        },
+        consent,
+      });
+      results.push(result);
+    }
+
+    const last = results[results.length - 1];
     return NextResponse.json({
       success: true,
-      signalId: result.id,
-      ltv: result.enriched.predictedLtv90d,
-      segment: result.enriched.ltvSegment,
+      signalId: last.id,
+      ltv: last.enriched.predictedLtv90d,
+      segment: last.enriched.ltvSegment,
+      processed: results.length,
+      ...(results.length > 1
+        ? {
+            results: results.map((result) => ({
+              signalId: result.id,
+              ltv: result.enriched.predictedLtv90d,
+              segment: result.enriched.ltvSegment,
+            })),
+          }
+        : {}),
     });
   } catch (e) {
     logger.error("webhook: processing failed", { platform, error: String(e) });

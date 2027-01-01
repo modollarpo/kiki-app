@@ -378,19 +378,25 @@ export default function SyncBrainPage() {
 
           <Card className="shrink-0">
             <h3 className="font-mono font-bold text-xs text-t1 mb-3">SyncBrain can help with</h3>
-            {[
-              "Campaign performance analysis",
-              "Budget optimization recommendations",
-              "LTV prediction and segmentation",
-              "Cross-platform signal routing",
-              "Anomaly detection and alerting",
-              "Creative performance scoring",
-            ].map((cap, i) => (
-              <div key={i} className="flex items-center justify-center gap-2 py-1.5">
-                <span className="text-t4 text-caption">•</span>
-                <span className="font-mono text-caption text-t2">{cap}</span>
-              </div>
-            ))}
+            <ul className="flex flex-col gap-2 list-none">
+              {[
+                "Campaign performance analysis",
+                "Budget optimization recommendations",
+                "LTV prediction and segmentation",
+                "Cross-platform signal routing",
+                "Anomaly detection and alerting",
+                "Creative performance scoring",
+              ].map((cap) => (
+                <li key={cap} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 rounded-full"
+                    style={{ width: 6, height: 6, marginTop: 6, background: K.green }}
+                  />
+                  <span className="text-caption text-t2 leading-snug">{cap}</span>
+                </li>
+              ))}
+            </ul>
           </Card>
         </div>
       </div>
