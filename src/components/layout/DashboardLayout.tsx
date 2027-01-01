@@ -344,7 +344,6 @@ const SidebarContent = memo(function SidebarContent({
   user,
   pathname,
   router,
-  toggleSidebar,
   setMobileSidebarOpen,
   onSignOut,
   sseConnected,
@@ -355,7 +354,6 @@ const SidebarContent = memo(function SidebarContent({
   user: User | null;
   pathname: string | null;
   router: ReturnType<typeof useRouter>;
-  toggleSidebar: () => void;
   setMobileSidebarOpen: (v: boolean) => void;
   onSignOut: () => void;
   sseConnected: boolean;
@@ -627,32 +625,6 @@ const SidebarContent = memo(function SidebarContent({
         </div>
       )}
 
-      {/* Desktop collapse button */}
-      {!isMobile && (
-        <button
-          onClick={toggleSidebar}
-          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          style={{
-            position: "absolute",
-            right: -10,
-            top: 72,
-            width: 20,
-            height: 20,
-            borderRadius: "50%",
-            background: K.control,
-            border: `1px solid ${K.control}`,
-            color: "#FFFFFF",
-            fontSize: "var(--fs-micro)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            zIndex: 10,
-            cursor: "pointer",
-          }}
-        >
-          {sidebarCollapsed ? "›" : "‹"}
-        </button>
-      )}
     </>
   );
 });
@@ -734,7 +706,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     .replace(/-/g, " ");
 
   return (
-    <div style={{ display: "flex", height: "100dvh", overflow: "hidden", background: K.void }}>
+    <div style={{ display: "flex", height: "100dvh", overflow: "hidden", background: K.void, position: "relative" }}>
       {/* Mobile overlay */}
       {isMobile && mobileSidebarOpen && (
         <div
@@ -776,12 +748,52 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
           user={user}
           pathname={pathname}
           router={router}
-          toggleSidebar={toggleSidebar}
-        setMobileSidebarOpen={setMobileSidebarOpen}
-        onSignOut={handleSignOut}
-        sseConnected={sseConnected}
-      />
+          setMobileSidebarOpen={setMobileSidebarOpen}
+          onSignOut={handleSignOut}
+          sseConnected={sseConnected}
+        />
       </aside>
+
+      {/* Desktop collapse button — rendered above the layout so the main panel
+          cannot clip or cover it. */}
+      {!isMobile && (
+        <button
+          onClick={toggleSidebar}
+          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          style={{
+            position: "absolute",
+            left: sidebarWidth - 12,
+            top: 68,
+            width: 24,
+            height: 24,
+            borderRadius: "50%",
+            background: K.g850,
+            border: `1px solid ${K.control}`,
+            color: K.t2,
+            fontSize: "var(--fs-caption)",
+            fontWeight: 700,
+            lineHeight: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 60,
+            cursor: "pointer",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.28)",
+            transition: "left 0.25s, background 0.15s, border-color 0.15s",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = K.g800;
+            e.currentTarget.style.borderColor = K.blue;
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = K.g850;
+            e.currentTarget.style.borderColor = K.control;
+          }}
+        >
+          {sidebarCollapsed ? "›" : "‹"}
+        </button>
+      )}
 
       {/* Main content */}
       <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", minWidth: 0 }}>
