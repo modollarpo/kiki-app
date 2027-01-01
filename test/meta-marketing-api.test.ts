@@ -104,14 +104,36 @@ beforeAll(async () => {
     if (req.method === "DELETE" && /\/aud_1(\?|$)/.test(url)) {
       return send({ id: "aud_1" });
     }
-    if (req.method === "GET" && /task_id=/.test(url)) {
+    if (req.method === "GET" && /\/rr_1\/insights/.test(url)) {
       return send({ data: [{ spend: "5" }] });
+    }
+    if (req.method === "GET" && /\/rr_1(\?|$)/.test(url)) {
+      return send({ id: "rr_1", async_status: "Job Completed", async_percent_completion: 100, is_running: false });
     }
     if (req.method === "GET" && /\/act_1\/insights/.test(url)) {
       return send({ data: [{ impressions: "1000", clicks: "10" }], paging: { total: 1 } });
     }
     if (req.method === "POST" && /\/act_1\/insights/.test(url)) {
-      return send({ tasks: [{ id: "task_1", status: "PROCESSING" }] });
+      return send({ report_run_id: "rr_1" });
+    }
+    if (req.method === "GET" && /\/act_1\/campaigns/.test(url)) {
+      return send({ data: [] });
+    }
+    if (req.method === "GET" && /\/act_123\/campaigns/.test(url)) {
+      return send({ data: [] });
+    }
+    if (req.method === "GET" && /\/as_1\/ads/.test(url)) {
+      return send({
+        data: [
+          { id: "ad_1", name: "Ad One", status: "ACTIVE", adset_id: "as_1", creative: { id: "cr_1" } },
+        ],
+      });
+    }
+    if (req.method === "POST" && /\/ad_1(\?|$)/.test(url)) {
+      return send({ id: "ad_1" });
+    }
+    if (req.method === "POST" && /\/act_1\/adimages/.test(url)) {
+      return send({ images: { "hero.png": { hash: "img_hash_1", url: "https://example.com/hero.png" } } });
     }
     if (req.method === "GET" && /\/act_1\/productcatalogs/.test(url)) {
       return send({ data: [{ id: "pc_1", name: "Products", category: "catalog" }] });
@@ -255,7 +277,7 @@ describe("MetaConnector Marketing API extensions", () => {
     expect(get?.url).toContain("time_range=");
   });
 
-  it("requestInsightsReport creates an async report task", async () => {
+  it("requestInsightsReport creates an async report run", async () => {
     const connector = new MetaConnector();
     connector.config.apiBaseUrl = baseUrl;
 
@@ -265,21 +287,36 @@ describe("MetaConnector Marketing API extensions", () => {
     });
 
     expect(res.success).toBe(true);
-    expect(res.data).toMatchObject({ task_id: "task_1", status: "PROCESSING" });
+    expect(res.data).toMatchObject({ task_id: "rr_1", status: "QUEUED" });
     const post = requests.find(r => r.method === "POST" && r.url.includes("/act_1/insights"));
     expect(post?.body).toEqual({ date_preset: "7d" });
   });
 
-  it("getInsightsReport fetches by task id", async () => {
+  it("getInsightsReportStatus polls the report run", async () => {
     const connector = new MetaConnector();
     connector.config.apiBaseUrl = baseUrl;
 
-    const res = await connector.getInsightsReport("test-token", "task_1", "act_1");
+    const res = await connector.getInsightsReportStatus("test-token", "rr_1");
+
+    expect(res.success).toBe(true);
+    expect(res.data).toMatchObject({
+      reportRunId: "rr_1",
+      status: "Job Completed",
+      percentComplete: 100,
+      isRunning: false,
+    });
+  });
+
+  it("getInsightsReport fetches rows from the report run insights edge", async () => {
+    const connector = new MetaConnector();
+    connector.config.apiBaseUrl = baseUrl;
+
+    const res = await connector.getInsightsReport("test-token", "rr_1");
 
     expect(res.success).toBe(true);
     expect(res.data?.data?.[0]).toMatchObject({ spend: "5" });
-    const get = requests.find(r => r.method === "GET" && r.url.includes("/act_1/insights") && r.url.includes("task_id=task_1"));
-    expect(get?.url).toContain("task_id=task_1");
+    const get = requests.find(r => r.method === "GET" && r.url.includes("/rr_1/insights"));
+    expect(get).toBeDefined();
   });
 
   it("lists product catalogs", async () => {
@@ -306,5 +343,70 @@ describe("MetaConnector Marketing API extensions", () => {
     });
     const file = post?.body?.file as { data: string[][] } | undefined;
     expect(file?.data[0]?.[2]).toBe(sha256Hex("a@b.com"));
+  });
+
+  it("normalises a numeric ad account id to act_<id> in listCampaigns", async () => {
+    const connector = new MetaConnector();
+    connector.config.apiBaseUrl = baseUrl;
+
+    const res = await connector.listCampaigns("test-token", "123");
+
+    expect(res.success).toBe(true);
+    const req = requests.find(r => r.method === "GET" && r.url.includes("/act_123/campaigns"));
+    expect(req).toBeDefined();
+  });
+
+  it("resolves the token's ad account when listCampaigns receives a blank id", async () => {
+    const connector = new MetaConnector();
+    connector.config.apiBaseUrl = baseUrl;
+
+    const res = await connector.listCampaigns("test-token", "");
+
+    expect(res.success).toBe(true);
+    const req = requests.find(r => r.method === "GET" && r.url.includes("/act_1/campaigns"));
+    expect(req).toBeDefined();
+  });
+
+  it("lists ads under an ad set and maps nested creative id", async () => {
+    const connector = new MetaConnector();
+    connector.config.apiBaseUrl = baseUrl;
+
+    const res = await connector.listAds("test-token", "as_1");
+
+    expect(res.success).toBe(true);
+    expect(res.data?.[0]).toMatchObject({
+      id: "ad_1",
+      name: "Ad One",
+      status: "ACTIVE",
+      adSetId: "as_1",
+      creativeId: "cr_1",
+    });
+  });
+
+  it("updates an ad via POST (Meta update verb)", async () => {
+    const connector = new MetaConnector();
+    connector.config.apiBaseUrl = baseUrl;
+
+    const res = await connector.updateAd("test-token", "ad_1", { status: "PAUSED" });
+
+    expect(res.success).toBe(true);
+    expect(res.data).toMatchObject({ id: "ad_1", status: "PAUSED" });
+    const post = requests.find(r => r.method === "POST" && /\/ad_1(\?|$)/.test(r.url));
+    expect(post?.body).toEqual({ status: "PAUSED" });
+  });
+
+  it("uploads an ad image and maps the returned hash", async () => {
+    const connector = new MetaConnector();
+    connector.config.apiBaseUrl = baseUrl;
+
+    const res = await connector.uploadAdImage("test-token", "act_1", {
+      data: Buffer.from("fake-image-bytes"),
+      filename: "hero.png",
+    });
+
+    expect(res.success).toBe(true);
+    expect(res.data).toMatchObject({ hash: "img_hash_1" });
+    const post = requests.find(r => r.method === "POST" && r.url.includes("/act_1/adimages"));
+    expect(post).toBeDefined();
   });
 });

@@ -41,11 +41,11 @@ import {
   type Dataset,
   type DatasetParams,
   type DatasetUser,
+  type MetaAd,
+  type MetaAdImage,
+  type MetaAdVideo,
+  type MetaInsightsReportStatus,
 } from "./types";
-
-// ── Flexible Insights Report Tracking ─────────────────────
-
-let lastInsightsObjectId: string | null = null;
 
 interface MetaWebhookBody {
   id?: string | number;
@@ -110,11 +110,17 @@ export class MetaConnector extends BaseConnector {
       response_type: "code",
       scope: this.config.oauth.scopes.join(","),
       state,
-      config_id: process.env.META_CONFIG_ID || "",
-      override_default_response_type: "true",
       code_challenge: codeChallenge,
       code_challenge_method: "S256",
     });
+
+    // Facebook Login for Business requires a real config_id. Never send an
+    // empty one — Meta rejects the dialog with "Invalid config id".
+    const configId = (process.env.META_CONFIG_ID || "").trim();
+    if (configId && configId !== "CHANGE_ME") {
+      params.set("config_id", configId);
+      params.set("override_default_response_type", "true");
+    }
 
     return { url: `${this.config.oauth.authUrl}?${params.toString()}`, state, codeVerifier };
   }
@@ -136,12 +142,46 @@ export class MetaConnector extends BaseConnector {
     }
 
     const data = await result.json();
+
+    // The authorization-code exchange returns a short-lived (~1h) user token.
+    // Exchange it immediately for a long-lived (~60 day) token so stored
+    // integrations do not expire after the first hour. Failure is non-fatal:
+    // fall back to the short-lived token.
+    let accessToken: string = data.access_token;
+    let expiresInSec: number | undefined = typeof data.expires_in === "number" ? data.expires_in : undefined;
+    try {
+      const longLived = await this.exchangeForLongLivedToken(data.access_token);
+      if (longLived?.access_token) {
+        accessToken = longLived.access_token;
+        expiresInSec = typeof longLived.expires_in === "number" ? longLived.expires_in : 60 * 24 * 60 * 60;
+      }
+    } catch {
+      // Keep the short-lived token; refreshToken() can re-exchange later.
+    }
+
     return {
-      accessToken: data.access_token,
-      expiresAt: data.expires_in ? Date.now() + data.expires_in * 1000 : Date.now() + 60 * 24 * 60 * 60 * 1000,
+      accessToken,
+      // Meta does not issue a separate refresh token; the long-lived token
+      // itself is re-exchangeable via refreshToken().
+      refreshToken: accessToken,
+      expiresAt: expiresInSec ? Date.now() + expiresInSec * 1000 : Date.now() + 60 * 24 * 60 * 60 * 1000,
       tokenType: data.token_type || "bearer",
       scope: (data.scope || "").split(","),
     };
+  }
+
+  private async exchangeForLongLivedToken(shortLivedToken: string): Promise<{ access_token?: string; expires_in?: number } | null> {
+    const params = new URLSearchParams({
+      grant_type: "fb_exchange_token",
+      client_id: this.config.oauth.clientId,
+      client_secret: this.config.oauth.clientSecret,
+      fb_exchange_token: shortLivedToken,
+    });
+    const result = await fetch(`${this.config.oauth.tokenUrl}?${params.toString()}`, {
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!result.ok) return null;
+    return (await result.json()) as { access_token?: string; expires_in?: number };
   }
 
   async refreshToken(refreshToken: string): Promise<OAuthTokens> {
@@ -156,9 +196,13 @@ export class MetaConnector extends BaseConnector {
     if (!result.ok) throw new Error("Meta token refresh failed");
 
     const data = await result.json();
+    const expiresInSec = typeof data.expires_in === "number" ? data.expires_in : 60 * 24 * 60 * 60;
     return {
       accessToken: data.access_token,
-      expiresAt: Date.now() + 60 * 24 * 60 * 60 * 1000, // ~60 days
+      // Meta re-exchange issues a fresh long-lived token; persist it as the
+      // new refresh token as well.
+      refreshToken: data.access_token,
+      expiresAt: Date.now() + expiresInSec * 1000,
       tokenType: "bearer",
       scope: [],
     };
@@ -191,16 +235,43 @@ export class MetaConnector extends BaseConnector {
 
     const adAccount = accounts.data?.data?.[0];
 
+    // Graph Marketing edges require the "act_<number>" form. The ad account
+    // `id` field already includes the prefix; `account_id` is numeric only.
+    const resolvedAccountId = adAccount?.id
+      || (adAccount?.account_id ? this.normalizeAccountId(adAccount.account_id) : result.data.id);
+
     return {
       success: true,
       data: {
-        id: adAccount?.account_id || result.data.id,
+        id: resolvedAccountId,
         name: adAccount?.name || result.data.name,
         businessId: result.data.id,
-        config: { pixelId: process.env.META_PIXEL_ID || "" },
+        config: {
+          pixelId: process.env.META_PIXEL_ID || "",
+          accountId: resolvedAccountId,
+          accountNumber: adAccount?.account_id || "",
+        },
       },
       latencyMs: result.latencyMs,
     };
+  }
+
+  // Graph Marketing API ad-account nodes are addressed as "act_<number>".
+  // Accept the numeric form stored by older connections and normalise it.
+  private normalizeAccountId(accountId: string | undefined | null): string {
+    const id = (accountId || "").trim();
+    if (!id) return "";
+    if (/^act_\d+$/i.test(id)) return id;
+    if (/^\d+$/.test(id)) return `act_${id}`;
+    return id;
+  }
+
+  // Resolve an account-scoped call: normalise a supplied id, otherwise look
+  // up the token's first ad account (which already has the act_ prefix).
+  private async resolveAccountId(accessToken: string, accountId?: string | null): Promise<string> {
+    const normalized = this.normalizeAccountId(accountId);
+    if (normalized) return normalized;
+    return this.getAdAccountId(accessToken);
   }
 
   // ── Campaigns ──────────────────────────────────────────
@@ -209,6 +280,7 @@ export class MetaConnector extends BaseConnector {
     accessToken: string,
     accountId: string
   ): Promise<PlatformApiResponse<PlatformCampaign[]>> {
+    const resolvedAccountId = await this.resolveAccountId(accessToken, accountId);
     const result = await this.get<{
       data: Array<{
         id: string;
@@ -220,7 +292,7 @@ export class MetaConnector extends BaseConnector {
         updated_time: string;
       }>;
     }>(
-      `${accountId}/campaigns`,
+      `${resolvedAccountId}/campaigns`,
       accessToken,
       { fields: "id,name,status,objective,daily_budget,created_time,updated_time", limit: "100" }
     );
@@ -635,8 +707,9 @@ export class MetaConnector extends BaseConnector {
   // ── Ad Creatives (Marketing API) ──────────────────────
 
   async listAdCreatives(accessToken: string, accountId: string): Promise<PlatformApiResponse<AdCreative[]>> {
+    const resolvedAccountId = await this.resolveAccountId(accessToken, accountId);
     const result = await this.get<{ data: Array<Record<string, unknown>> }>(
-      `${accountId}/adcreatives`,
+      `${resolvedAccountId}/adcreatives`,
       accessToken,
       { fields: "id,name,object_type,object_id,status,created_time,updated_time", limit: "100" }
     );
@@ -716,7 +789,7 @@ export class MetaConnector extends BaseConnector {
       body.status = updates.status;
     }
 
-    const result = await this.patch<Record<string, unknown>>(
+    const result = await this.post<Record<string, unknown>>(
       creativeId,
       accessToken,
       body
@@ -858,6 +931,143 @@ export class MetaConnector extends BaseConnector {
     return { ...result };
   }
 
+  // ── Ads (Read / Update) ───────────────────────────────
+
+  async listAds(accessToken: string, adSetId: string): Promise<PlatformApiResponse<MetaAd[]>> {
+    const result = await this.get<{ data: Array<Record<string, unknown>> }>(
+      `${adSetId}/ads`,
+      accessToken,
+      { fields: "id,name,status,adset_id,creative{id},created_time,updated_time", limit: "100" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: (result.data.data || []).map(row => this.mapRawAd(row)),
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  async getAd(accessToken: string, adId: string): Promise<PlatformApiResponse<MetaAd>> {
+    const result = await this.get<Record<string, unknown>>(
+      adId,
+      accessToken,
+      { fields: "id,name,status,adset_id,creative{id},created_time,updated_time" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return { success: true, data: this.mapRawAd(result.data), latencyMs: result.latencyMs };
+  }
+
+  async updateAd(
+    accessToken: string,
+    adId: string,
+    updates: { name?: string; status?: "ACTIVE" | "PAUSED" }
+  ): Promise<PlatformApiResponse<MetaAd>> {
+    const body: Record<string, unknown> = {};
+    if (updates.name !== undefined) body.name = updates.name;
+    if (updates.status !== undefined) body.status = updates.status;
+
+    // Meta Graph updates use POST to the object edge (not PATCH).
+    const result = await this.post<{ id?: string }>(adId, accessToken, body);
+
+    if (!result.success) {
+      return { ...result, data: undefined };
+    }
+
+    return {
+      success: true,
+      data: {
+        id: result.data?.id || adId,
+        name: updates.name ?? "",
+        status: updates.status ?? "",
+      },
+      latencyMs: result.latencyMs,
+    };
+  }
+
+  // ── Ad Media Assets ────────────────────────────────────
+
+  // Upload an ad image (multipart/form-data). Meta returns a hash used when
+  // constructing image creatives (image_hash).
+  async uploadAdImage(
+    accessToken: string,
+    accountId: string,
+    image: { data: Buffer; filename: string }
+  ): Promise<PlatformApiResponse<MetaAdImage>> {
+    const start = Date.now();
+    try {
+      const resolvedAccountId = await this.resolveAccountId(accessToken, accountId);
+      const form = new FormData();
+      form.append("image_file", new Blob([new Uint8Array(image.data)]), image.filename);
+      form.append("access_token", accessToken);
+
+      const response = await fetch(`${this.config.apiBaseUrl}/${resolvedAccountId}/adimages`, {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(60000),
+      });
+
+      const json = (await response.json().catch(() => null)) as {
+        images?: Record<string, { hash: string; url?: string }>;
+        error?: { message?: string };
+      } | null;
+
+      if (!response.ok || !json?.images) {
+        return {
+          success: false,
+          error: json?.error?.message || `Meta image upload failed (HTTP ${response.status})`,
+          httpStatus: response.status,
+          latencyMs: Date.now() - start,
+        };
+      }
+
+      const first = Object.values(json.images)[0];
+      return {
+        success: true,
+        data: { hash: first.hash, url: first.url },
+        httpStatus: response.status,
+        latencyMs: Date.now() - start,
+      };
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : String(error),
+        latencyMs: Date.now() - start,
+      };
+    }
+  }
+
+  // Upload a video by public URL. Meta fetches and transcodes it asynchronously;
+  // the returned video id is used in video creatives.
+  async uploadAdVideoFromUrl(
+    accessToken: string,
+    accountId: string,
+    video: { fileUrl: string; title?: string }
+  ): Promise<PlatformApiResponse<MetaAdVideo>> {
+    const resolvedAccountId = await this.resolveAccountId(accessToken, accountId);
+    const body: Record<string, unknown> = { file_url: video.fileUrl };
+    if (video.title !== undefined) body.title = video.title;
+
+    const result = await this.post<{ id: string }>(
+      `${resolvedAccountId}/advideos`,
+      accessToken,
+      body
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    return { success: true, data: { id: result.data.id }, latencyMs: result.latencyMs };
+  }
+
   // ── Internal Mappers ───────────────────────────────────
 
   private mapRawAdCreative(row: Record<string, unknown>): AdCreative {
@@ -902,6 +1112,21 @@ export class MetaConnector extends BaseConnector {
     };
   }
 
+  private mapRawAd(row: Record<string, unknown>): MetaAd {
+    const creative = row.creative && typeof row.creative === "object"
+      ? row.creative as Record<string, unknown>
+      : undefined;
+    return {
+      id: String(row.id ?? ""),
+      name: String(row.name ?? ""),
+      status: typeof row.status === "string" ? row.status : "",
+      adSetId: row.adset_id !== undefined ? String(row.adset_id) : undefined,
+      creativeId: creative?.id !== undefined ? String(creative.id) : undefined,
+      createdTime: typeof row.created_time === "string" ? row.created_time : undefined,
+      updatedTime: typeof row.updated_time === "string" ? row.updated_time : undefined,
+    };
+  }
+
   private centsToDollars(cents: unknown): number {
     if (cents === undefined || cents === null || cents === "") return 0;
     const parsed = typeof cents === "string" ? parseFloat(cents) : Number(cents);
@@ -937,29 +1162,59 @@ export class MetaConnector extends BaseConnector {
   async requestInsightsReport(accessToken: string, request: MetaInsightsRequest): Promise<PlatformApiResponse<MetaInsightsTask>> {
     this.assertValidInsightsObjectType(request.objectType);
     const objectId = await this.resolveInsightsObjectId(accessToken, request.objectId);
-    lastInsightsObjectId = objectId;
-    const result = await this.post<{ tasks: Array<{ id: string; status: string }> }>(
+    // POST to the insights edge creates an Ad Report Run (asynchronous job).
+    const result = await this.post<{ report_run_id?: string; id?: string }>(
       `${objectId}/insights`,
       accessToken,
       this.buildInsightsRequestBody(request)
     );
 
-    if (!result.success || !result.data || !result.data.tasks || result.data.tasks.length === 0) {
+    const reportRunId = result.data?.report_run_id || result.data?.id;
+    if (!result.success || !reportRunId) {
       return { ...result, data: undefined };
     }
 
-    const task = result.data.tasks[0];
-    const data: MetaInsightsTask = { task_id: task.id, status: task.status };
+    const data: MetaInsightsTask = { task_id: reportRunId, status: "QUEUED" };
     return { ...result, data };
   }
 
-  async getInsightsReport(accessToken: string, taskId: string, objectId?: string): Promise<PlatformApiResponse<MetaInsightsResult>> {
-    const targetObjectId = objectId ?? lastInsightsObjectId ?? undefined;
-    const resolvedObjectId = targetObjectId ?? (await this.getAdAccountId(accessToken));
-    const result = await this.get<{ data: Array<Record<string, unknown>>; paging?: Record<string, unknown> }>(
-      `${resolvedObjectId}/insights`,
+  async getInsightsReportStatus(accessToken: string, reportRunId: string): Promise<PlatformApiResponse<MetaInsightsReportStatus>> {
+    const result = await this.get<{
+      id?: string;
+      async_status?: string;
+      async_percent_completion?: number;
+      is_running?: boolean;
+    }>(
+      reportRunId,
       accessToken,
-      { task_id: taskId }
+      { fields: "async_status,async_percent_completion,is_running" }
+    );
+
+    if (!result.success || !result.data) {
+      return { ...result, data: undefined };
+    }
+
+    const status = result.data.async_status || "UNKNOWN";
+    const percentComplete = typeof result.data.async_percent_completion === "number"
+      ? result.data.async_percent_completion
+      : status === "Job Completed" ? 100 : 0;
+
+    return {
+      ...result,
+      data: {
+        reportRunId,
+        status,
+        percentComplete,
+        isRunning: result.data.is_running ?? !/completed|failed/i.test(status),
+      },
+    };
+  }
+
+  async getInsightsReport(accessToken: string, reportRunId: string): Promise<PlatformApiResponse<MetaInsightsResult>> {
+    // Completed report runs expose their rows under /{report-run-id}/insights.
+    const result = await this.get<{ data: Array<Record<string, unknown>>; paging?: Record<string, unknown> }>(
+      `${reportRunId}/insights`,
+      accessToken
     );
 
     if (!result.success || !result.data) {
@@ -1036,8 +1291,9 @@ export class MetaConnector extends BaseConnector {
   // ── Product Catalogs (Marketing API) ──────────────────────
 
   async listProductCatalogs(accessToken: string, accountId: string): Promise<PlatformApiResponse<ProductCatalog[]>> {
+    const resolvedAccountId = await this.resolveAccountId(accessToken, accountId);
     const result = await this.get<{ data: Array<Record<string, unknown>> }>(
-      `${accountId}/productcatalogs`,
+      `${resolvedAccountId}/productcatalogs`,
       accessToken,
       { fields: "id,name,category", limit: "100" }
     );
@@ -1094,7 +1350,7 @@ export class MetaConnector extends BaseConnector {
       body.name = updates.name;
     }
 
-    const result = await this.patch<Record<string, unknown>>(
+    const result = await this.post<Record<string, unknown>>(
       catalogId,
       accessToken,
       body
@@ -1210,8 +1466,9 @@ export class MetaConnector extends BaseConnector {
   // ── Datasets (Marketing API) ────────────────────────────
 
   async listDatasets(accessToken: string, accountId: string): Promise<PlatformApiResponse<Dataset[]>> {
+    const resolvedAccountId = await this.resolveAccountId(accessToken, accountId);
     const result = await this.get<{ data: Array<Record<string, unknown>> }>(
-      `${accountId}/datasets`,
+      `${resolvedAccountId}/datasets`,
       accessToken,
       { fields: "id,name", limit: "100" }
     );
@@ -1268,7 +1525,7 @@ export class MetaConnector extends BaseConnector {
       body.name = updates.name;
     }
 
-    const result = await this.patch<Record<string, unknown>>(
+    const result = await this.post<Record<string, unknown>>(
       datasetId,
       accessToken,
       body
@@ -1294,9 +1551,10 @@ export class MetaConnector extends BaseConnector {
   }
 
   async setDatasetAccess(accessToken: string, accountId: string, datasetIds: string[]): Promise<PlatformApiResponse<unknown>> {
+    const resolvedAccountId = await this.resolveAccountId(accessToken, accountId);
     const result = await this.request<unknown>(
       "PUT",
-      `/${accountId}/datasets`,
+      `/${resolvedAccountId}/datasets`,
       accessToken,
       undefined,
       { datasets: datasetIds.join(",") }

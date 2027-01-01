@@ -35,11 +35,17 @@ export async function syncPlatformCampaigns(tenantId: string, platform: string):
   try {
     const connector = await getConnector(platform as PlatformId);
     const accessToken = await decryptToken(integration.access_token);
+    const campaignConfig = JSON.parse(integration.config || "{}") as {
+      accountId?: string;
+      campaignIds?: Record<string, string>;
+      [key: string]: unknown;
+    };
 
-    // Fetch campaigns from platform (returns PlatformApiResponse wrapper)
-    const response = await connector.listCampaigns(accessToken, "");
+    // Fetch campaigns from platform (returns PlatformApiResponse wrapper).
+    // Meta requires the act_<id> ad account; the connector normalises legacy
+    // numeric ids and resolves the token's first account when blank.
+    const response = await connector.listCampaigns(accessToken, campaignConfig.accountId || "");
     const platformCampaigns = response.data || [];
-    const campaignConfig = JSON.parse(integration.config || "{}");
 
     let synced = 0;
 

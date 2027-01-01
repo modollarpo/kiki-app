@@ -256,6 +256,34 @@ export interface DatasetUser {
   external_id?: string;
 }
 
+// ── Meta Ads / Media Assets ───────────────────────────────
+
+export interface MetaAd {
+  id: string;
+  name: string;
+  status: string;
+  adSetId?: string;
+  creativeId?: string;
+  createdTime?: string;
+  updatedTime?: string;
+}
+
+export interface MetaAdImage {
+  hash: string;
+  url?: string;
+}
+
+export interface MetaAdVideo {
+  id: string;
+}
+
+export interface MetaInsightsReportStatus {
+  reportRunId: string;
+  status: string;
+  percentComplete: number;
+  isRunning: boolean;
+}
+
 // ── Conversion Event (CAPI) ────────────────────────────────
 
 export interface ConversionEvent {
@@ -401,14 +429,22 @@ export interface IPlatformConnector {
   deleteCampaign?(accessToken: string, campaignId: string): Promise<PlatformApiResponse<unknown>>;
   createAdSet?(accessToken: string, campaignId: string, params: AdSetCreateParams): Promise<PlatformApiResponse<AdSet>>;
   deleteAdSet?(accessToken: string, adSetId: string): Promise<PlatformApiResponse<unknown>>;
+  listAds?(accessToken: string, adSetId: string): Promise<PlatformApiResponse<MetaAd[]>>;
+  getAd?(accessToken: string, adId: string): Promise<PlatformApiResponse<MetaAd>>;
   createAd?(accessToken: string, params: AdCreateParams & { adSetId: string }): Promise<PlatformApiResponse<unknown>>;
+  updateAd?(accessToken: string, adId: string, updates: { name?: string; status?: "ACTIVE" | "PAUSED" }): Promise<PlatformApiResponse<MetaAd>>;
   deleteAd?(accessToken: string, adId: string): Promise<PlatformApiResponse<unknown>>;
   deleteCustomAudience?(accessToken: string, audienceId: string): Promise<PlatformApiResponse<unknown>>;
+
+  // Ad media assets
+  uploadAdImage?(accessToken: string, accountId: string, image: { data: Buffer; filename: string }): Promise<PlatformApiResponse<MetaAdImage>>;
+  uploadAdVideoFromUrl?(accessToken: string, accountId: string, video: { fileUrl: string; title?: string }): Promise<PlatformApiResponse<MetaAdVideo>>;
 
   // Flexible Insights (Marketing API)
   getFlexibleInsights?(accessToken: string, request: MetaInsightsRequest): Promise<PlatformApiResponse<MetaInsightsResult>>;
   requestInsightsReport?(accessToken: string, request: MetaInsightsRequest): Promise<PlatformApiResponse<MetaInsightsTask>>;
-  getInsightsReport?(accessToken: string, taskId: string, objectId?: string): Promise<PlatformApiResponse<MetaInsightsResult>>;
+  getInsightsReport?(accessToken: string, reportRunId: string): Promise<PlatformApiResponse<MetaInsightsResult>>;
+  getInsightsReportStatus?(accessToken: string, reportRunId: string): Promise<PlatformApiResponse<MetaInsightsReportStatus>>;
 
   // Product catalog / products
   listProductCatalogs?(accessToken: string, accountId: string): Promise<PlatformApiResponse<ProductCatalog[]>>;

@@ -114,6 +114,24 @@ export default function SettingsPage() {
     loadMfaStatus();
   }, [token, loadIntegrations, loadMfaStatus]);
 
+  // Surface the result of the server-side OAuth callback redirect
+  // (?connected=meta | ?oauth_error=...&platform=meta) exactly once.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const connected = params.get("connected");
+    const oauthError = params.get("oauth_error");
+    const platform = params.get("platform") || "platform";
+    if (!connected && !oauthError) return;
+
+    if (connected) {
+      addToast("success", `${connected.charAt(0).toUpperCase() + connected.slice(1)} connected successfully`);
+    } else if (oauthError) {
+      addToast("error", `${platform} connection failed: ${oauthError}`);
+    }
+    window.history.replaceState({}, "", window.location.pathname);
+  }, [addToast]);
+
   const handleConnect = async (platformId: string) => {
     if (!token) return;
     setConnecting(platformId);
