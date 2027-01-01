@@ -10,6 +10,7 @@ import {
 import type { User } from "@/types";
 import { K, textSafe } from "@/lib/kdls";
 import { Badge } from "@/components/ui";
+import { Wordmark } from "@/components/ui/Wordmark";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useAuthSync } from "@/hooks/useAuthSync";
@@ -388,17 +389,7 @@ const SidebarContent = memo(function SidebarContent({
         />
         {(!sidebarCollapsed || isMobile) && (
           <div>
-            <p
-              style={{
-                fontFamily: K.mono,
-                fontWeight: 700,
-                fontSize: "var(--fs-body)",
-                color: K.t1,
-                lineHeight: 1,
-              }}
-            >
-              KIKI<span style={{ color: K.tBlue }}>.</span>Agent
-            </p>
+            <Wordmark />
             <p
               style={{
                 fontFamily: K.mono,

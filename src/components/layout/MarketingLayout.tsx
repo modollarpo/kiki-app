@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { K } from "@/lib/kdls";
 import { Button } from "@/components/ui";
+import { Wordmark } from "@/components/ui/Wordmark";
 import Image from "next/image";
 
 const NAV_LINKS = [
@@ -111,9 +112,7 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
           aria-label="Keekii home"
         >
           <Image src="/images/kiki.png" alt="KIKI" width={28} height={28} style={{ borderRadius: 7 }} />
-          <span style={{ fontWeight: 600, fontSize: "var(--fs-body)", letterSpacing: "-0.01em", color: K.t1 }}>
-            KIKI<span style={{ color: K.tBlue }}>.</span>Agent
-          </span>
+          <Wordmark />
         </button>
 
         {/* Desktop links */}
@@ -265,9 +264,7 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
                 style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, cursor: "pointer", background: "none", border: "none", padding: 0 }}
               >
                 <Image src="/images/kiki.png" alt="KIKI" width={28} height={28} style={{ borderRadius: 7 }} />
-                <span style={{ fontWeight: 600, fontSize: "var(--fs-body)", letterSpacing: "-0.01em", color: K.t1 }}>
-                  KIKI<span style={{ color: K.tBlue }}>.</span>Agent
-                </span>
+                <Wordmark />
               </button>
               <p style={{ fontSize: "var(--fs-small)", color: K.t3, lineHeight: 1.65, marginBottom: 16, maxWidth: 280 }}>
                 Autonomous LTV campaign execution. Your ad platforms learn from real customer value.
