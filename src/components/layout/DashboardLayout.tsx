@@ -74,6 +74,7 @@ const NAV_GROUPS: { group: string; allowedRoles?: string[]; items: NavItem[] }[]
       { href: "/dashboard/anomaly", icon: "⚠", label: "Anomaly Alerts", badgeSelector: () => "2", bc: K.warn },
       { href: "/dashboard/competitor", icon: "⧟", label: "Competitor Intel" },
       { href: "/dashboard/commerce", icon: "🛒", label: "Commerce" },
+      { href: "/dashboard/meta-ads", icon: "ⓜ", label: "Meta Ads Manager" },
     ],
   },
   {

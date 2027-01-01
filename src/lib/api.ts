@@ -1,4 +1,19 @@
 import type { AdServeResponse } from "@/types";
+import type {
+  AdCreative,
+  AdSet,
+  CampaignCreateParams,
+  AdSetCreateParams,
+  Dataset,
+  MetaAd,
+  MetaInsightsReportStatus,
+  MetaInsightsResult,
+  MetaInsightsTask,
+  PlatformCampaign,
+  Product,
+  ProductCatalog,
+  ProductSet,
+} from "./connectors/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
@@ -755,4 +770,96 @@ export const ads = {
     const qs = q.toString();
     return `${API_BASE}/api/ads/vast${qs ? `?${qs}` : ""}`;
   },
+};
+
+// -- Meta Marketing API (connector-backed) -----------------
+
+export interface MetaConnectionStatus {
+  connected: boolean;
+  accountId: string;
+  accountName: string;
+}
+
+async function metaGet<T>(token: string, action: string, params?: Record<string, string | number | undefined>): Promise<T> {
+  const q = new URLSearchParams({ action });
+  if (params) {
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== undefined && value !== "") q.set(key, String(value));
+    }
+  }
+  const res = await request<{ ok: boolean; data: T }>(`/api/meta?${q.toString()}`, { token });
+  return res.data;
+}
+
+async function metaPost<T>(token: string, body: Record<string, unknown>): Promise<T> {
+  const res = await request<{ ok: boolean; data: T }>("/api/meta", {
+    method: "POST",
+    token,
+    body: JSON.stringify(body),
+  });
+  return res.data;
+}
+
+export const metaMarketing = {
+  status: (token: string) => metaGet<MetaConnectionStatus>(token, "status"),
+
+  // Campaigns
+  campaigns: (token: string) => metaGet<PlatformCampaign[]>(token, "campaigns"),
+  createCampaign: (token: string, params: CampaignCreateParams) =>
+    metaPost<PlatformCampaign>(token, { action: "create_campaign", params }),
+  updateCampaign: (token: string, id: string, updates: { dailyBudget?: number; status?: "ACTIVE" | "PAUSED"; name?: string }) =>
+    metaPost<{ id: string }>(token, { action: "update_campaign", id, updates }),
+  deleteCampaign: (token: string, id: string) =>
+    metaPost<unknown>(token, { action: "delete_campaign", id }),
+
+  // Ad sets
+  adSets: (token: string, campaignId: string) =>
+    metaGet<AdSet[]>(token, "adsets", { campaignId }),
+  createAdSet: (token: string, campaignId: string, params: AdSetCreateParams) =>
+    metaPost<AdSet>(token, { action: "create_adset", campaignId, params }),
+  updateAdSet: (token: string, id: string, updates: { bidAmount?: number; dailyBudget?: number; status?: string }) =>
+    metaPost<{ id: string }>(token, { action: "update_adset", id, updates }),
+  deleteAdSet: (token: string, id: string) =>
+    metaPost<unknown>(token, { action: "delete_adset", id }),
+
+  // Ads
+  ads: (token: string, adSetId: string) => metaGet<MetaAd[]>(token, "ads", { adSetId }),
+  createAd: (token: string, adSetId: string, payload: { name?: string; creativeIds?: string[] }) =>
+    metaPost<unknown>(token, { action: "create_ad", adSetId, ...payload }),
+  updateAd: (token: string, id: string, updates: { name?: string; status?: "ACTIVE" | "PAUSED" }) =>
+    metaPost<MetaAd>(token, { action: "update_ad", id, updates }),
+  deleteAd: (token: string, id: string) => metaPost<unknown>(token, { action: "delete_ad", id }),
+
+  // Ad creatives (read-only browser; asset editing lives in Creative Library)
+  creatives: (token: string) => metaGet<AdCreative[]>(token, "creatives"),
+
+  // Insights
+  insights: (token: string, query: {
+    objectType?: string; objectId?: string; datePreset?: string; since?: string; until?: string;
+    fields?: string; breakdowns?: string; timeIncrement?: number; level?: string;
+  }) => metaGet<MetaInsightsResult>(token, "insights", query),
+  createInsightsReport: (token: string, request: Record<string, unknown>) =>
+    metaPost<MetaInsightsTask>(token, { action: "insights_report", request }),
+  insightsReportStatus: (token: string, reportRunId: string) =>
+    metaPost<MetaInsightsReportStatus>(token, { action: "insights_report_status", reportRunId }),
+  fetchInsightsReport: (token: string, reportRunId: string) =>
+    metaPost<MetaInsightsResult>(token, { action: "insights_report_fetch", reportRunId }),
+
+  // Product catalog
+  catalogs: (token: string) => metaGet<ProductCatalog[]>(token, "catalogs"),
+  productSets: (token: string, catalogId: string) =>
+    metaGet<ProductSet[]>(token, "product_sets", { catalogId }),
+  products: (token: string, catalogId: string) =>
+    metaGet<Product[]>(token, "products", { catalogId }),
+  createCatalog: (token: string, name: string) =>
+    metaPost<ProductCatalog>(token, { action: "create_catalog", name }),
+  deleteCatalog: (token: string, id: string) =>
+    metaPost<unknown>(token, { action: "delete_catalog", id }),
+
+  // Datasets
+  datasets: (token: string) => metaGet<Dataset[]>(token, "datasets"),
+  createDataset: (token: string, name: string) =>
+    metaPost<Dataset>(token, { action: "create_dataset", name }),
+  deleteDataset: (token: string, id: string) =>
+    metaPost<unknown>(token, { action: "delete_dataset", id }),
 };
