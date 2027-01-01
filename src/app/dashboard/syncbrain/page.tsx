@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { Card, Badge, Button, ProgressBar } from "@/components/ui";
+import { Card, Badge, Button, ProgressBar, StatRow } from "@/components/ui";
 import { useAuth } from "@/hooks/useAuth";
 import { ai, transcribe, translate, type ChatMessage } from "@/lib/api";
 import { K } from "@/lib/kdls";
@@ -30,23 +30,6 @@ const formatCompactMoney = (n: number): string => {
   if (n >= 1_000) return `$${(n / 1_000).toFixed(1)}K`;
   return `$${n.toLocaleString()}`;
 };
-
-function SidebarStatRow({ label, value, sub, accent }: {
-  label: string;
-  value: string;
-  sub?: string;
-  accent?: string;
-}) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "10px 14px" }}>
-      <div>
-        <div style={{ fontFamily: K.mono, fontSize: "var(--fs-micro)", letterSpacing: "0.18em", color: K.t4, textTransform: "uppercase" }}>{label}</div>
-        {sub && <div style={{ fontFamily: K.mono, fontSize: "var(--fs-micro)", color: K.t4, marginTop: 2 }}>{sub}</div>}
-      </div>
-      <div style={{ fontFamily: K.mono, fontSize: "var(--fs-h2)", fontWeight: 700, color: accent || K.t1, flexShrink: 0 }}>{value}</div>
-    </div>
-  );
-}
 
 export default function SyncBrainPage() {
   const { token, user } = useAuth();
@@ -232,9 +215,9 @@ export default function SyncBrainPage() {
 
   return (
     <DashboardLayout>
-      <div className="flex flex-col lg:grid lg:grid-cols-[1fr_380px] gap-4 h-[calc(100dvh-56px)] max-w-[1400px] p-[clamp(14px,3vw,28px)]">
+      <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_380px] gap-4 lg:h-[calc(100dvh-56px)] max-w-[1400px] p-[clamp(14px,3vw,28px)]">
         {/* Chat Panel */}
-        <div className="flex flex-col overflow-hidden">
+        <div className="flex flex-col overflow-hidden min-w-0 min-h-0">
           <div className="mb-4">
             <h1 className="font-mono font-bold text-lg text-t1 tracking-tight mb-1">SyncBrain™</h1>
             <p className="font-mono text-caption text-t3">AI-powered campaign intelligence · Voice input via Groq Whisper · Translation via LibreTranslate + Azure AI Translator</p>
@@ -349,12 +332,12 @@ export default function SyncBrainPage() {
         </div>
 
         {/* Sidebar Stats */}
-        <div className="flex flex-col gap-3 overflow-y-auto">
-          <SidebarStatRow label="Agent Actions/hr" value={String(stats?.routingPerMin || 0)} sub={`${stats?.activeCampaigns || 0} active campaigns`} accent={K.green} />
-          <SidebarStatRow label="Total Tokens Today" value={`${((stats?.totalTokens || 0) / 1000).toFixed(1)}K`} sub="AI model usage" accent={K.blue} />
-          <SidebarStatRow label="Wallet Balance" value={formatCompactMoney(stats?.walletBalance || 0)} sub={`$${(stats?.totalSpend || 0).toLocaleString()} managed spend`} accent={K.teal} />
+        <div className="flex flex-col gap-3 min-h-0 overflow-y-auto pr-1">
+          <StatRow label="Agent Actions/hr" value={String(stats?.routingPerMin || 0)} sub={`${stats?.activeCampaigns || 0} active campaigns`} accent={K.green} />
+          <StatRow label="Total Tokens Today" value={`${((stats?.totalTokens || 0) / 1000).toFixed(1)}K`} sub="AI model usage" accent={K.blue} />
+          <StatRow label="Wallet Balance" value={formatCompactMoney(stats?.walletBalance || 0)} sub={`$${(stats?.totalSpend || 0).toLocaleString()} managed spend`} accent={K.teal} />
 
-          <Card accent={K.blue}>
+          <Card accent={K.blue} className="shrink-0">
             <h3 className="font-mono font-bold text-xs text-t1 mb-3">Agent Distribution</h3>
             {(() => {
               const types = stats?.agentTypes ?? [];
@@ -377,7 +360,7 @@ export default function SyncBrainPage() {
             })()}
           </Card>
 
-          <Card accent={K.teal}>
+          <Card accent={K.teal} className="shrink-0">
             <h3 className="font-mono font-bold text-xs text-t1 mb-3">Recent Agent Actions</h3>
             {stats?.recentActions && stats.recentActions.length > 0 ? (
               stats.recentActions.slice(0, 5).map((action, i) => (
@@ -393,7 +376,7 @@ export default function SyncBrainPage() {
             )}
           </Card>
 
-          <Card>
+          <Card className="shrink-0">
             <h3 className="font-mono font-bold text-xs text-t1 mb-3">SyncBrain can help with</h3>
             {[
               "Campaign performance analysis",

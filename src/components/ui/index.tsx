@@ -325,6 +325,80 @@ export function StatCard({ label, value, delta, period, accent = K.blue, sparkli
   );
 }
 
+// ─── StatRow ──────────────────────────────────────────────
+// Compact metric row for sidebars and dense panels. The label/helper text
+// stay on the left and the value is always right-aligned so it never stacks
+// below the label or gets clipped when the sidebar scrolls.
+export function StatRow({ label, value, sub, accent = K.blue, icon, loading, className = "" }: {
+  label: string; value: string; sub?: string; accent?: string;
+  icon?: React.ReactNode; loading?: boolean; className?: string;
+}) {
+  return (
+    <div
+      className={className}
+      style={{
+        position: "relative", display: "flex", alignItems: "center",
+        justifyContent: "space-between", gap: 12, minWidth: 0, flexShrink: 0,
+        padding: "12px 14px 12px 16px", background: K.g900,
+        border: `1px solid ${K.g800}`, borderRadius: "var(--r-lg)",
+        overflow: "hidden", transition: "border-color 0.15s",
+      }}
+    >
+      <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, background: accent }} />
+      {icon && (
+        <span
+          aria-hidden="true"
+          style={{
+            width: 32, height: 32, flexShrink: 0, borderRadius: "var(--r-md)",
+            display: "inline-flex", alignItems: "center", justifyContent: "center",
+            background: K.g850, color: textSafe(accent),
+            fontSize: "var(--fs-body)", fontWeight: 700,
+          }}
+        >
+          {icon}
+        </span>
+      )}
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <p
+          style={{
+            fontFamily: K.sans, fontSize: "var(--fs-micro)", fontWeight: 600,
+            letterSpacing: "0.12em", textTransform: "uppercase", color: K.t3,
+            lineHeight: 1.35, overflow: "hidden", textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {label}
+        </p>
+        {sub && (
+          <p
+            style={{
+              fontFamily: K.sans, fontSize: "var(--fs-micro)", color: K.t4,
+              lineHeight: 1.35, marginTop: 2, overflow: "hidden",
+              textOverflow: "ellipsis", whiteSpace: "nowrap",
+            }}
+          >
+            {sub}
+          </p>
+        )}
+      </div>
+      {loading ? (
+        <Skeleton width={56} height={22} />
+      ) : (
+        <span
+          className="mono-value"
+          style={{
+            fontFamily: K.mono, fontSize: "var(--fs-h3)", fontWeight: 700,
+            color: K.t1, fontVariantNumeric: "tabular-nums",
+            letterSpacing: "-0.01em", whiteSpace: "nowrap", flexShrink: 0,
+          }}
+        >
+          {value}
+        </span>
+      )}
+    </div>
+  );
+}
+
 // ─── SectionLabel ─────────────────────────────────────────
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
