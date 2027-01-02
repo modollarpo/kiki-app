@@ -3,11 +3,10 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useKikiStore } from "@/store";
 import { useAuth } from "@/hooks/useAuth";
-import { useQuery } from "@tanstack/react-query";
 import { dashboard, ai } from "@/lib/api";
 import { K } from "@/lib/kdls";
 import { Badge, ProgressBar, StatusBadge } from "@/components/ui";
-import Image from "next/image";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 // ─── Mobile UI Primitives ─────────────────────────────────
 const MBtn = ({ children, variant="primary", onClick, full, style }: {
@@ -44,12 +43,28 @@ const MStat = ({ label, value, color=K.t1 }: { label: string; value: string; col
 function HomeScreen({ onNav }: { onNav: (s: string) => void }) {
   const { agents, walletBalance } = useKikiStore();
   const { token } = useAuth();
-  const { data } = useQuery({
-    queryKey: ["mobile-dashboard", token],
-    queryFn: () => dashboard.get(token!),
-    enabled: Boolean(token),
-    staleTime: 30_000,
-  });
+  const [data, setData] = useState<Awaited<ReturnType<typeof dashboard.get>> | null>(null);
+
+  // The marketing mobile mockup works signed-out (sample data); when a token
+  // exists it enhances the screen with live dashboard metrics.
+  useEffect(() => {
+    if (!token) {
+      setData(null);
+      return;
+    }
+    let active = true;
+    dashboard
+      .get(token)
+      .then((d) => {
+        if (active) setData(d);
+      })
+      .catch(() => {
+        /* fall back to sample data on any API error */
+      });
+    return () => {
+      active = false;
+    };
+  }, [token]);
 
   const running = data?.system.agentsRunning ?? agents.filter(a => a.status === "running").length;
   const roasDisplay = data ? `${data.kpis.roas.value.toFixed(1)}×` : "4.3×";
@@ -229,7 +244,7 @@ function ChatScreen() {
       roas:"Your best ROAS right now is 6.87× on Retargeting — Cart Abandon. The Bidding Agent has been optimizing bids for 2h 34m.",
       budget:"Your wallet balance is $84,200, giving you approximately 22 days of runway at current spend rates.",
       agent:"6 agents are currently deployed: Bidding Agent, Creative Agent, Smart Pacing, Signals Agent, SyncBrain Router, and OaaS Optimizer.",
-      fraud:"KIKI validates every signal before enrichment and blocks invalid traffic (IVT) at ingestion. The fraud detection engine runs on every conversion event across all connected platforms.",
+      fraud:"Keekii validates every signal before enrichment and blocks invalid traffic (IVT) at ingestion. The fraud detection engine runs on every conversion event across all connected platforms.",
     };
     const k = q.toLowerCase().includes("roas")||q.toLowerCase().includes("best")?"roas":q.toLowerCase().includes("budget")||q.toLowerCase().includes("money")||q.toLowerCase().includes("wallet")?"budget":q.toLowerCase().includes("fraud")||q.toLowerCase().includes("ivt")?"fraud":"agent";
     setMessages(m=>[...m,{role:"assistant",text:`[Offline preview, not live account data] ${ANSWERS[k]!}`}]); setThinking(false);
@@ -357,8 +372,7 @@ export default function MobileAppPage() {
         {/* App header */}
         <div className="h-[52px] flex items-center justify-between px-[18px] shrink-0" style={{ background:K.void, borderBottom:`1px solid ${K.g800}` }}>
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => router.push("/")}>
-            <Image src="/images/kiki.png" alt="KIKI" width={22} height={22} style={{ borderRadius:6, margin:2 }} />
-            <span className="font-mono font-bold text-small text-t1">Keekii</span>
+            <Wordmark width={90} height={28} />
           </div>
           <div className="flex gap-2 items-center">
             {chatOpen ? (

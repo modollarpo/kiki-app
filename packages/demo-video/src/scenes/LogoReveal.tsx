@@ -41,7 +41,7 @@ export const LogoReveal: React.FC = () => {
 
       <div style={{ textAlign: "center", zIndex: 1 }}>
         <div style={{ opacity: logoOpacity, transform: `scale(${interpolate(logoScale, [0, 1], [0.5, 1])})` }}>
-          <div style={{ fontFamily: "monospace", fontSize: 120, fontWeight: 900, color: K.t1, letterSpacing: 12, textShadow: `0 0 60px ${K.blue}80, 0 0 120px ${K.blue}40` }}>KIKI</div>
+          <div style={{ fontFamily: "monospace", fontSize: 120, fontWeight: 900, color: K.t1, letterSpacing: 12, textShadow: `0 0 60px ${K.blue}80, 0 0 120px ${K.blue}40` }}>Keekii</div>
           <div style={{ fontFamily: "monospace", fontSize: 20, color: K.blue, letterSpacing: 8, marginTop: -8 }}>AGENT™</div>
         </div>
         <div style={{ marginTop: 48, fontFamily: "monospace", fontSize: 28, color: K.t2, letterSpacing: 2, minHeight: 40 }}>

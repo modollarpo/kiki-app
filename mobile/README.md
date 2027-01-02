@@ -1,4 +1,4 @@
-# KIKI Mobile App - Enterprise Companion for Keekii Platform
+# Keekii Mobile App - Enterprise Companion for Keekii Platform
 
 A production-ready React Native mobile application built with Expo, TypeScript, and enterprise-grade architecture. Provides full campaign management, AI agent control, real-time analytics, and financial operations for the Keekii Platform.
 
@@ -139,7 +139,7 @@ mobile/
 ├─────────────────────────────────────────────────────────┤
 │  API Types • Configuration • Utilities • Components     │
 ├─────────────────────────────────────────────────────────┤
-│              ENTERPRISE BACKEND (KIKI Platform)           │
+│              ENTERPRISE BACKEND (Keekii Platform)           │
 ├─────────────────────────────────────────────────────────┤
 │  REST APIs • WebSocket • Multi-tenant DB • Auth          │
 └─────────────────────────────────────────────────────────┘
@@ -290,7 +290,7 @@ The mobile app connects to the Keekii Platform backend at:
 
 ## 🎨 Design System
 
-### Color Palette (KIKI Brand)
+### Color Palette (Keekii Brand)
 ```typescript
 K = {
   mint: '#10b981',    // Primary actions, success

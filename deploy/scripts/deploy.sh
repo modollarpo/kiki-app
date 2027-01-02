@@ -29,7 +29,7 @@ BLUE='\033[0;34m'; PURPLE='\033[0;35m'; CYAN='\033[0;36m'
 BOLD='\033[1m'; RESET='\033[0m'
 
 # ── Logging ───────────────────────────────────────────────
-log()     { echo -e "${BOLD}[KIKI]${RESET} $*"; }
+log()     { echo -e "${BOLD}[KEEKII]${RESET} $*"; }
 success() { echo -e "${GREEN}✓${RESET} $*"; }
 warn()    { echo -e "${YELLOW}⚠${RESET}  $*"; }
 error()   { echo -e "${RED}✗ ERROR:${RESET} $*" >&2; exit 1; }

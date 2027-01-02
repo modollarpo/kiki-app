@@ -45,7 +45,7 @@ Minimum clear space: the height of the "K" character on all sides.
 
 - ✗ Never stretch or distort the wordmark
 - ✗ Never change the typeface (must be JetBrains Mono)
-- ✗ Never use lowercase for "KIKI" (always uppercase)
+- ✗ Never use lowercase for "Keekii" (always uppercase)
 - ✗ Never remove the ™ symbol
 - ✗ Never apply glow or shadow effects
 
@@ -147,7 +147,7 @@ Used for: Long-form content, marketing copy, presentations, business documents.
 |-----------|-------------|
 | **Precise** | Use exact numbers, not approximations. "38ms" not "~40ms". "R²=0.91" not "very accurate". |
 | **Technical** | Assume the reader understands ad tech. Use correct terminology (CAPI, LTV, IVT, SyncBrain). |
-| **Confident** | State facts without hyperbole. "KIKI predicts 90-day LTV in 38ms" not "KIKI revolutionises prediction with blistering speed". |
+| **Confident** | State facts without hyperbole. "Keekii predicts 90-day LTV in 38ms" not "Keekii revolutionises prediction with blistering speed". |
 | **Direct** | Short sentences. Active voice. "Bid optimisation becomes a race to the bottom" not "It can be observed that bid optimisation..."
 
 ### 5.2 Do & Don't
@@ -162,7 +162,7 @@ Used for: Long-form content, marketing copy, presentations, business documents.
 
 ### 5.3 Capitalisation Rules
 
-- Keekii (always uppercase KIKI, capital A for Agent)
+- Keekii (always uppercase Keekii, capital A for Agent)
 - STOREGRILL INC LTD (always uppercase)
 - SyncBrain™ (capital S, capital B, ™ on first use)
 - CAPI (always uppercase)
@@ -206,21 +206,21 @@ Used for: Long-form content, marketing copy, presentations, business documents.
 
 | Term | Correct Usage |
 |------|---------------|
-| LTV-enriched bidding | KIKI's core capability. Always hyphenate "LTV-enriched". |
+| LTV-enriched bidding | Keekii's core capability. Always hyphenate "LTV-enriched". |
 | SyncBrain™ | TM on first mention. "SyncBrain AI routing engine" |
 | CAPI enrichment | The process of enhancing server-side events with LTV data |
-| Agent (capitalised) | When referring to KIKI's six AI agents specifically |
-| Signal Stream | KIKI's real-time event feed dashboard |
+| Agent (capitalised) | When referring to Keekii's six AI agents specifically |
+| Signal Stream | Keekii's real-time event feed dashboard |
 | Guardrails | Configurable limits within which agents operate |
-| KDLS | KIKI Design Language System (internal reference only) |
-| Autonomous campaign execution | KIKI's market category (preferred over "AI bidding" or "optimisation") |
+| KDLS | Keekii Design Language System (internal reference only) |
+| Autonomous campaign execution | Keekii's market category (preferred over "AI bidding" or "optimisation") |
 
 ---
 
 ## 8. Digital Presence
 
 - **Website:** Keekii branded dark theme with JetBrains Mono
-- **Email:** Plain-text preferred for technical communications. HTML with minimal KIKI branding for marketing.
+- **Email:** Plain-text preferred for technical communications. HTML with minimal Keekii branding for marketing.
 - **Social:** LinkedIn primary channel. Technical content, product updates, thought leadership on CAPI and LTV.
 - **Slack/Discord:** Keekii logomark in channel headers. Platform status bot.
 

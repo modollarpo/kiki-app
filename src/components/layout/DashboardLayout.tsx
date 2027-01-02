@@ -825,7 +825,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               }}
               title={breadcrumb}
             >
-              KIKI.AGENT / {breadcrumb}
+              Keekii.AGENT / {breadcrumb}
             </span>
           </div>
 

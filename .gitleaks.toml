@@ -1,7 +1,7 @@
-# gitleaks configuration for KIKI.
+# gitleaks configuration for Keekii.
 # Extends the built-in rule set and allow-lists known non-secret test fixtures
 # and placeholders so the scan stays actionable.
-title = "KIKI gitleaks config"
+title = "Keekii gitleaks config"
 
 [extend]
 useDefault = true

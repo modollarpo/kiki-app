@@ -792,7 +792,7 @@ export async function createTopUpCheckoutSession(
           price_data: {
             currency: "usd",
             unit_amount: Math.round(amount * 100),
-            product_data: { name: "KIKI Wallet Top-Up" },
+            product_data: { name: "Keekii Wallet Top-Up" },
           },
         },
       ],

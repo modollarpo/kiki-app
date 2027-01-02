@@ -1,4 +1,4 @@
-// Theme Configuration - KIKI Design System
+// Theme Configuration - Keekii Design System
 import { MD3LightTheme, MD3DarkTheme, configureFonts } from 'react-native-paper';
 
 const fontConfig = {
@@ -99,7 +99,7 @@ export const theme = {
   dark: darkTheme,
 };
 
-// KIKI Design Tokens (matching web platform)
+// Keekii Design Tokens (matching web platform)
 export const K = {
   mint: '#10b981',
   blue: '#3b82f6',

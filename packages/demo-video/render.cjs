@@ -4,7 +4,7 @@ const path = require("path");
 const outDir = path.resolve(__dirname, "..", "..", "public", "demo");
 const entryPoint = path.resolve(__dirname, "src", "index.ts");
 
-console.log("Rendering KIKI Demo Video...");
+console.log("Rendering Keekii Demo Video...");
 console.log(`Output: ${outDir}/kiki-demo.mp4`);
 
 execSync(

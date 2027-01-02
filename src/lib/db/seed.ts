@@ -132,7 +132,7 @@ export async function seedIfEmpty(db: DbLike) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   await insertUser.run("u1", "demo@keekii.net", "Demo User", hashPassword(demoSeedPassword("user")), "advertiser", "t1", "Demo Workspace", "growth", "DU", trialEnd);
-  await insertUser.run("u2", "admin@keekii.net", "Admin User", hashPassword(demoSeedPassword("admin")), "superadmin", "t2", "KIKI Inc.", "enterprise", "AU", trialEnd);
+  await insertUser.run("u2", "admin@keekii.net", "Admin User", hashPassword(demoSeedPassword("admin")), "superadmin", "t2", "Keekii Inc.", "enterprise", "AU", trialEnd);
 
   const insertCampaign = db.prepare(`
     INSERT INTO campaigns (id, tenant_id, name, platform, status, roas, spend, budget, impressions, clicks, conversions, cpa, ltv_predicted, revenue)

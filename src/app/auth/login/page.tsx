@@ -5,7 +5,7 @@ import { useKikiStore } from "@/store";
 import { useAuth } from "@/hooks/useAuth";
 import { K } from "@/lib/kdls";
 import { Button, Card, Input } from "@/components/ui";
-import Image from "next/image";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -112,10 +112,9 @@ export default function LoginPage() {
       <div className="absolute pointer-events-none max-w-full overflow-hidden" style={{ top:"30%", left:"50%", transform:"translateX(-50%)", width:600, height:400, borderRadius:"50%", background:`radial-gradient(circle,${K.blueT} 0%,transparent 70%)`, filter:"blur(60px)" }} />
 
       <div className="relative text-center mb-8">
-        <div className="inline-block cursor-pointer" onClick={() => router.push("/")}>
-          <Image src="/images/kiki.png" alt="KIKI" width={44} height={44} className="block rounded-sm mx-auto mb-3" style={{ margin:3 }} />
+        <div className="inline-block cursor-pointer mb-2" onClick={() => router.push("/")}>
+          <Wordmark width={120} height={40} />
         </div>
-        <p className="font-semibold text-h4 text-t1">Keekii</p>
         <p className="font-sans text-caption tracking-[0.05em] text-t3 mt-1">AUTONOMOUS LTV CAMPAIGN PLATFORM</p>
       </div>
 

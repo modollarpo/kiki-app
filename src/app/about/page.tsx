@@ -19,7 +19,7 @@ export default function AboutPage() {
         <div className="mb-14">
           <p className="font-sans text-micro tracking-[0.06em] text-t4 mb-3.5">ABOUT</p>
           <h1 className="font-semibold text-[clamp(28px,5vw,52px)] tracking-[-0.04em] text-t1 mb-5 leading-[1.05]">I built the platform<br />I needed.</h1>
-          <p className="font-sans text-lead text-t3 leading-[1.7] max-w-[600px] mb-10">After a decade running performance campaigns across Meta, Google, and TikTok, I got tired of optimizing for first-order value instead of real customer LTV. So I built KIKI — a new, founder-led product, with the corporate structure being finalised.</p>
+          <p className="font-sans text-lead text-t3 leading-[1.7] max-w-[600px] mb-10">After a decade running performance campaigns across Meta, Google, and TikTok, I got tired of optimizing for first-order value instead of real customer LTV. So I built Keekii — a new, founder-led product, with the corporate structure being finalised.</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
             {[["2026", "Founded"], ["8", "Platform integrations"], ["6", "Autonomous AI agents"]].map(([v, l]) => (
               <div key={l} className="p-6 bg-g900 border border-g800 rounded-sm text-center">
@@ -46,7 +46,7 @@ export default function AboutPage() {
         </div>
         <Card className="mt-12" accent={K.blue}>
           <p className="font-sans text-body text-t2 leading-[1.7]">
-            KIKI is built by one founder with a decade of performance-marketing experience. The roles above are
+            Keekii is built by one founder with a decade of performance-marketing experience. The roles above are
             real hiring intentions, not placeholders — if you&apos;re interested, <a href="/contact" className="text-kblue4">get in touch</a>.
           </p>
         </Card>

@@ -4,7 +4,7 @@ from typing import List, Dict, Any
 from ltv_xgboost import train_ltv_model, predict_ltv
 from mmm_bayesian import run_mmm_simulation
 
-app = FastAPI(title="KIKI ML Service", description="XGBoost LTV & Bayesian MMM")
+app = FastAPI(title="Keekii ML Service", description="XGBoost LTV & Bayesian MMM")
 
 class TrainingData(BaseModel):
     tenant_id: str

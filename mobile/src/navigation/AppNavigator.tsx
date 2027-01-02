@@ -131,7 +131,7 @@ const AppNavigator = () => {
 const LoadingScreen = () => (
   <View style={styles.loadingContainer}>
     <ActivityIndicator size="large" color="#10b981" />
-    <Text style={styles.loadingText}>Loading KIKI...</Text>
+    <Text style={styles.loadingText}>Loading Keekii...</Text>
   </View>
 );
 

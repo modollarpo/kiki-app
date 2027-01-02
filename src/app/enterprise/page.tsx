@@ -10,7 +10,7 @@ const CAPABILITIES = [
   {icon:"📋",title:"Custom SLA",desc:"Negotiated uptime guarantees, incident response SLAs, and dedicated on-call support.",color:K.gold},
   {icon:"🌍",title:"Data Residency",desc:"Choose where your data lives: EU (Frankfurt), US (Virginia), or APAC (Singapore).",color:K.teal},
   {icon:"👤",title:"Dedicated CSM",desc:"A dedicated Customer Success Manager who knows your business — not a ticket queue.",color:K.mint},
-  {icon:"🔌",title:"Custom Integrations",desc:"KIKI engineering builds custom integrations for your data stack, CRM, and ad platforms.",color:K.crm},
+  {icon:"🔌",title:"Custom Integrations",desc:"Keekii engineering builds custom integrations for your data stack, CRM, and ad platforms.",color:K.crm},
 ];
 
 export default function EnterprisePage() {

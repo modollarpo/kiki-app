@@ -32,29 +32,29 @@ export default function ConnectAccountsGuide() {
 
         <h1 className="font-mono font-bold text-lg text-t1 mb-2">Connect your ad accounts</h1>
         <p className="font-mono text-caption text-t3 mb-6 leading-relaxed">
-          KIKI needs read access to your ad accounts to pull metrics and optimise bids, plus write access to send LTV-enriched conversion events via CAPI. Here&apos;s exactly what happens at each step.
+          Keekii needs read access to your ad accounts to pull metrics and optimise bids, plus write access to send LTV-enriched conversion events via CAPI. Here&apos;s exactly what happens at each step.
         </p>
 
         <Section title="How the connection works">
           <Step n={1} title="Click 'Connect' on the Integrations page">
-            KIKI generates a secure OAuth URL with PKCE (S256) CSRF protection. You&apos;re redirected to the platform&apos;s login page — KIKI never sees your password.
+            Keekii generates a secure OAuth URL with PKCE (S256) CSRF protection. You&apos;re redirected to the platform&apos;s login page — Keekii never sees your password.
           </Step>
           <Step n={2} title="Approve permissions on the platform">
-            You&apos;ll see a permissions screen listing exactly what KIKI can do. For ad platforms, this typically includes: read campaign data, manage campaigns, access audiences, and send conversion events.
+            You&apos;ll see a permissions screen listing exactly what Keekii can do. For ad platforms, this typically includes: read campaign data, manage campaigns, access audiences, and send conversion events.
           </Step>
           <Step n={3} title="Select your ad account">
-            Most users have multiple ad accounts under one login. KIKI shows you the list and asks which one to connect. You can connect multiple accounts.
+            Most users have multiple ad accounts under one login. Keekii shows you the list and asks which one to connect. You can connect multiple accounts.
           </Step>
-          <Step n={4} title="KIKI stores an encrypted token">
-            Your OAuth token is encrypted with AES-256-GCM before touching our database. KIKI uses this token to pull metrics every 15 minutes and send LTV-enriched conversion events in real-time.
+          <Step n={4} title="Keekii stores an encrypted token">
+            Your OAuth token is encrypted with AES-256-GCM before touching our database. Keekii uses this token to pull metrics every 15 minutes and send LTV-enriched conversion events in real-time.
           </Step>
         </Section>
 
-        <Section title="What KIKI does and doesn't do with access">
+        <Section title="What Keekii does and doesn't do with access">
           <Card padding={0}>
             <div className="grid grid-cols-1 sm:grid-cols-2">
               <div className="px-4 py-3 border-b border-g800 border-r border-r-g800">
-                <div className="font-mono text-caption text-kmint font-bold mb-2">✓ KIKI DOES</div>
+                <div className="font-mono text-caption text-kmint font-bold mb-2">✓ KEEKII DOES</div>
                 <ul className="font-mono text-caption text-t2 leading-loose pl-[14px] m-0">
                   <li>Pull campaign metrics every 15 minutes</li>
                   <li>Send LTV-enriched conversion events</li>
@@ -65,7 +65,7 @@ export default function ConnectAccountsGuide() {
                 </ul>
               </div>
               <div className="px-4 py-3 border-b border-g800">
-                <div className="font-mono text-caption text-kdanger font-bold mb-2">✗ KIKI DOES NOT</div>
+                <div className="font-mono text-caption text-kdanger font-bold mb-2">✗ KEEKII DOES NOT</div>
                 <ul className="font-mono text-caption text-t2 leading-loose pl-[14px] m-0">
                   <li>Access your personal social media</li>
                   <li>Post organic content on your behalf</li>
@@ -102,10 +102,10 @@ export default function ConnectAccountsGuide() {
 
         <Section title="What happens after you connect">
           <div className="font-mono text-caption text-t2 leading-loose">
-            <p><strong className="text-t1">Minute 0:</strong> KIKI pulls your campaign structure — campaigns, ad sets, creatives, targeting.</p>
+            <p><strong className="text-t1">Minute 0:</strong> Keekii pulls your campaign structure — campaigns, ad sets, creatives, targeting.</p>
             <p><strong className="text-t1">Minute 1:</strong> The metrics collector starts pulling performance data (impressions, clicks, conversions, spend).</p>
             <p><strong className="text-t1">Hour 1:</strong> The token refresh watchdog verifies your token is valid and schedules proactive refresh 1 hour before expiry.</p>
-            <p><strong className="text-t1">Day 1-3:</strong> KIKI builds baseline metrics. The bidding agent observes but does not act until it has at least 5 conversions per campaign.</p>
+            <p><strong className="text-t1">Day 1-3:</strong> Keekii builds baseline metrics. The bidding agent observes but does not act until it has at least 5 conversions per campaign.</p>
             <p><strong className="text-t1">Day 3-7:</strong> First bid decisions are made. You&apos;ll see them on the Intelligence screen with full explanations.</p>
             <p><strong className="text-t1">Week 2+:</strong> LTV enrichment kicks in. Conversion events start being enriched with predicted 90-day value. Platform algorithms begin shifting toward high-LTV buyers.</p>
           </div>
@@ -113,9 +113,9 @@ export default function ConnectAccountsGuide() {
 
         <Section title="Troubleshooting">
           <div className="font-mono text-caption text-t2 leading-loose">
-            <p><strong className="text-t1">Token expired:</strong> KIKI&apos;s watchdog refreshes tokens 1 hour before expiry automatically. If it fails, the integration shows &quot;expired&quot; status — click Reconnect.</p>
+            <p><strong className="text-t1">Token expired:</strong> Keekii&apos;s watchdog refreshes tokens 1 hour before expiry automatically. If it fails, the integration shows &quot;expired&quot; status — click Reconnect.</p>
             <p><strong className="text-t1">No campaigns showing:</strong> Verify you selected the correct ad account during OAuth. Some users have test accounts and production accounts under the same login.</p>
-            <p><strong className="text-t1">CAPI events failing:</strong> Check that your pixel/conversion API is set up on the platform side. KIKI sends events, but the platform needs to accept them.</p>
+            <p><strong className="text-t1">CAPI events failing:</strong> Check that your pixel/conversion API is set up on the platform side. Keekii sends events, but the platform needs to accept them.</p>
             <p><strong className="text-t1">Bid agent not acting:</strong> The agent requires at least 5 conversions per campaign before making decisions. Below that threshold, it observes only.</p>
           </div>
         </Section>

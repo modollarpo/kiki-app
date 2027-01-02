@@ -117,7 +117,7 @@ export function buildVastXml(ad: VastLinearAd): string {
 <VAST version="${VAST_VERSION}">
   <Ad id="${escapeXml(ad.adId)}">
     <InLine>
-      <AdSystem>${escapeXml(ad.adSystem ?? "KIKI")}</AdSystem>
+      <AdSystem>${escapeXml(ad.adSystem ?? "Keekii")}</AdSystem>
       <AdTitle>${escapeXml(ad.title)}</AdTitle>
       <Impression><![CDATA[${ad.impressionUrl}]]></Impression>
       <Creatives>

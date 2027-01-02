@@ -6,7 +6,7 @@ export function generateSecret(): string {
 }
 
 export function buildOtpauthUri(email: string, secret: string): string {
-  return generateURI({ issuer: "KIKI", label: email, secret });
+  return generateURI({ issuer: "Keekii", label: email, secret });
 }
 
 export function verifyTotp(token: string, secret: string): boolean {

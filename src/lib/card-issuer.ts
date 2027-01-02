@@ -88,11 +88,11 @@ class StripeCardIssuer implements CardIssuer {
     if (!stripeCardholder) {
       stripeCardholder = (await stripe.issuing.cardholders.create({
         type: "individual",
-        name: `KIKI ${params.campaignName}`,
+        name: `Keekii ${params.campaignName}`,
         email: `${cardholderId}@kiki.agent`,
         individual: {
           // Minimal placeholder; real KYC fields required in production.
-          first_name: "KIKI",
+          first_name: "Keekii",
           last_name: "Agent",
         },
         billing: {

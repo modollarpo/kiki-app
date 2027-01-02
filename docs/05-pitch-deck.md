@@ -74,7 +74,7 @@ Keekii™ intercepts conversion and commerce events server-side, filters invalid
 
 ## Slide 5 — Product: Production Command Centre (42 Dashboard Surfaces)
 
-KIKI is a complete, multi-tenant operating system — already built and live at **https://keekii.net**:
+Keekii is a complete, multi-tenant operating system — already built and live at **https://keekii.net**:
 
 | Pillar | Live Modules |
 |---|---|
@@ -145,7 +145,7 @@ Targeting the convergence of server-side tracking, AI ad optimisation, and LTV-b
 
 ## Slide 10 — Business Model: SaaS + Outcome-as-a-Service (OaaS)
 
-KIKI aligns revenue with customer growth through a dual-engine model:
+Keekii aligns revenue with customer growth through a dual-engine model:
 
 | Tier | Monthly Base | Target Customer | Included Scope |
 |---|---|---|---|
@@ -177,10 +177,10 @@ KIKI aligns revenue with customer growth through a dual-engine model:
 
 ## Slide 12 — Go-To-Market & Distribution Strategy
 
-Rather than burning capital on cold outbound alone, KIKI scales through **high-leverage B2B channels**:
+Rather than burning capital on cold outbound alone, Keekii scales through **high-leverage B2B channels**:
 
 1. **Design Partner Cohort (Months 1–3):** Onboard 5–10 UK Shopify + Meta/Google brands on a 60-day pilot to publish verified CAC reduction and LTV-ROAS case studies.
-2. **Venture Studio & Portfolio Channel (Months 2–6):** Partner with UK venture studios (e.g., Founders Factory portfolio) and performance agencies using KIKI's **built-in multi-tenant Agency View** — one partnership unlocks 10–30 active ad-spending brands.
+2. **Venture Studio & Portfolio Channel (Months 2–6):** Partner with UK venture studios (e.g., Founders Factory portfolio) and performance agencies using Keekii's **built-in multi-tenant Agency View** — one partnership unlocks 10–30 active ad-spending brands.
 3. **Platform Co-Selling & Marketplace (Months 6–12):** Leverage Shopify App Store, HubSpot Marketplace, and UK agency referrals with a 15%–20% partner rev-share.
 
 ---

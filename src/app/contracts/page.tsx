@@ -75,7 +75,7 @@ export default function ContractsPage() {
         sections: contract.sections,
         content: contract.content,
         metadata: { Version: contract.version, Effective: contract.effective, "Last Updated": doc.updated },
-        watermark: "KIKI",
+        watermark: "Keekii",
       });
     } else {
       await generatePDF({
@@ -83,7 +83,7 @@ export default function ContractsPage() {
         title: doc.name,
         content: [doc.desc, "", "Provided by Keekii Inc. for compliance and reference purposes."],
         metadata: { "Last Updated": doc.updated },
-        watermark: "KIKI",
+        watermark: "Keekii",
       });
     }
   };

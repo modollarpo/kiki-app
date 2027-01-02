@@ -37,7 +37,7 @@ export default function OaaSAgreementPage() {
           <Badge color={K.oaas} className="mb-[14px]">OAAS MASTER SERVICES AGREEMENT</Badge>
           <h1 className="font-mono font-bold text-[clamp(22px,4vw,34px)] text-t1 tracking-[-0.025em] mb-2">Optimization as a Service</h1>
           <p className="font-sans text-lead text-t3 leading-[1.7] max-w-[600px]">
-            KIKI's AI agents run your campaigns autonomously — with a dedicated CSM and contractual ROAS uplift targets. This is the agreement that governs that engagement.
+            Keekii's AI agents run your campaigns autonomously — with a dedicated CSM and contractual ROAS uplift targets. This is the agreement that governs that engagement.
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export default function OaaSAgreementPage() {
             </div>
             <div className="p-4 rounded-sm mb-5" style={{ background:K.oaasT, border:`1px solid ${K.oaas}25` }}>
               <p className="font-mono font-bold text-caption mb-1.5" style={{ color: K.tOaas }}>⬡ Performance Guarantee</p>
-              <p className="font-sans text-small text-t2 leading-[1.6]">KIKI guarantees a minimum {tier.upliftTarget} ROAS improvement within 90 days of full onboarding, or we provide a credit equal to 2 months of service fees. Applies to accounts with ≥90 days of historical data.</p>
+              <p className="font-sans text-small text-t2 leading-[1.6]">Keekii guarantees a minimum {tier.upliftTarget} ROAS improvement within 90 days of full onboarding, or we provide a credit equal to 2 months of service fees. Applies to accounts with ≥90 days of historical data.</p>
             </div>
             <Button size="lg" onClick={() => setStep("sign")}>Continue to Sign →</Button>
           </div>
@@ -120,7 +120,7 @@ export default function OaaSAgreementPage() {
             <div className="text-display mb-4">🤝</div>
             <h2 className="font-mono font-bold text-h2 text-kmint mb-3">Agreement Executed!</h2>
             <p className="font-sans text-lead text-t3 leading-[1.7] max-w-[480px] mx-auto mb-6">
-              Your OaaS agreement has been signed and recorded. Your dedicated CSM will reach out within 4 hours to begin onboarding. Welcome to KIKI OaaS.
+              Your OaaS agreement has been signed and recorded. Your dedicated CSM will reach out within 4 hours to begin onboarding. Welcome to Keekii OaaS.
             </p>
             <div className="flex gap-2.5 justify-center flex-wrap">
               <Button size="lg" onClick={() => {

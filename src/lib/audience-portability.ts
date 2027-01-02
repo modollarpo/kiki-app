@@ -171,7 +171,7 @@ export async function pushSegmentToPlatforms(tenantId: string): Promise<{
         if (!connector?.createCustomAudience) continue;
 
         const result = await connector.createCustomAudience(integ.access_token, {
-          name: `KIKI - ${segment.name}`,
+          name: `Keekii - ${segment.name}`,
           users: {
             emails: members.map(m => m.email).filter(Boolean),
             phones: members.map(m => m.phone).filter(Boolean),

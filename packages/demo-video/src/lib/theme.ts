@@ -1,4 +1,4 @@
-// KIKI Design Language System — Resolved hex for Remotion (no CSS vars)
+// Keekii Design Language System — Resolved hex for Remotion (no CSS vars)
 // Mirrors src/lib/kdls.ts BRAND_COLORS + GLOWS
 
 export const K = {

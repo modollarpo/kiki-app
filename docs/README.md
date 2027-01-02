@@ -17,7 +17,7 @@
 | 6 | **Financial Model** | 5-year financial projections & unit economics | 4 |
 | 7 | **Co-Founder Role Scope** | Detailed UK operations co-founder responsibilities | 5 |
 | 8 | **SLA Framework** | Service Level Agreement for enterprise customers | 4 |
-| 9 | **Brand Guidelines** | KIKI visual identity and tone of voice standards | 2 |
+| 9 | **Brand Guidelines** | Keekii visual identity and tone of voice standards | 2 |
 | 10 | **GDPR Compliance Framework** | UK GDPR data protection and privacy structure | 6 |
 | 11 | **Customer Sales One-Pager** | B2B outreach and demo collateral | 2 |
 

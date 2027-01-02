@@ -9,7 +9,7 @@ function genId(): string {
 
 function generatePromoCode(name: string): string {
   const clean = name.replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 6);
-  return `KIKI${clean}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+  return `KEEKII${clean}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
 }
 
 export function influencerRoutes(ctx: ServiceContext): Router {

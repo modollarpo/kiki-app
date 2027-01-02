@@ -188,14 +188,14 @@ export const FEATURES: FeatureData[] = [
     icon: "\u2B17",
     color: K.danger,
     tagline: "Bot traffic poisons your model. We stop it.",
-    desc: "Real-time IVT detection: IP reputation, browser fingerprinting, behavioral velocity, and KIKI's proprietary bot graph.",
+    desc: "Real-time IVT detection: IP reputation, browser fingerprinting, behavioral velocity, and Keekii's proprietary bot graph.",
     stat: "3 layers",
     statLabel: "detection stack",
     detail: "IP reputation via IPQualityScore, browser fingerprinting, and behavioral velocity. Quarantine mode for edge cases. All blocked events logged with reason code and fraud score.",
     sec1Title: "Multi-Layer Detection",
     sec1Body: "Every incoming signal is scored against three detection layers: IP reputation databases, browser fingerprinting, and behavioral velocity analysis.",
     sec2Title: "Model Protection",
-    sec2Body: "Fraudulent traffic doesn't just waste spend \u2014 it contaminates your LTV training data. By blocking IVT before enrichment, KIKI ensures your ML models learn from clean, high-quality conversion data.",
+    sec2Body: "Fraudulent traffic doesn't just waste spend \u2014 it contaminates your LTV training data. By blocking IVT before enrichment, Keekii ensures your ML models learn from clean, high-quality conversion data.",
     sec3Title: "Quarantine & Review",
     sec3Body: "Edge cases are placed in quarantine mode with configurable confidence thresholds. All blocked events are logged with a reason code, fraud score, and evidence. Review the quarantine queue and release events with one click.",
     capabilities: [
@@ -511,7 +511,7 @@ export const FEATURES: FeatureData[] = [
     statLabel: "management fee",
     detail: "Performance-based pricing. Monthly P&L reporting. Quarterly business reviews. White-glove onboarding. Contractual ROAS uplift targets.",
     sec1Title: "Fully Managed Service",
-    sec1Body: "KIKI's team of optimization experts runs your campaigns 24/7 using the full platform: all 6 AI agents, SyncBrain routing, fraud protection, and LTV enrichment. You get a dedicated Customer Success Manager and monthly P&L reports.",
+    sec1Body: "Keekii's team of optimization experts runs your campaigns 24/7 using the full platform: all 6 AI agents, SyncBrain routing, fraud protection, and LTV enrichment. You get a dedicated Customer Success Manager and monthly P&L reports.",
     sec2Title: "Performance-Based Pricing",
     sec2Body: "You pay 1.35% of managed ad spend plus 5% of verified ROAS uplift above baseline. If we don't improve your ROAS, you don't pay the performance bonus. Contractual ROAS targets agreed upfront.",
     sec3Title: "Quarterly Business Reviews",
@@ -525,9 +525,9 @@ export const FEATURES: FeatureData[] = [
       "White-glove onboarding and migration",
     ],
     useCases: [
-      { title: "Growing DTC Brands", desc: "Your team knows the product but not the ad platforms. Let KIKI's experts run your campaigns while you focus on product and operations." },
-      { title: "Agencies Scaling Up", desc: "White-label OaaS as your own managed service. KIKI handles the optimization, you handle the client relationship." },
-      { title: "Enterprise Marketing Teams", desc: "Supplement your in-house team with KIKI's optimization expertise. Performance-based pricing means you only pay for results." },
+      { title: "Growing DTC Brands", desc: "Your team knows the product but not the ad platforms. Let Keekii's experts run your campaigns while you focus on product and operations." },
+      { title: "Agencies Scaling Up", desc: "White-label OaaS as your own managed service. Keekii handles the optimization, you handle the client relationship." },
+      { title: "Enterprise Marketing Teams", desc: "Supplement your in-house team with Keekii's optimization expertise. Performance-based pricing means you only pay for results." },
     ],
   },
 
@@ -623,7 +623,7 @@ export const FEATURES: FeatureData[] = [
     useCases: [
       { title: "Media Operations", desc: "Automate daily budget rebalancing, weekly report generation, and campaign pause on ROAS drop. Free up hours of manual work every day." },
       { title: "Performance Agencies", desc: "Standardize campaign management processes across clients. Build once, apply to all. Consistent SLAs and reporting." },
-      { title: "Enterprise Teams", desc: "Connect KIKI to your existing stack via webhooks. Trigger workflows from Salesforce, HubSpot, or custom systems." },
+      { title: "Enterprise Teams", desc: "Connect Keekii to your existing stack via webhooks. Trigger workflows from Salesforce, HubSpot, or custom systems." },
     ],
   },
 
@@ -653,7 +653,7 @@ export const FEATURES: FeatureData[] = [
       "Client-facing dashboard sharing",
     ],
     useCases: [
-      { title: "Agency Client Reporting", desc: "Generate white-label client reports automatically every week. Your logo, your branding, KIKI's data." },
+      { title: "Agency Client Reporting", desc: "Generate white-label client reports automatically every week. Your logo, your branding, Keekii's data." },
       { title: "Internal Performance Reviews", desc: "Build custom dashboards for each team: media buying, creative, analytics, executive. Scheduled delivery every Monday morning." },
       { title: "CFO & Finance Teams", desc: "Monthly P&L reports with full platform spend, margin analysis, and LTV trends. Automated generation and delivery." },
     ],
@@ -686,7 +686,7 @@ export const FEATURES: FeatureData[] = [
     ],
     useCases: [
       { title: "Data Engineering Teams", desc: "Stream enriched signal data directly into your existing data warehouse. No ETL pipeline needed." },
-      { title: "Analytics Teams", desc: "Query KIKI data alongside your other data sources in your BI tool of choice. Full schema visibility." },
+      { title: "Analytics Teams", desc: "Query Keekii data alongside your other data sources in your BI tool of choice. Full schema visibility." },
       { title: "Enterprise Data Ops", desc: "Configure sync schedules that match your data processing SLAs. Monitor export health alongside your other data pipelines." },
     ],
   },
@@ -717,7 +717,7 @@ export const FEATURES: FeatureData[] = [
       "Data retention policy automation",
     ],
     useCases: [
-      { title: "Privacy-Compliant Brands", desc: "Ensure every conversion processed through KIKI has valid consent. Block non-consented events before they reach ad platforms." },
+      { title: "Privacy-Compliant Brands", desc: "Ensure every conversion processed through Keekii has valid consent. Block non-consented events before they reach ad platforms." },
       { title: "Legal & Compliance Teams", desc: "Automated GDPR request handling with full audit trail. Prove compliance with every signal's consent status." },
       { title: "Publishers & Ad Networks", desc: "Integrate consent signals directly into the CAPI pipeline. Support UID2 and Privacy Sandbox without separate infrastructure." },
     ],
@@ -799,7 +799,7 @@ export const FEATURES: FeatureData[] = [
     statLabel: "integrated platforms",
     detail: "Meta, Google, TikTok, LinkedIn, YouTube, Snapchat, Pinterest, Amazon DSP, Reddit, DV360, X Ads, TradeDesk, Criteo, AppNexus.",
     sec1Title: "One-Click Platform Connections",
-    sec1Body: "Connect each platform with native OAuth. No API key management, no webhook configuration, no maintenance. KIKI handles authentication, token refresh, and connection health monitoring automatically.",
+    sec1Body: "Connect each platform with native OAuth. No API key management, no webhook configuration, no maintenance. Keekii handles authentication, token refresh, and connection health monitoring automatically.",
     sec2Title: "Automatic Token Management",
     sec2Body: "Platform API tokens are automatically refreshed before they expire. Token health is monitored hourly. If a token fails to refresh, you get an alert before any data flow is interrupted.",
     sec3Title: "Unified Campaign Management",

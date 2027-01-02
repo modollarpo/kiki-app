@@ -16,7 +16,7 @@ SCENES = [
     ("agents", 10, "Six autonomous AI agents. Bidding. Creative. Smart Pacing. Signals. OaaS. SyncBrain. Specialists. One team.", "+12%"),
     ("results", 10, "Every conversion enriched in under fifty milliseconds. Twenty-eight signal features. A ninety-day lifetime value prediction, delivered to every connected platform.", "+25%"),
     ("cta", 6, "Start your free trial today. No credit card required. Keekii. Built for performance.", "+18%"),
-    ("hold", 8, "KIKI dot net. Your autonomous growth platform.", "-0%"),
+    ("hold", 8, "Keekii dot net. Your autonomous growth platform.", "-0%"),
 ]
 
 async def generate_scene(name, text, rate):

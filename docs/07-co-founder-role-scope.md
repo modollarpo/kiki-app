@@ -16,7 +16,7 @@
 
 Keekii is a fully built, production-deployed B2B SaaS platform (v2.0.0, 75+ API routes, 6 AI agents, 42 dashboard surfaces, 14 connectors). The technology is complete. What the company needs now is operational and commercial execution.
 
-The Founder (Ariyo Dolapo) built the entire platform alone and will continue to own product and technology. The Co-Founder will own everything else — taking KIKI from a solo-built platform to a revenue-generating, UK-domiciled, investor-backed company.
+The Founder (Ariyo Dolapo) built the entire platform alone and will continue to own product and technology. The Co-Founder will own everything else — taking Keekii from a solo-built platform to a revenue-generating, UK-domiciled, investor-backed company.
 
 This is not a traditional COO hire. This is a founding role requiring hands-on execution across sales, compliance, fundraising, and operations. The Co-Founder will build the commercial function from zero.
 
@@ -141,7 +141,7 @@ This is not a traditional COO hire. This is a founding role requiring hands-on e
 
 - Establish Keekii as a Meta Business Partner (when revenue threshold met)
 - Apply for Google Cloud Partner programme
-- Explore agency reseller partnerships (white-label KIKI for agencies)
+- Explore agency reseller partnerships (white-label Keekii for agencies)
 - Engage ad platform partner teams (Meta, Google, TikTok, LinkedIn) for co-marketing
 
 ---
@@ -154,10 +154,10 @@ This is not a traditional COO hire. This is a founding role requiring hands-on e
 |-------------|-----|
 | 5+ years experience in ad tech, martech, or B2B SaaS | Must understand the market, buyer, and competitive landscape |
 | UK-based (full-time, no timezone gap) | Company will be UK-domiciled; customers, investors, and regulators are UK |
-| Sales / revenue experience — not just operations | KIKI needs revenue. First 50 customers come from founder-led sales |
+| Sales / revenue experience — not just operations | Keekii needs revenue. First 50 customers come from founder-led sales |
 | Existing UK D2C or agency network | Accelerates first customer acquisition by 3–6 months |
 | Fundraising experience (or willingness to learn fast) | Pre-seed and Seed rounds are critical — no room for a learning curve |
-| Full-time commitment from day one | This is not a side project. KIKI is at commercial inflection point |
+| Full-time commitment from day one | This is not a side project. Keekii is at commercial inflection point |
 | Comfortable with early-stage ambiguity | No established playbook, no existing team, no revenue yet |
 
 ### Strongly Desirable

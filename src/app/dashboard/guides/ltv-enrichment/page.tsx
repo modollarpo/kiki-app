@@ -21,23 +21,23 @@ export default function LtvEnrichmentGuide() {
 
         <h1 className="font-mono font-bold text-lg text-t1 mb-2">What is LTV enrichment</h1>
         <p className="font-mono text-caption text-t3 mb-6 leading-relaxed">
-          This is the core mechanism that makes KIKI different from every other advertising tool. Understanding this page means understanding why KIKI exists.
+          This is the core mechanism that makes Keekii different from every other advertising tool. Understanding this page means understanding why Keekii exists.
         </p>
 
         <Section title="The problem with raw conversion values">
           <Card padding={0}>
             <div className="px-5 py-4 border-b border-g800" style={{ background: K.dangerD }}>
-              <div className="font-mono text-caption font-bold text-kdanger mb-[6px]">Without KIKI — what Meta sees</div>
+              <div className="font-mono text-caption font-bold text-kdanger mb-[6px]">Without Keekii — what Meta sees</div>
               <div className="font-mono text-h3 text-t1 mb-1">$149</div>
               <div className="font-mono text-caption text-t3 leading-relaxed">
                 A customer buys a $149 product. Meta receives a conversion event worth $149. Its algorithm learns: &quot;Find more people who buy $149 products.&quot; But this customer would have spent $640 over 90 days — Meta doesn&apos;t know that. It optimises for cheap buyers, not valuable ones.
               </div>
             </div>
             <div className="px-5 py-4" style={{ background: `${K.mint}08` }}>
-              <div className="font-mono text-caption font-bold text-kmint mb-[6px]">With KIKI — what Meta actually receives</div>
+              <div className="font-mono text-caption font-bold text-kmint mb-[6px]">With Keekii — what Meta actually receives</div>
               <div className="font-mono text-h3 text-t1 mb-1">$640</div>
               <div className="font-mono text-caption text-t3 leading-relaxed">
-                The same $149 order. But KIKI&apos;s ML model predicts this customer will spend $640 over 90 days. KIKI sends $640 to Meta&apos;s CAPI. Its algorithm now learns: &quot;Find more people who look like $640 buyers.&quot; Over weeks, the algorithm shifts — it finds higher-value customers who happen to also buy your $149 product.
+                The same $149 order. But Keekii&apos;s ML model predicts this customer will spend $640 over 90 days. Keekii sends $640 to Meta&apos;s CAPI. Its algorithm now learns: &quot;Find more people who look like $640 buyers.&quot; Over weeks, the algorithm shifts — it finds higher-value customers who happen to also buy your $149 product.
               </div>
             </div>
           </Card>
@@ -45,7 +45,7 @@ export default function LtvEnrichmentGuide() {
 
         <Section title="How the ML model works">
           <div className="font-mono text-caption text-t2 leading-loose">
-            <p>KIKI&apos;s LTV model uses 28 features to predict 90-day customer value:</p>
+            <p>Keekii&apos;s LTV model uses 28 features to predict 90-day customer value:</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
@@ -107,10 +107,10 @@ export default function LtvEnrichmentGuide() {
         <Section title="The three LTV tiers">
           <div className="flex flex-col gap-2">
             {[
-              { segment: "high", label: "High LTV", value: "$500+", multiplier: "1.5×", color: K.mint, borderClass: "border-l-kmint", textClass: "text-kmint", desc: "Customers predicted to spend $500+ in 90 days. These are your best buyers. KIKI sends a 1.5× bid multiplier to platforms — 'find more like this.'" },
-              { segment: "mid", label: "Mid LTV", value: "$200-$500", multiplier: "1.2×", color: K.gold, borderClass: "border-l-kgold", textClass: "text-kgold", desc: "Solid customers with above-average value. KIKI sends a 1.2× multiplier — slightly higher bids to acquire more of these buyers." },
-              { segment: "low", label: "Low LTV", value: "$80-$200", multiplier: "0.8×", color: K.t3, borderClass: "border-l-t3", textClass: "text-t3", desc: "Below-average value customers. KIKI sends a 0.8× multiplier — reduced bids. The platform still gets the signal, but KIKI deprioritises acquisition of these buyers." },
-              { segment: "churn_risk", label: "Churn Risk", value: "<$80", multiplier: "0.4×", color: K.danger, borderClass: "border-l-kdanger", textClass: "text-kdanger", desc: "One-time buyers with no repeat purchase pattern. KIKI sends a 0.4× multiplier — significantly reduced bids. For refunds and cancellations, KIKI sends value: 0 — a negative signal that teaches the algorithm to stop finding these customers." },
+              { segment: "high", label: "High LTV", value: "$500+", multiplier: "1.5×", color: K.mint, borderClass: "border-l-kmint", textClass: "text-kmint", desc: "Customers predicted to spend $500+ in 90 days. These are your best buyers. Keekii sends a 1.5× bid multiplier to platforms — 'find more like this.'" },
+              { segment: "mid", label: "Mid LTV", value: "$200-$500", multiplier: "1.2×", color: K.gold, borderClass: "border-l-kgold", textClass: "text-kgold", desc: "Solid customers with above-average value. Keekii sends a 1.2× multiplier — slightly higher bids to acquire more of these buyers." },
+              { segment: "low", label: "Low LTV", value: "$80-$200", multiplier: "0.8×", color: K.t3, borderClass: "border-l-t3", textClass: "text-t3", desc: "Below-average value customers. Keekii sends a 0.8× multiplier — reduced bids. The platform still gets the signal, but Keekii deprioritises acquisition of these buyers." },
+              { segment: "churn_risk", label: "Churn Risk", value: "<$80", multiplier: "0.4×", color: K.danger, borderClass: "border-l-kdanger", textClass: "text-kdanger", desc: "One-time buyers with no repeat purchase pattern. Keekii sends a 0.4× multiplier — significantly reduced bids. For refunds and cancellations, Keekii sends value: 0 — a negative signal that teaches the algorithm to stop finding these customers." },
             ].map((s) => (
               <Card key={s.segment} padding={0}>
                 <div className={`px-4 py-3 flex items-start gap-3 border-l-[3px] ${s.borderClass}`}>
@@ -127,7 +127,7 @@ export default function LtvEnrichmentGuide() {
 
         <Section title="The timeline — when does it start working?">
           <div className="font-mono text-caption text-t2 leading-loose">
-            <p><strong className="text-t1">Day 1-3:</strong> KIKI collects baseline data. CAPI events are sent with heuristic fallback values (category multipliers). No ML model yet.</p>
+            <p><strong className="text-t1">Day 1-3:</strong> Keekii collects baseline data. CAPI events are sent with heuristic fallback values (category multipliers). No ML model yet.</p>
             <p><strong className="text-t1">Day 7-14:</strong> Enough data to start segmenting customers into high/mid/low tiers. CAPI values become more precise.</p>
             <p><strong className="text-t1">Day 30-60:</strong> The ML model has enough training data to make meaningful predictions. CAPI enrichment shifts from heuristic to model-based.</p>
             <p><strong className="text-t1">Day 60-90:</strong> The compounding effect kicks in. Better signals → platform finds better customers → more high-LTV conversions → better model → even better signals.</p>
@@ -142,10 +142,10 @@ export default function LtvEnrichmentGuide() {
                 <div className="font-mono text-caption text-t4 mb-1">METRIC</div>
               </div>
               <div className="px-[14px] py-[10px] border-b border-g800 border-r border-r-g800 bg-g950">
-                <div className="font-mono text-caption text-kdanger mb-1">WITHOUT KIKI</div>
+                <div className="font-mono text-caption text-kdanger mb-1">WITHOUT KEEKII</div>
               </div>
               <div className="px-[14px] py-[10px] border-b border-g800 bg-g950">
-                <div className="font-mono text-caption text-kmint mb-1">WITH KIKI (90 DAYS)</div>
+                <div className="font-mono text-caption text-kmint mb-1">WITH KEEKII (90 DAYS)</div>
               </div>
               {[
                 ["Platform ROAS", "2.1×", "3.4×"],
@@ -176,7 +176,7 @@ export default function LtvEnrichmentGuide() {
             <div className="px-4 py-[14px] border-l-[3px] border-l-kgold" style={{ background: `${K.gold}10` }}>
               <div className="font-mono text-caption font-bold text-kgold mb-1">Expected behaviour, not a bug</div>
               <div className="font-mono text-caption text-t3 leading-relaxed">
-                In the first 2-4 weeks, Meta&apos;s reported ROAS may <em>drop</em>. This is because KIKI is sending fewer but higher-value signals. Meta&apos;s attributed conversion count may decrease (KIKI is filtering out low-LTV buyers), but the average conversion value increases significantly. By week 6-8, the platform has adjusted and both attributed conversion count and ROAS recover — but now the customers are higher quality. The <em>true</em> incremental ROAS (measured by KIKI&apos;s holdout groups) improves from day 1.
+                In the first 2-4 weeks, Meta&apos;s reported ROAS may <em>drop</em>. This is because Keekii is sending fewer but higher-value signals. Meta&apos;s attributed conversion count may decrease (Keekii is filtering out low-LTV buyers), but the average conversion value increases significantly. By week 6-8, the platform has adjusted and both attributed conversion count and ROAS recover — but now the customers are higher quality. The <em>true</em> incremental ROAS (measured by Keekii&apos;s holdout groups) improves from day 1.
               </div>
             </div>
           </Card>

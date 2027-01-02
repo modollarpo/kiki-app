@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Design Language System (KDLS) — Theme-Aware Token Library
+// Keekii Design Language System (KDLS) — Theme-Aware Token Library
 // All tokens resolve to CSS variables, enabling light/dark toggle.
 // ============================================================
 

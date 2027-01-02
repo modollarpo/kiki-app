@@ -58,7 +58,7 @@ Customers are contractually prohibited from sending special category data throug
 
 | Processing Activity | Lawful Basis (UK GDPR Art. 6) | Notes |
 |-------------------|-------------------------------|-------|
-| Conversion event receipt and enrichment | Legitimate interests (Art. 6(1)(f)) | KIKI's customer (controller) has legitimate interest in ad optimisation. KIKI processes as their processor. |
+| Conversion event receipt and enrichment | Legitimate interests (Art. 6(1)(f)) | Keekii's customer (controller) has legitimate interest in ad optimisation. Keekii processes as their processor. |
 | Fraud detection and IVT scoring | Legitimate interests (Art. 6(1)(f)) | Prevention of fraudulent transactions and ad fraud |
 | Account management and billing | Contract (Art. 6(1)(b)) | Necessary for performance of the SaaS contract |
 | Marketing communications | Consent (Art. 6(1)(a)) | Opt-in consent collected at account registration |

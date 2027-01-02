@@ -1,6 +1,6 @@
 # Keekii Platform — AI Builder Operating Manual
 
-> **Purpose**: This document is the single source of truth for any AI agent or human developer working on KIKI. Follow it exactly. Do not improvise.
+> **Purpose**: This document is the single source of truth for any AI agent or human developer working on Keekii. Follow it exactly. Do not improvise.
 
 ---
 

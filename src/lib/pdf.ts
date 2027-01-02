@@ -139,6 +139,6 @@ export async function downloadSimplePDF(filename: string, title: string, body: s
     filename,
     title,
     content: body.split("\n\n").filter(Boolean),
-    watermark: "KIKI",
+    watermark: "Keekii",
   });
 }

@@ -1,4 +1,4 @@
-// Automated accessibility gate for the KIKI design system.
+// Automated accessibility gate for the Keekii design system.
 //
 // Usage (server must already be running):
 //   npm run audit:a11y            # gate against the baseline

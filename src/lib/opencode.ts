@@ -112,7 +112,7 @@ export async function createSession(directory: string = "./src"): Promise<OpenCo
       {
         method: "POST",
         headers: buildHeaders(),
-        body: JSON.stringify({ title: "KIKI SyncBrain" }),
+        body: JSON.stringify({ title: "Keekii SyncBrain" }),
         signal: AbortSignal.timeout(5000),
       }
     );

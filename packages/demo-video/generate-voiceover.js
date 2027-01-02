@@ -15,7 +15,7 @@ const SCENES = [
   { name: "agents",   seconds: 10, text: "Six autonomous AI agents. Bidding. Creative. Smart Pacing. Signals. OaaS. SyncBrain. Specialists. One team.", speed: 1.12 },
   { name: "results",  seconds: 10, text: "Every conversion enriched in under fifty milliseconds. Twenty-eight signal features. A ninety-day lifetime value prediction, delivered to every connected platform.", speed: 1.25 },
   { name: "cta",      seconds: 6,  text: "Start your free trial today. No credit card required. Keekii. Built for performance.", speed: 1.18 },
-  { name: "hold",     seconds: 8,  text: "KIKI dot net. Your autonomous growth platform.", speed: 1.0 },
+  { name: "hold",     seconds: 8,  text: "Keekii dot net. Your autonomous growth platform.", speed: 1.0 },
 ];
 
 function ttsRequest(text, voice = "onyx", speed = 1.0) {

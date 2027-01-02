@@ -22,7 +22,7 @@ export const CTAScene: React.FC = () => {
 
       <div style={{ textAlign: "center", zIndex: 1 }}>
         <div style={{ opacity: logoOpacity, transform: `scale(${interpolate(logoProgress, [0, 1], [0.6, 1])})`, marginBottom: 40 }}>
-          <div style={{ fontFamily: "monospace", fontSize: 100, fontWeight: 900, color: K.t1, letterSpacing: 10, textShadow: `0 0 60px ${K.blue}60` }}>KIKI</div>
+          <div style={{ fontFamily: "monospace", fontSize: 100, fontWeight: 900, color: K.t1, letterSpacing: 10, textShadow: `0 0 60px ${K.blue}60` }}>Keekii</div>
           <div style={{ fontFamily: "monospace", fontSize: 18, color: K.blue, letterSpacing: 8, marginTop: -6 }}>AGENT™</div>
         </div>
         <div style={{ opacity: ctaOpacity, marginBottom: 32 }}>

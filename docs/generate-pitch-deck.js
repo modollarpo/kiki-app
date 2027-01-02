@@ -188,7 +188,7 @@ const SLIDES = [
   },
   {
     kicker: "09 · COMPETITIVE LANDSCAPE",
-    title: "Why KIKI Wins Against Legacy & Point Solutions",
+    title: "Why Keekii Wins Against Legacy & Point Solutions",
     lead: "Ad platforms are single-channel black boxes; legacy suites cost £5K+/mo; analytics tools don't execute bids.",
     table: {
       headers: ["Platform", "Cross-Channel LTV Signal", "Fraud-Before-CAPI", "Bayesian MMM", "Autonomous Execution", "Starting Price"],
@@ -203,7 +203,7 @@ const SLIDES = [
   {
     kicker: "10 · BUSINESS MODEL",
     title: "Dual-Engine Revenue: Predictable SaaS + OaaS Upside",
-    lead: "Base SaaS subscriptions cover infrastructure and platform access; Outcome-as-a-Service (OaaS) aligns KIKI with verified customer profit lift.",
+    lead: "Base SaaS subscriptions cover infrastructure and platform access; Outcome-as-a-Service (OaaS) aligns Keekii with verified customer profit lift.",
     cards: [
       {
         accent: "teal",
@@ -246,7 +246,7 @@ const SLIDES = [
   {
     kicker: "12 · GO-TO-MARKET STRATEGY",
     title: "B2B Distribution via Studios, Agencies & Design Partners",
-    lead: "Instead of high-CAC cold outbound, KIKI leverages multi-tenant channel partners that already control active ad spend.",
+    lead: "Instead of high-CAC cold outbound, Keekii leverages multi-tenant channel partners that already control active ad spend.",
     cards: [
       {
         accent: "mint",
@@ -258,7 +258,7 @@ const SLIDES = [
         accent: "blue",
         badge: "PHASE 2 · MONTHS 2–6",
         heading: "Venture Studios & Agency Channel",
-        body: "Deploy KIKI's built-in Agency View across UK venture studio portfolios and performance agencies—1 partner unlocks 10–30 active brands.",
+        body: "Deploy Keekii's built-in Agency View across UK venture studio portfolios and performance agencies—1 partner unlocks 10–30 active brands.",
       },
       {
         accent: "gold",
@@ -273,9 +273,9 @@ const SLIDES = [
     title: "Built Solo. Ready to Commercialise Together.",
     lead: "The engineering risk is already retired. We are seeking a UK Venture Studio partner to accelerate GTM, enterprise pilots, and leadership.",
     split: {
-      leftTitle: "What Ariyo & KIKI Bring Today",
+      leftTitle: "What Ariyo & Keekii Bring Today",
       leftItems: [
-        "10+ years digital industry experience; solo-engineered KIKI v2.0.0 from zero to production.",
+        "10+ years digital industry experience; solo-engineered Keekii v2.0.0 from zero to production.",
         "Live platform at keekii.net: 42 pages, 101+ APIs, 343 passing tests, 6 AI agents, Python ML microservice.",
         "UK GDPR, Consent, KYC & Audit infrastructure already architected for enterprise compliance.",
       ],

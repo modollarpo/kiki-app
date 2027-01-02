@@ -98,7 +98,7 @@ export async function GET(req: NextRequest) {
 
     const xml = buildVastXml({
       adId: result.impressionId,
-      title: creative.name || "KIKI Ad",
+      title: creative.name || "Keekii Ad",
       duration: creative.durationSeconds,
       skipAfterSeconds: creative.skipAfterSeconds,
       mediaFiles: [

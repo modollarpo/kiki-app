@@ -83,7 +83,7 @@ describe("opencode client (opencode-ai 1.x HTTP API)", () => {
 
       const result = await client.chat(
         [
-          { role: "system", content: "You are KIKI" },
+          { role: "system", content: "You are Keekii" },
           { role: "user", content: "Status?" },
         ],
         { directory: "./src", model: "openai/gpt-4o-mini" }
@@ -102,7 +102,7 @@ describe("opencode client (opencode-ai 1.x HTTP API)", () => {
       expect(mock.requests[1].url).toBe("/session?directory=.%2Fsrc");
       expect(mock.requests[2].url).toBe("/session/ses_test123/message");
       expect(mock.requests[2].body).toEqual({
-        system: "You are KIKI",
+        system: "You are Keekii",
         model: { providerID: "openai", id: "gpt-4o-mini" },
         parts: [{ type: "text", text: "User: Status?" }],
       });

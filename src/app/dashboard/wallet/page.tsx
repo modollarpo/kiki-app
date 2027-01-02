@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect, useRef } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { RoleGuard } from "@/components/layout/RoleGuard";
@@ -218,7 +218,7 @@ export default function WalletPage() {
                   <div key={card.id} className="min-w-[220px] shrink-0 rounded-[4px] p-4 border"
                     style={{ background: `linear-gradient(135deg,${K.g850},${K.indigoD})`, borderColor: card.status === "frozen" ? `${K.danger}40` : `${K.indigo}40` }}>
                     <div className="flex justify-between mb-3">
-                      <span className="font-mono text-caption tracking-widest text-t4">{card.issuer === "stripe" ? "KIKI VIRTUAL" : "KIKI SIMULATED"}</span>
+                      <span className="font-mono text-caption tracking-widest text-t4">{card.issuer === "stripe" ? "KEEKII VIRTUAL" : "KEEKII SIMULATED"}</span>
                       <div className="flex items-center gap-1.5">
                         {card.issuer !== "stripe" && <Badge color={K.warn}>SIMULATED</Badge>}
                         {card.status === "frozen" && <Badge color={K.danger}>FROZEN</Badge>}

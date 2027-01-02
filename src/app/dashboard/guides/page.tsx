@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
@@ -11,7 +11,7 @@ const GUIDES = [
   {
     slug: "connect-accounts",
     title: "Connect your ad accounts",
-    description: "Step-by-step OAuth setup for Meta, Google, TikTok, and all 8 platforms. What permissions KIKI requests and why.",
+    description: "Step-by-step OAuth setup for Meta, Google, TikTok, and all 8 platforms. What permissions Keekii requests and why.",
     icon: "🔗",
     readTime: "5 min",
     color: K.blue,
@@ -49,7 +49,7 @@ export default function GuidesIndex() {
       <div className="p-[clamp(14px,3vw,28px)] max-w-[900px]">
         <h1 className="font-mono font-bold text-lg text-t1 mb-1">User Guides</h1>
         <p className="font-mono text-caption text-t3 mb-6">
-          Essential reading for every KIKI user. Start with connecting your accounts.
+          Essential reading for every Keekii user. Start with connecting your accounts.
         </p>
 
         <div className="flex flex-col gap-3">

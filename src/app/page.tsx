@@ -48,7 +48,7 @@ const FEATURES = [
   {
     n: "04", tag: "FRAUD & IVT", icon: "⬗", accent: K.danger,
     title: "Bot traffic poisons\nyour LTV model.",
-    body: "IVT contaminates your training data — your model learns to find bots. KIKI blocks fraud before enrichment using IP reputation, fingerprint, and velocity rules.",
+    body: "IVT contaminates your training data — your model learns to find bots. Keekii blocks fraud before enrichment using IP reputation, fingerprint, and velocity rules.",
     proof: [{ v: "3", l: "detection layers" }, { v: "IPQS", l: "reputation feed" }, { v: "pre-ingest", l: "blocking" }],
     href: "/features/fraud-ivt",
   },
@@ -172,7 +172,7 @@ export default function HomePage() {
           </h1>
 
           <p className="max-w-[620px] mx-auto mb-9 text-t3 leading-[1.75] text-[clamp(15px,1.6vw,17px)]">
-            KIKI intercepts every conversion, predicts 90-day customer LTV with ML, and feeds enriched signals to Meta, Google, TikTok, and 5 other ad platforms —{" "}
+            Keekii intercepts every conversion, predicts 90-day customer LTV with ML, and feeds enriched signals to Meta, Google, TikTok, and 5 other ad platforms —{" "}
             <span className="text-t2">before they see the raw order value.</span>
           </p>
 
@@ -371,17 +371,17 @@ export default function HomePage() {
       <section className={`marketing-section ${SECTION}`} style={{ borderTop: `1px solid ${K.g800}`, background: K.void, paddingTop: "clamp(56px,7vw,88px)", paddingBottom: "clamp(56px,7vw,88px)" }}>
         <div className="max-w-[900px] mx-auto">
           <div className="text-center mb-10">
-            <p className="text-caption tracking-[0.08em] text-t4 mb-3">WHY KIKI</p>
+            <p className="text-caption tracking-[0.08em] text-t4 mb-3">WHY KEEKII</p>
             <h2 className="font-semibold text-[clamp(24px,3.4vw,36px)] text-t1 tracking-[-0.03em] leading-[1.15]">
               What you get vs. the alternatives.
             </h2>
           </div>
           <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${K.g800}` }}>
-            <div role="region" aria-label="KIKI vs alternatives comparison" tabIndex={0} className="overflow-x-auto">
+            <div role="region" aria-label="Keekii vs alternatives comparison" tabIndex={0} className="overflow-x-auto">
               <div className="min-w-[600px]">
                 <div className="grid grid-cols-[1fr_96px_112px_96px]" style={{ background: K.g950 }}>
                   <div className="py-3.5 px-5"><span className="text-caption text-t4">Capability</span></div>
-                  {[{ l: "KIKI", c: K.tBlue }, { l: "Manual", c: K.t4 }, { l: "Basic tools", c: K.t4 }].map((h) => (
+                  {[{ l: "Keekii", c: K.tBlue }, { l: "Manual", c: K.t4 }, { l: "Basic tools", c: K.t4 }].map((h) => (
                     <div key={h.l} className="py-3.5 px-3 text-center" style={{ borderLeft: `1px solid ${K.g800}` }}>
                       <span className="text-caption font-medium" style={{ color: h.c }}>{h.l}</span>
                     </div>
@@ -492,7 +492,7 @@ export default function HomePage() {
             Your campaigns are teaching platforms the <span style={{ color: K.tBlue }}>wrong lesson.</span>
           </h2>
           <p className="text-body text-t3 leading-[1.7] max-w-[500px] mx-auto mb-9">
-            Connect your first ad account in 15 minutes. KIKI starts enriching every conversion immediately.
+            Connect your first ad account in 15 minutes. Keekii starts enriching every conversion immediately.
           </p>
           <div className="flex gap-3 justify-center flex-wrap mb-8">
             <Button size="lg" onClick={() => router.push("/auth/login")}>Start free — no credit card</Button>

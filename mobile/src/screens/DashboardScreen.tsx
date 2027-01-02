@@ -348,7 +348,7 @@ const AuthRequiredScreen = ({ navigation }) => {
     <View style={[styles.authContainer, { backgroundColor: colors.background }]}>
       <View style={styles.authCard}>
         <Text style={[themeTypography.displaySmall, { color: colors.onSurface, textAlign: 'center', marginBottom: 16 }]}>
-          Welcome to KIKI
+          Welcome to Keekii
         </Text>
         <Text style={[themeTypography.bodyLarge, { color: colors.onSurfaceVariant, textAlign: 'center', marginBottom: 32 }]}>
           Please sign in to access your campaigns, agents, and analytics

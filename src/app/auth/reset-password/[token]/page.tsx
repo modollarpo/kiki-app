@@ -4,7 +4,7 @@ import { useRouter, useParams } from "next/navigation";
 import { useKikiStore } from "@/store";
 import { K } from "@/lib/kdls";
 import { Button, Card, Input } from "@/components/ui";
-import Image from "next/image";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -38,10 +38,9 @@ export default function ResetPasswordPage() {
     <div className="min-h-dvh flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-x-hidden" style={{ background: K.void }}>
       <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ backgroundImage: `radial-gradient(circle,${K.g800} 1px,transparent 1px)`, backgroundSize: "32px 32px" }} />
       <div className="relative text-center mb-8">
-        <div className="inline-block cursor-pointer" onClick={() => router.push("/")}>
-          <Image src="/images/kiki.png" alt="KIKI" width={44} height={44} className="block mx-auto mb-3" style={{ margin: 3 }} />
+        <div className="inline-block cursor-pointer mb-2" onClick={() => router.push("/")}>
+          <Wordmark width={120} height={40} />
         </div>
-        <p className="font-semibold text-h4 text-t1">Keekii</p>
       </div>
       <div className="relative w-full max-w-[380px]">
         <Card accent={K.blue}>

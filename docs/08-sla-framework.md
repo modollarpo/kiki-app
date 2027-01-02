@@ -147,7 +147,7 @@ Under UK GDPR Article 33, Keekii will notify the ICO of any personal data breach
 | Infrastructure Upgrade | Bi-annual | 14 days | <30 minutes | Weekend 02:00–04:00 UK |
 | Emergency Security Patch | As needed | As soon as possible | Minimised | Immediate |
 
-**Note:** KIKI uses Azure Container Apps with rolling deployments. Most updates involve zero downtime. Any scheduled downtime exceeding 5 minutes will be communicated 48 hours in advance for Scale plans and 7 days in advance for Enterprise.
+**Note:** Keekii uses Azure Container Apps with rolling deployments. Most updates involve zero downtime. Any scheduled downtime exceeding 5 minutes will be communicated 48 hours in advance for Scale plans and 7 days in advance for Enterprise.
 
 ---
 
@@ -157,8 +157,8 @@ The SLA does not apply to:
 
 1. Downtime caused by customer-side issues (misconfiguration, expired credentials, network issues at customer site)
 2. Scheduled maintenance (with proper notice)
-3. Force majeure events (Azure region-level outage beyond KIKI's control, natural disasters, war, terrorism)
-4. Third-party platform API downtime (if Meta CAPI or Google Ads API is down, KIKI's delivery SLA may be affected)
+3. Force majeure events (Azure region-level outage beyond Keekii's control, natural disasters, war, terrorism)
+4. Third-party platform API downtime (if Meta CAPI or Google Ads API is down, Keekii's delivery SLA may be affected)
 5. Beta or early-access features explicitly marked as "preview" or "experimental"
 6. Free trials, pilots, or non-paying accounts
 

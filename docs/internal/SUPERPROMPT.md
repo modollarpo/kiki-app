@@ -1,4 +1,4 @@
-# SUPERPROMPT — Make KIKI Fully Functional & Honest
+# SUPERPROMPT — Make Keekii Fully Functional & Honest
 
 > Copy this document verbatim as the opening message to an AI agent (or keep it in
 > the repo and reference it) to drive the project to "everything real": no stubs,

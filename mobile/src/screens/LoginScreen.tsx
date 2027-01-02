@@ -50,7 +50,7 @@ const LoginScreen = ({ navigation }) => {
         {/* Logo & Brand */}
         <View style={styles.brandSection}>
           <View style={styles.logoContainer}>
-            <Text style={styles.logoText}>KIKI</Text>
+            <Text style={styles.logoText}>Keekii</Text>
           </View>
           <Title style={[styles.appTitle, { color: colors.onSurface }]}>Keekii</Title>
           <Paragraph style={[styles.appSubtitle, { color: colors.onSurfaceVariant }]}>
@@ -170,7 +170,7 @@ const LoginScreen = ({ navigation }) => {
         {/* Features Preview */}
         <View style={styles.featuresSection}>
           <Text style={[themeTypography.titleMedium, { color: colors.onSurface, textAlign: 'center', marginBottom: spacing.md }]}>
-            Why KIKI?
+            Why Keekii?
           </Text>
           <View style={styles.featuresGrid}>
             <FeatureItem

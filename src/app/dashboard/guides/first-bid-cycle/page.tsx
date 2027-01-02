@@ -21,17 +21,17 @@ export default function FirstBidCycleGuide() {
 
         <h1 className="font-mono font-bold text-lg text-t1 mb-2">Understand your first bid cycle</h1>
         <p className="font-mono text-caption text-t3 mb-6 leading-relaxed">
-          KIKI&apos;s bidding agent runs every 15 minutes, 24/7. Before your team has their morning coffee, it has already run 4 bid cycles. Here&apos;s exactly what it does.
+          Keekii&apos;s bidding agent runs every 15 minutes, 24/7. Before your team has their morning coffee, it has already run 4 bid cycles. Here&apos;s exactly what it does.
         </p>
 
         <Section title="The 5 bid decisions">
           <div className="flex flex-col gap-2">
             {[
-              { action: "Aggressive Increase", pct: "+25%", condition: "LTV/CAC > 8.0 and ROAS > 4.0", color: K.mint, borderClass: "border-l-kmint", textClass: "text-kmint", desc: "Your best campaigns — KIKI pushes budget hard. If a campaign is delivering 8× LTV on every CAC dollar, it deserves more spend." },
-              { action: "Moderate Increase", pct: "+12%", condition: "LTV/CAC 4.0–8.0 and ROAS 2.5–4.0", color: K.blue, borderClass: "border-l-kblue", textClass: "text-kblue", desc: "Solid performers. KIKI grows spend steadily — enough to capture more volume, not enough to trigger Meta's learning phase reset." },
+              { action: "Aggressive Increase", pct: "+25%", condition: "LTV/CAC > 8.0 and ROAS > 4.0", color: K.mint, borderClass: "border-l-kmint", textClass: "text-kmint", desc: "Your best campaigns — Keekii pushes budget hard. If a campaign is delivering 8× LTV on every CAC dollar, it deserves more spend." },
+              { action: "Moderate Increase", pct: "+12%", condition: "LTV/CAC 4.0–8.0 and ROAS 2.5–4.0", color: K.blue, borderClass: "border-l-kblue", textClass: "text-kblue", desc: "Solid performers. Keekii grows spend steadily — enough to capture more volume, not enough to trigger Meta's learning phase reset." },
               { action: "Maintain", pct: "0%", condition: "LTV/CAC 2.5–4.0 and ROAS 1.5–2.5", color: K.t3, borderClass: "border-l-t3", textClass: "text-t3", desc: "On target. No changes. The agent monitors but doesn't touch anything. Sometimes the best action is no action." },
-              { action: "Moderate Decrease", pct: "-8%", condition: "LTV/CAC 1.5–2.5 and ROAS 1.0–1.5", color: K.gold, borderClass: "border-l-kgold", textClass: "text-kgold", desc: "Underperforming. KIKI reduces bids gradually — never enough to trigger a learning phase reset, but enough to slow the bleed." },
-              { action: "Stop-Loss Pause", pct: "PAUSE", condition: "CAC > 2.5× target CAC", color: K.danger, borderClass: "border-l-kdanger", textClass: "text-kdanger", desc: "Emergency stop. The campaign is burning cash with no path to profitability. KIKI pauses it immediately and sends you an alert. You resume manually after reviewing." },
+              { action: "Moderate Decrease", pct: "-8%", condition: "LTV/CAC 1.5–2.5 and ROAS 1.0–1.5", color: K.gold, borderClass: "border-l-kgold", textClass: "text-kgold", desc: "Underperforming. Keekii reduces bids gradually — never enough to trigger a learning phase reset, but enough to slow the bleed." },
+              { action: "Stop-Loss Pause", pct: "PAUSE", condition: "CAC > 2.5× target CAC", color: K.danger, borderClass: "border-l-kdanger", textClass: "text-kdanger", desc: "Emergency stop. The campaign is burning cash with no path to profitability. Keekii pauses it immediately and sends you an alert. You resume manually after reviewing." },
             ].map((d) => (
               <Card key={d.action} padding={0}>
                 <div className={`px-4 py-3 flex items-start gap-3 border-l-[3px] ${d.borderClass}`}>
@@ -120,7 +120,7 @@ export default function FirstBidCycleGuide() {
               <li>Log the decision with full reasoning to the audit trail</li>
               <li>Stream the decision to the Intelligence panel via SSE</li>
             </ol>
-            <p className="mt-2 text-kgold"><strong>Guardrails explained:</strong> Meta resets its learning phase when you change budget by &gt;20% or modify targeting. KIKI splits large changes across multiple cycles to stay below these thresholds. A 40% budget increase happens as +12% per cycle over 4 cycles — Meta never notices.</p>
+            <p className="mt-2 text-kgold"><strong>Guardrails explained:</strong> Meta resets its learning phase when you change budget by &gt;20% or modify targeting. Keekii splits large changes across multiple cycles to stay below these thresholds. A 40% budget increase happens as +12% per cycle over 4 cycles — Meta never notices.</p>
           </div>
         </Section>
       </div>

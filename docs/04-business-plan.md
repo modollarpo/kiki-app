@@ -60,7 +60,7 @@ But that customer's true value over 90 days may be £639. The platform never kno
 
 ### 2.2 The Cost of Bad Signals
 
-| Metric | Without KIKI | With KIKI |
+| Metric | Without Keekii | With Keekii |
 |--------|-------------|-----------|
 | Customer value signal | Raw order (e.g., £149) | Predicted LTV (e.g., £639) |
 | Lookalike audience quality | Based on order value | Based on predicted lifetime value |
@@ -80,7 +80,7 @@ Ad platforms operate on a *last-event attribution model* for value optimisation.
 ### 2.4 Market Pain Points
 
 - **Advertisers:** 68% of D2C brands report declining ROAS on Meta and Google (2025–2026). CPA has risen 37% across platforms since 2022.
-- **Agencies:** 73% of performance agencies manually adjust bids across platforms — KIKI automates this.
+- **Agencies:** 73% of performance agencies manually adjust bids across platforms — Keekii automates this.
 - **Enterprise:** In-house media teams managing £50M+ ad spend need granular LTV data at the bidding level — none of the major platforms provide this natively.
 
 ---
@@ -90,7 +90,7 @@ Ad platforms operate on a *last-event attribution model* for value optimisation.
 ### 3.1 How Keekii Works
 
 ```
-Visitor → Order Checkout → KIKI CAPI Webhook → Fraud Scan ─┐
+Visitor → Order Checkout → Keekii CAPI Webhook → Fraud Scan ─┐
                                                              │
                           ┌──────────────────────────────────┘
                           ▼
@@ -127,7 +127,7 @@ Keekii is the only platform that performs IVT/fraud detection *before* LTV enric
 
 - If a fraudulent conversion is enriched with a high LTV prediction, the platform learns to optimise toward fraud
 - Fraudulent traffic generates conversion signals that look identical to legitimate traffic at the event level
-- KIKI's fraud engine scores each conversion on IP reputation, device fingerprint, and velocity analysis before enrichment occurs
+- Keekii's fraud engine scores each conversion on IP reputation, device fingerprint, and velocity analysis before enrichment occurs
 
 This single architectural decision prevents model poisoning — a flaw present in every competing LTV enrichment solution.
 
@@ -283,7 +283,7 @@ Keekii targets:
 - Total: ~12,700 potential customers
 
 **SAM (Year 5 addressable):** ~38,700 businesses  
-**KIKI Target Share (Year 5):** 800 / 38,700 = 2.1%
+**Keekii Target Share (Year 5):** 800 / 38,700 = 2.1%
 
 ### 6.3 Serviceable Obtainable Market (SOM)
 
@@ -296,13 +296,13 @@ Year 5: 800 customers (2.07%)
 ### 6.4 Market Trends
 
 **Tailwind 1: CAPI Mandates**
-Meta's Conversions API (CAPI) is now mandatory for all advertisers processing EU user data. Google Ads is following with enhanced conversions. Server-side event routing is no longer optional — every advertiser must implement it. KIKI provides the enrichment layer on top of this mandatory infrastructure.
+Meta's Conversions API (CAPI) is now mandatory for all advertisers processing EU user data. Google Ads is following with enhanced conversions. Server-side event routing is no longer optional — every advertiser must implement it. Keekii provides the enrichment layer on top of this mandatory infrastructure.
 
 **Tailwind 2: Privacy Regulation**
 GDPR, ePrivacy, CCPA, and emerging AI regulation are eliminating third-party signals. Advertisers must extract more value from first-party data. LTV enrichment is the highest-leverage application of first-party data in the bidding loop.
 
 **Tailwind 3: AI in Ad Tech**
-AI-powered ad optimisation is the fastest-growing segment in ad tech (CAGR 32.4%). Platforms are competing on AI capabilities. KIKI's 6-agent architecture and 7-model SyncBrain router provide a differentiated AI proposition.
+AI-powered ad optimisation is the fastest-growing segment in ad tech (CAGR 32.4%). Platforms are competing on AI capabilities. Keekii's 6-agent architecture and 7-model SyncBrain router provide a differentiated AI proposition.
 
 **Tailwind 4: ROAS Compression**
 Return on ad spend has declined 22% across platforms since 2022 (Meta, Google, and TikTok investor reports). Advertisers are actively seeking optimisation technology — the market is educated and motivated.
@@ -352,31 +352,31 @@ Return on ad spend has declined 22% across platforms since 2022 (Meta, Google, a
 
 **Moat 1: Prediction Latency — 38ms**
 
-Competing LTV models (Adobe, Salesforce, custom-built) typically run in batch processes with 12–48 hour latency. KIKI's 38ms prediction runs inside the CAPI response window, meaning enrichment happens before the platform receives the event.
+Competing LTV models (Adobe, Salesforce, custom-built) typically run in batch processes with 12–48 hour latency. Keekii's 38ms prediction runs inside the CAPI response window, meaning enrichment happens before the platform receives the event.
 
-\[\text{Time advantage} = \frac{\text{Competitor batch latency (24h)}}{\text{KIKI latency (38ms)}} = 2,273,684\times\]
+\[\text{Time advantage} = \frac{\text{Competitor batch latency (24h)}}{\text{Keekii latency (38ms)}} = 2,273,684\times\]
 
 No competitor operates at sub-100ms LTV inference for real-time bidding optimisation.
 
 **Moat 2: Fraud-Before-Enrichment Architecture**
 
-Every competing platform enriches first and detects fraud later (or not at all). KIKI's architecture detects and blocks IVT *before* the LTV prediction runs. This prevents model poisoning — a catastrophic failure mode where the bidding model learns to optimise toward fraudulent traffic because it carries high enriched values.
+Every competing platform enriches first and detects fraud later (or not at all). Keekii's architecture detects and blocks IVT *before* the LTV prediction runs. This prevents model poisoning — a catastrophic failure mode where the bidding model learns to optimise toward fraudulent traffic because it carries high enriched values.
 
 **Moat 3: Multi-Agent Cross-Optimisation**
 
-Competitors offer single-purpose tools (bid adjustment, creative testing, analytics). KIKI's six agents operate as a unified system — the Bidding Agent can trigger the Creative Agent to generate replacements when fatigue is detected, which triggers the OaaS Agent to schedule deployment.
+Competitors offer single-purpose tools (bid adjustment, creative testing, analytics). Keekii's six agents operate as a unified system — the Bidding Agent can trigger the Creative Agent to generate replacements when fatigue is detected, which triggers the OaaS Agent to schedule deployment.
 
 **Moat 4: Platform Breadth**
 
-14 connectors mean KIKI provides a single control plane. Competing solutions cover 2–8 platforms. Enterprise customers managing 8–12 platforms need a unified system.
+14 connectors mean Keekii provides a single control plane. Competing solutions cover 2–8 platforms. Enterprise customers managing 8–12 platforms need a unified system.
 
 **Moat 5: Real-Time Arbitrage**
 
-KIKI monitors competitor pricing and creative fatigue across platforms in real time. When a competitor drops prices on Meta, KIKI can shift budget to Google or TikTok within the same bidding cycle. No competitor offers cross-platform, event-driven budget arbitrage.
+Keekii monitors competitor pricing and creative fatigue across platforms in real time. When a competitor drops prices on Meta, Keekii can shift budget to Google or TikTok within the same bidding cycle. No competitor offers cross-platform, event-driven budget arbitrage.
 
 ### 7.3 Barriers to Entry
 
-1. **Model training data:** KIKI's LTV ensemble model requires 24+ months of conversion data across platforms. A new entrant cannot bootstrap this without significant customer acquisition or synthetic data generation.
+1. **Model training data:** Keekii's LTV ensemble model requires 24+ months of conversion data across platforms. A new entrant cannot bootstrap this without significant customer acquisition or synthetic data generation.
 2. **Platform connector maintenance:** Each of the 14 ad platform APIs requires ongoing maintenance (Meta's CAPI API changed 7 times in 2025). The operational burden is substantial.
 3. **Infrastructure complexity:** Real-time Kafka event bus + multi-model AI routing + sub-second SLAs on Azure Container Apps is non-trivial to replicate.
 4. **Regulatory compliance:** UK GDPR, ICO registration, and platform-specific data processing agreements take 6–12 months to establish.
@@ -428,9 +428,9 @@ KIKI monitors competitor pricing and creative fatigue across platforms in real t
 
 ### 8.4 Revenue Model Rationale
 
-- **Low base price (£599):** Reduces friction for mid-market adoption. Advertisers spending £2K–£20K/mo on ads can trial KIKI without significant commit.
+- **Low base price (£599):** Reduces friction for mid-market adoption. Advertisers spending £2K–£20K/mo on ads can trial Keekii without significant commit.
 - **Usage-based overage:** Aligns pricing with value delivered. High-LTV customers generate more signals, pay more, but receive proportionally more value.
-- **Enterprise tier:** Custom pricing for large advertisers ensures KIKI captures appropriate value share while remaining competitive against Adobe ($5K+) and Smartly.io ($2K+).
+- **Enterprise tier:** Custom pricing for large advertisers ensures Keekii captures appropriate value share while remaining competitive against Adobe ($5K+) and Smartly.io ($2K+).
 
 ---
 
@@ -732,13 +732,13 @@ Keekii is a UK-domiciled company (STOREGRILL INC LTD). While the product is glob
 ### 15.2 Acquisition Rationale
 
 **For an ad platform (Meta, Google, TikTok):**
-KIKI provides LTV enrichment that makes their platforms more effective. Meta would acquire KIKI to offer native LTV enrichment to all advertisers — increasing overall platform ROI.
+Keekii provides LTV enrichment that makes their platforms more effective. Meta would acquire Keekii to offer native LTV enrichment to all advertisers — increasing overall platform ROI.
 
 **For an enterprise software company (Salesforce, Adobe, SAS):**
-KIKI fills the "bid execution with AI" gap in their marketing clouds. Salesforce Marketing Cloud has no native bidding capability. Adobe has no real-time CAPI enrichment layer.
+Keekii fills the "bid execution with AI" gap in their marketing clouds. Salesforce Marketing Cloud has no native bidding capability. Adobe has no real-time CAPI enrichment layer.
 
 **For a holding group (WPP, Publicis, Omnicom):**
-Agency holding groups need proprietary technology to differentiate their offerings. KIKI provides a white-label capable platform that agencies can run client campaigns on.
+Agency holding groups need proprietary technology to differentiate their offerings. Keekii provides a white-label capable platform that agencies can run client campaigns on.
 
 ### 15.3 Return Scenarios (to Seed Investors)
 
@@ -797,7 +797,7 @@ STOREGRILL INC LTD
 | MRR | Monthly Recurring Revenue |
 | ROAS | Return On Ad Spend |
 | SEIS | Seed Enterprise Investment Scheme (UK tax relief for angel investors) |
-| SyncBrain | KIKI's multi-model AI routing engine |
+| SyncBrain | Keekii's multi-model AI routing engine |
 
 ---
 

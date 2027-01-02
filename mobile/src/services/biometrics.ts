@@ -49,7 +49,7 @@ export const deleteBiometricKeys = async (): Promise<boolean> => {
   }
 };
 
-export const authenticateWithBiometrics = async (promptMessage: string = 'Authenticate to access KIKI'): Promise<{
+export const authenticateWithBiometrics = async (promptMessage: string = 'Authenticate to access Keekii'): Promise<{
   success: boolean;
   signature?: string;
   error?: string;

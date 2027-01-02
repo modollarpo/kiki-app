@@ -16,7 +16,7 @@ Keekii enriches every conversion with a predicted 90-day LTV before it reaches y
 ### How It Works
 
 ```
-Checkout → KIKI intercepts → Fraud scan (18ms) → LTV prediction (38ms) → Enriched signal sent to Meta/Google/TikTok
+Checkout → Keekii intercepts → Fraud scan (18ms) → LTV prediction (38ms) → Enriched signal sent to Meta/Google/TikTok
 ```
 
 ### The Result
@@ -52,9 +52,9 @@ Checkout → KIKI intercepts → Fraud scan (18ms) → LTV prediction (38ms) →
 ### Why Keekii?
 
 1. **Fraud-before-enrichment architecture** — Unique. Prevents model poisoning.
-2. **38ms LTV prediction** — Competitors run batch processes with 12–48 hour latency. KIKI runs in real time, inside the CAPI window.
+2. **38ms LTV prediction** — Competitors run batch processes with 12–48 hour latency. Keekii runs in real time, inside the CAPI window.
 3. **6 autonomous AI agents** — Not a single model. A cross-optimising system of Bidding, Creative, Pacing, Signals, SyncBrain, and OaaS agents.
-4. **Multi-platform arbitrage** — When one platform underperforms, KIKI shifts budget before you notice.
+4. **Multi-platform arbitrage** — When one platform underperforms, Keekii shifts budget before you notice.
 5. **42-dashboard command centre** — Not an API. A full product with AI chat, analytics, fraud monitoring, and creative management.
 
 ### Founded by Ariyo Dolapo

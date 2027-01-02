@@ -329,5 +329,5 @@ Marketing and auth pages have per-page metadata in `src/lib/seo.ts`. Dashboard p
 
 ## Keekii™ © 2026 — All Rights Reserved
 
-Built with the KIKI Design Language System (KDLS)
+Built with the Keekii Design Language System (KDLS)
 SOC2 Type II · GDPR · CCPA · PCI DSS

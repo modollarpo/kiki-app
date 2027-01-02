@@ -112,7 +112,7 @@ export default function DigitalHandshakePage() {
                 </div>
               </div>
               <div className="flex gap-2 shrink-0 flex-wrap">
-                  <Button variant="secondary" size="sm" onClick={() => downloadSimplePDF(`${doc.id}.pdf`, doc.title, doc.title + "\n\nVersion: " + doc.version + "\nStatus: " + (doc.signed ? "Signed " + doc.date : "Pending signature") + "\nType: " + doc.type.charAt(0).toUpperCase() + doc.type.slice(1) + "\n\nThis document is available for review. Signed copies are stored in the KIKI immutable audit log with cryptographic hash verification.")}>📄 View PDF</Button>
+                  <Button variant="secondary" size="sm" onClick={() => downloadSimplePDF(`${doc.id}.pdf`, doc.title, doc.title + "\n\nVersion: " + doc.version + "\nStatus: " + (doc.signed ? "Signed " + doc.date : "Pending signature") + "\nType: " + doc.type.charAt(0).toUpperCase() + doc.type.slice(1) + "\n\nThis document is available for review. Signed copies are stored in the Keekii immutable audit log with cryptographic hash verification.")}>📄 View PDF</Button>
                 {!doc.signed ? (
                   <Button size="sm" onClick={() => setSigning(doc.id)}>Sign →</Button>
                 ) : (

@@ -1,4 +1,4 @@
-# GAP-REPORT — KIKI "Make Everything Real" Audit (Phase 0)
+# GAP-REPORT — Keekii "Make Everything Real" Audit (Phase 0)
 
 Generated: 2026-10-08 · Method: 3 parallel read-only audits (pages/nav/fabrication, API routes/auth/stubs, types/events/store)
 Status legend: `REAL` working as intended · `STUB` fabricated/demo data presented as live · `BROKEN` broken wiring · `DEBT` technical/logic debt · `MISSING-CRED` requires external credential

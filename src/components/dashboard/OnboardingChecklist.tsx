@@ -133,7 +133,7 @@ export function OnboardingChecklist() {
         padding: "12px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16,
       }}>
         <span style={{ fontFamily: K.mono, fontSize: "var(--fs-caption)", color: K.tMint }}>
-          ✓ Setup complete — all {total} steps done. KIKI is fully operational.
+          ✓ Setup complete — all {total} steps done. Keekii is fully operational.
         </span>
         <button onClick={dismiss} style={{ fontFamily: K.mono, fontSize: "var(--fs-micro)", color: K.t3, background: "none", border: "none", cursor: "pointer" }}>
           dismiss

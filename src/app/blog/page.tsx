@@ -11,7 +11,7 @@ export default function BlogPage() {
       <div style={{ background:K.void }} className="p-[clamp(40px,6vw,80px)_clamp(16px,4vw,48px)] max-w-[960px] mx-auto">
         <div className="mb-12">
           <p className="font-sans text-micro tracking-[0.06em] text-t4 mb-3.5">BLOG</p>
-          <h1 className="font-semibold text-[clamp(28px,5vw,48px)] tracking-[-0.03em] text-t1">Ideas from the KIKI team.</h1>
+          <h1 className="font-semibold text-[clamp(28px,5vw,48px)] tracking-[-0.03em] text-t1">Ideas from the Keekii team.</h1>
         </div>
         {POSTS.filter(p=>p.featured).map(p=>(
           <Link key={p.slug} href={`/blog/${p.slug}`} className="block p-8 bg-g900 border border-control rounded-sm mb-8 transition-all relative overflow-hidden"

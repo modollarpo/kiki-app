@@ -15,7 +15,7 @@ export const DashboardWalkthrough: React.FC = () => {
         display: "flex", alignItems: "center", padding: "0 32px",
         opacity: interpolate(frame, [0, 15], [0, 1], { extrapolateRight: "clamp" }),
       }}>
-        <div style={{ fontFamily: "monospace", color: K.t1, fontSize: 18, fontWeight: 700, letterSpacing: 2 }}>KIKI</div>
+        <div style={{ fontFamily: "monospace", color: K.t1, fontSize: 18, fontWeight: 700, letterSpacing: 2 }}>Keekii</div>
         <div style={{ flex: 1 }} />
         <div style={{ fontFamily: "monospace", color: K.mint, fontSize: 14 }}>● Live</div>
       </div>

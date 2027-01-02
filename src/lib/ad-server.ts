@@ -1,5 +1,5 @@
 // ============================================================
-// KIKI Ad Network — supply-side ad server.
+// Keekii Ad Network — supply-side ad server.
 //
 // Serves demand (creatives bound to a campaign) into the network's own
 // properties: play.keekii.net (video → VAST) and music.keekii.net

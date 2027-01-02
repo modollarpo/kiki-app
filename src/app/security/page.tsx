@@ -19,7 +19,7 @@ export default function SecurityPage() {
       <div className="py-[clamp(40px,6vw,80px)_clamp(16px,4vw,48px)] max-w-[960px] mx-auto" style={{ background:K.void }}>
         <div className="text-center mb-15">
           <div className="w-[60px] h-[60px] rounded-full flex items-center justify-center mx-auto mb-4 text-h1" style={{ background:K.mintD }}>🛡</div>
-          <h1 className="font-semibold text-[clamp(28px,5vw,48px)] tracking-[-0.03em] text-t1 mb-4">Security at KIKI</h1>
+          <h1 className="font-semibold text-[clamp(28px,5vw,48px)] tracking-[-0.03em] text-t1 mb-4">Security at Keekii</h1>
           <p className="font-sans text-lead text-t3 max-w-[500px] mx-auto">Enterprise-grade security built into every layer of the platform.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">

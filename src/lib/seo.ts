@@ -58,7 +58,7 @@ function meta(
 
 export const homeMetadata = meta(
   "Keekii™ — Autonomous LTV Campaign Execution Platform",
-  "KIKI intercepts every ad conversion, predicts 90-day customer LTV with ML, and feeds enriched signals to Meta, Google, TikTok, and 5 other ad platforms. Bidding, pacing, and creative decisions run autonomously. GDPR & CCPA compliant.",
+  "Keekii intercepts every ad conversion, predicts 90-day customer LTV with ML, and feeds enriched signals to Meta, Google, TikTok, and 5 other ad platforms. Bidding, pacing, and creative decisions run autonomously. GDPR & CCPA compliant.",
   [
     "LTV enrichment platform", "CAPI enrichment", "conversion API enrichment",
     "autonomous bid management", "AI ad optimization", "ROAS improvement",
@@ -97,7 +97,7 @@ export const pricingMetadata = meta(
 
 export const enterpriseMetadata = meta(
   "Enterprise — Dedicated Infrastructure, Custom SLA & White-Label",
-  "KIKI Enterprise delivers dedicated AKS clusters, 99.99% uptime SLA, white-label portals, custom data residency (EU/US/APAC), and a dedicated Customer Success Manager. Built for teams managing $10M+ in ad spend.",
+  "Keekii Enterprise delivers dedicated AKS clusters, 99.99% uptime SLA, white-label portals, custom data residency (EU/US/APAC), and a dedicated Customer Success Manager. Built for teams managing $10M+ in ad spend.",
   [
     "enterprise ad tech platform", "white label advertising platform",
     "dedicated ad infrastructure", "custom SLA ad platform",
@@ -123,8 +123,8 @@ export const securityMetadata = meta(
 );
 
 export const aboutMetadata = meta(
-  "About KIKI — Our Mission, Team & Story",
-  "KIKI is a new, founder-led product built by Dolapo Ariyo, a performance marketer who spent a decade optimizing for first-order value instead of real customer LTV. The corporate structure is being finalised.",
+  "About Keekii — Our Mission, Team & Story",
+  "Keekii is a new, founder-led product built by Dolapo Ariyo, a performance marketer who spent a decade optimizing for first-order value instead of real customer LTV. The corporate structure is being finalised.",
   [
     "Keekii company", "ad tech startup", "LTV enrichment company founder",
     "performance marketing AI company", "advertising AI team",
@@ -208,7 +208,7 @@ export const signalsMetadata = meta(
 
 export const walletMetadata = meta(
   "Wallet & Cards — Campaign Budget Management",
-  "Manage your KIKI wallet balance, issue virtual cards per campaign, set spend limits, monitor transactions, and top up with bank transfer or card. Multi-currency supported.",
+  "Manage your Keekii wallet balance, issue virtual cards per campaign, set spend limits, monitor transactions, and top up with bank transfer or card. Multi-currency supported.",
   ["campaign wallet", "virtual card management", "ad spend control"],
   { path: "/dashboard/wallet", robots: "noindex,nofollow" }
 );

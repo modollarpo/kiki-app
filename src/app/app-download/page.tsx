@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { MarketingLayout } from "@/components/layout/MarketingLayout";
 import { K } from "@/lib/kdls";
 import { Button, Badge } from "@/components/ui";
-import Image from "next/image";
+import { Wordmark } from "@/components/ui/Wordmark";
 
 const FEATURES = [
   { icon:"⚡", title:"Live Agent Controls",    desc:"Pause, resume, and monitor all 6 AI agents with real-time metric updates." },
@@ -80,8 +80,7 @@ export default function AppDownloadPage() {
               </div>
               <div className="py-2.5 px-4 flex items-center justify-between border-b border-g800" style={{ background:K.void }}>
                 <div className="flex items-center gap-2 cursor-pointer" onClick={() => router.push("/")}>
-                  <Image src="/images/kiki.png" alt="KIKI" width={20} height={20} className="rounded-md" style={{ margin:2 }} />
-                  <span className="font-mono font-bold text-caption text-t1">KIKI</span>
+                  <Wordmark width={85} height={28} />
                 </div>
                 <span className="font-mono text-caption text-kmint">● LIVE</span>
               </div>

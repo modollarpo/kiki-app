@@ -185,7 +185,7 @@ function buildSlackBlocks(a: BiddingApprovalRequestedPayload): object[] {
         type: "plain_text",
         text: a.stopLossTriggered
           ? `🚨 STOP-LOSS TRIGGERED — ${a.campaignName}`
-          : `🤖 KIKI Bid Decision — ${a.campaignName}`,
+          : `🤖 Keekii Bid Decision — ${a.campaignName}`,
         emoji: true,
       },
     },
@@ -285,7 +285,7 @@ export async function dispatchApprovalRequest(
   if (!SLACK_BOT_TOKEN) {
     const sign = payload.changePercent >= 0 ? "+" : "";
     logger.warn(
-      `[KIKI Slack] MOCK — Approval ${payload.approvalId}: ` +
+      `[Keekii Slack] MOCK — Approval ${payload.approvalId}: ` +
       `${payload.campaignName} bid ${sign}${payload.changePercent.toFixed(1)}% ` +
       `on ${payload.platform}. Set SLACK_BOT_TOKEN to send real messages.`
     );
@@ -302,7 +302,7 @@ export async function dispatchApprovalRequest(
       },
       body: JSON.stringify({
         channel: SLACK_CHANNEL_ID,
-        text: `KIKI bid decision pending approval for *${payload.campaignName}*`,
+        text: `Keekii bid decision pending approval for *${payload.campaignName}*`,
         blocks: buildSlackBlocks(payload),
       }),
       // Fail fast: a hung Slack call must never stall the bidding cycle.
