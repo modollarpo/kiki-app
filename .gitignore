@@ -59,8 +59,7 @@ Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
 
-# Workbox output
-public/sw.js
+# Workbox output — note: public/sw.js is a hand-written service worker and is tracked
 public/workbox-*.js
 
 # Ad-hoc scratch scripts and generated investor deliverables — never commit
