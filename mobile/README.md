@@ -99,7 +99,7 @@ mobile/
 │   └── tsconfig.json        # TypeScript config
 │
 ├── ios/                     # iOS native code (SwiftUI)
-│   ├── KIKIMobile/
+│   ├── Keekii/
 │   │   ├── App/
 │   │   ├── Scenes/
 │   │   └── Supporting Files/

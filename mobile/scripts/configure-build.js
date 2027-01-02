@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Ensure native directories exist
-const iosDir = path.join(__dirname, 'ios', 'KIKIMobile');
+const iosDir = path.join(__dirname, 'ios', 'Keekii');
 const androidDir = path.join(__dirname, 'android', 'app');
 
 if (!fs.existsSync(iosDir)) {
