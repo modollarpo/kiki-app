@@ -758,7 +758,15 @@ export async function enrichConversionEvent(
   `).all<TenantIntegrationRow>(tenantId);
 
   const deliveryPromises = integrations
-    .filter(integ => isPlatformSupported(integ.platform))
+    .filter((integ) => {
+      if (!isPlatformSupported(integ.platform)) return false;
+      // Only fan conversion events out to connectors that implement CAPI.
+      try {
+        return getConnector(integ.platform as PlatformId).config.supportsCAPI;
+      } catch {
+        return false;
+      }
+    })
     .map(async (integ) => {
       try {
         const connector = await getConnector(integ.platform as PlatformId);

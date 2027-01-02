@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 
 const PLATFORMS = [
   { name: "Meta (Facebook/Instagram)", permissions: ["ads_management", "business_management", "pages_read_engagement"], time: "2-4 weeks for app review", color: "#1877F2" },
+  { name: "Threads", permissions: ["threads_basic", "threads_content_publish", "threads_manage_insights"], time: "Uses the same Meta Developer App", color: "#E7E9EA" },
   { name: "Google Ads", permissions: ["ads_management", "customer management"], time: "1-2 weeks for developer token", color: "#4285F4" },
   { name: "TikTok", permissions: ["campaign_management", "audience_management"], time: "2-3 weeks for partner approval", color: "#FF0050" },
   { name: "LinkedIn", permissions: ["ad_account_management", "campaign management"], time: "2-6 weeks, may need volume commitment", color: "#0A66C2" },

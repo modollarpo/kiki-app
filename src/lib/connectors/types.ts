@@ -14,6 +14,7 @@ export type PlatformId =
   | "pinterest"
   | "amazon"
   | "ctv"
+  | "threads"
   | "shopify"
   | "woocommerce"
   | "hubspot"

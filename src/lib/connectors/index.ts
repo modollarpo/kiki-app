@@ -13,6 +13,7 @@ import { snapConnector } from "./snap";
 import { pinterestConnector } from "./pinterest";
 import { AmazonConnector } from "./amazon";
 import { CtvConnector } from "./ctv";
+import { threadsConnector } from "./threads";
 import { shopifyConnector } from "./shopify";
 import { wooCommerceConnector } from "./woocommerce";
 import { hubspotConnector } from "./hubspot";
@@ -29,6 +30,7 @@ connectors.set("tiktok", tiktokConnector);
 connectors.set("linkedin", linkedinConnector);
 connectors.set("snap", snapConnector);
 connectors.set("pinterest", pinterestConnector);
+connectors.set("threads", threadsConnector);
 
 // Commerce & CRM connectors (real OAuth + HTTP)
 connectors.set("shopify", shopifyConnector);
