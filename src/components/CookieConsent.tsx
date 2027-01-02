@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, createContext, useContext, useCallback, type ReactNode } from "react";
+import { useState, useEffect, useRef, createContext, useContext, useCallback, type ReactNode } from "react";
 import { K } from "@/lib/kdls";
+import { useAuth } from "@/hooks/useAuth";
 
 interface CookieConsent {
   necessary: true;
@@ -29,70 +30,93 @@ export function useCookieConsent() {
 
 const CONSENT_KEY = "kiki_cookie_consent";
 const CONSENT_EXPIRY_DAYS = 365;
+const CONSENT_VERSION = 1;
 
-function getStoredConsent(): CookieConsent | null {
+interface StoredConsentRecord {
+  consent: CookieConsent;
+  expiresAt: string;
+  version: number;
+  // Signature of the consent payload that was successfully synced to the
+  // authenticated GDPR endpoint, so we never double-post the same choice.
+  syncedSignature?: string;
+}
+
+function isConsent(value: unknown): value is CookieConsent {
+  if (!value || typeof value !== "object") return false;
+  const c = value as Record<string, unknown>;
+  return (
+    c.necessary === true &&
+    typeof c.analytics === "boolean" &&
+    typeof c.marketing === "boolean" &&
+    typeof c.thirdParty === "boolean"
+  );
+}
+
+function readStoredRecord(): StoredConsentRecord | null {
   if (typeof window === "undefined") return null;
   try {
-    const stored = localStorage.getItem(CONSENT_KEY);
-    if (!stored) return null;
-    const parsed = JSON.parse(stored);
+    const raw = localStorage.getItem(CONSENT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredConsentRecord>;
+    if (!parsed || !isConsent(parsed.consent)) return null;
     if (parsed.expiresAt && new Date(parsed.expiresAt) < new Date()) {
       localStorage.removeItem(CONSENT_KEY);
       return null;
     }
-    return parsed.consent;
+    return parsed as StoredConsentRecord;
   } catch {
     return null;
   }
 }
 
-// /api/gdpr requires a JWT. The consent banner may render on pre-login
-// marketing pages where no token exists yet — in that case the request
-// stays unauthorized (and is ignored) until the user logs in.
-function getAuthHeaders(): Record<string, string> {
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (typeof window === "undefined") return headers;
-  try {
-    const raw = localStorage.getItem("kiki-auth");
-    if (raw) {
-      const parsed = JSON.parse(raw) as { state?: { token?: string | null } };
-      const token = parsed.state?.token;
-      if (token) headers["Authorization"] = `Bearer ${token}`;
-    }
-  } catch { /* ignore */ }
-  return headers;
-}
-
-function post(path: string, body: unknown) {
-  fetch(path, {
-    method: "POST",
-    headers: getAuthHeaders(),
-    body: JSON.stringify(body),
-  }).catch(() => {});
-}
-
-function storeConsent(consent: CookieConsent) {
+function storeConsent(consent: CookieConsent): StoredConsentRecord {
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + CONSENT_EXPIRY_DAYS);
-  localStorage.setItem(CONSENT_KEY, JSON.stringify({ consent, expiresAt: expiresAt.toISOString() }));
+  const record: StoredConsentRecord = {
+    consent,
+    expiresAt: expiresAt.toISOString(),
+    version: CONSENT_VERSION,
+  };
+  localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
+  return record;
 }
 
-function sendConsentToServer(consent: CookieConsent) {
-  try {
-    post("/api/gdpr", { action: "consent", consentType: "analytics", granted: consent.analytics });
-    post("/api/gdpr", { action: "consent", consentType: "marketing", granted: consent.marketing });
-    post("/api/gdpr", { action: "consent", consentType: "third_party", granted: consent.thirdParty });
-  } catch {}
+// The GDPR endpoint is JWT-protected. Anonymous visitors' choices are kept in
+// localStorage (the consent record itself); this only runs for signed-in
+// users. It resolves true only when every category was accepted by the API.
+async function syncConsentToServer(consent: CookieConsent, token: string): Promise<boolean> {
+  const categories: Array<{ consentType: "analytics" | "marketing" | "third_party"; granted: boolean }> = [
+    { consentType: "analytics", granted: consent.analytics },
+    { consentType: "marketing", granted: consent.marketing },
+    { consentType: "third_party", granted: consent.thirdParty },
+  ];
+  const results = await Promise.all(
+    categories.map(({ consentType, granted }) =>
+      fetch("/api/gdpr", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ action: "consent", consentType, granted }),
+      })
+        .then((res) => res.ok)
+        .catch(() => false)
+    )
+  );
+  return results.every(Boolean);
 }
 
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
+  const token = useAuth((state) => state.token);
   const [consent, setConsent] = useState<CookieConsent | null>(null);
   const [showBanner, setShowBanner] = useState(false);
+  // Signature of the consent payload already synced for the current stored
+  // record; seeded from localStorage so a page reload never double-posts.
+  const syncedSignatureRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const stored = getStoredConsent();
-    if (stored) {
-      setConsent(stored);
+    const record = readStoredRecord();
+    if (record?.consent) {
+      setConsent(record.consent);
+      syncedSignatureRef.current = record.syncedSignature ?? null;
     } else {
       setShowBanner(true);
     }
@@ -103,8 +127,37 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     setConsent(full);
     storeConsent(full);
     setShowBanner(false);
-    sendConsentToServer(full);
   }, []);
+
+  // Sync consent to the GDPR record only for authenticated users. Anonymous
+  // choices stay local; if the visitor later signs in, the token change
+  // retriggers this effect and back-fills the previously stored choice once.
+  useEffect(() => {
+    if (!token || !consent) return;
+    const signature = JSON.stringify(consent);
+    if (syncedSignatureRef.current === signature) return;
+
+    let cancelled = false;
+    void syncConsentToServer(consent, token).then((ok) => {
+      if (cancelled || !ok) return;
+      syncedSignatureRef.current = signature;
+      try {
+        const record = readStoredRecord();
+        if (record) {
+          localStorage.setItem(
+            CONSENT_KEY,
+            JSON.stringify({ ...record, syncedSignature: signature })
+          );
+        }
+      } catch {
+        /* localStorage unavailable — in-memory ref still prevents duplicates this session */
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [token, consent]);
 
   const acceptAll = useCallback(() => {
     updateConsent({ analytics: true, marketing: true, thirdParty: true });
